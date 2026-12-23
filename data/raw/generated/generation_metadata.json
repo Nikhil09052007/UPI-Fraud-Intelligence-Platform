@@ -1,0 +1,77 @@
+{
+    "project": "UPI Fraud Intelligence Platform",
+    "generated_at": "2026-12-23T08:53:11.105531+00:00",
+    "random_seed": 42,
+    "datasets": {
+        "users": {
+            "rows": 5000,
+            "columns": [
+                "user_id",
+                "age",
+                "city",
+                "state",
+                "registration_date"
+            ]
+        },
+        "accounts": {
+            "rows": 6000,
+            "columns": [
+                "account_id",
+                "user_id",
+                "bank_name",
+                "account_type",
+                "account_status"
+            ]
+        },
+        "devices": {
+            "rows": 7000,
+            "columns": [
+                "device_id",
+                "user_id",
+                "operating_system",
+                "device_model",
+                "device_status",
+                "registration_date"
+            ]
+        },
+        "merchants": {
+            "rows": 300,
+            "columns": [
+                "merchant_id",
+                "merchant_name",
+                "merchant_category",
+                "city",
+                "state",
+                "merchant_type",
+                "merchant_status",
+                "registration_date"
+            ]
+        },
+        "beneficiaries": {
+            "rows": 10000,
+            "columns": [
+                "beneficiary_id",
+                "sender_user_id",
+                "receiver_account_id",
+                "beneficiary_status"
+            ]
+        },
+        "transactions": {
+            "rows": 20000,
+            "columns": [
+                "transaction_id",
+                "sender_user_id",
+                "sender_account_id",
+                "receiver_account_id",
+                "beneficiary_id",
+                "merchant_id",
+                "device_id",
+                "transaction_type",
+                "amount",
+                "timestamp",
+                "payment_channel",
+                "transaction_status"
+            ]
+        }
+    }
+}

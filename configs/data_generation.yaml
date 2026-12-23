@@ -15,7 +15,6 @@ generation:
 
   output_format:
     - csv
-    - parquet
 
   output_directory: "data/raw/generated"
 
@@ -48,7 +47,9 @@ entities:
     count: 300
 
   beneficiaries:
-    count: 10000
+     count: 10000
+     max_per_user: 10
+        
 
 # ------------------------------------------
 # TRANSACTION CONFIGURATION
