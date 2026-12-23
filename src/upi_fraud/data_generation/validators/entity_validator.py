@@ -32,7 +32,10 @@ def validate_users(users: pd.DataFrame, config: dict) -> None:
 
     print("Users validation: PASSED")
 
+
+
     # Account Validation function
+
 
 def validate_accounts(
     accounts: pd.DataFrame,
@@ -85,3 +88,103 @@ def validate_accounts(
     ).all(), "Account allocation outside configured limits."
 
     print("Accounts validation: PASSED")
+
+
+# Device Validation function
+
+
+def validate_devices(
+    devices: pd.DataFrame,
+    users: pd.DataFrame,
+    config: dict,
+) -> None:
+
+    settings = config["entities"]["devices"]
+
+    assert not devices.empty, "Devices dataset is empty."
+
+    assert devices["device_id"].is_unique, (
+        "Duplicate device IDs found."
+    )
+
+    assert len(devices) == settings["count"], (
+        "Incorrect device count."
+    )
+
+    assert devices["user_id"].isin(
+        users["user_id"]
+    ).all(), "Invalid user references."
+
+    assert devices["operating_system"].isin(
+        ["Android", "iOS"]
+    ).all(), "Invalid operating systems."
+
+    assert devices["device_status"].isin(
+        ["TRUSTED", "UNVERIFIED", "BLOCKED"]
+    ).all(), "Invalid device statuses."
+
+    assert devices["device_model"].notna().all(), (
+        "Missing device models."
+    )
+
+    device_counts = devices.groupby("user_id").size()
+
+    limits = settings["devices_per_user"]
+
+    assert users["user_id"].isin(device_counts.index).all(), (
+        "Some users have no devices."
+    )
+
+    assert device_counts.between(
+        limits["min"],
+        limits["max"],
+    ).all(), "Device allocation outside configured limits."
+
+    print("Devices validation: PASSED")
+
+
+# Merchant Validation function
+
+from src.upi_fraud.data_generation.generators.merchant_generator import (
+    MERCHANT_CATEGORIES,
+)
+
+def validate_merchants(
+    merchants: pd.DataFrame,
+    config: dict,
+) -> None:
+
+    settings = config["entities"]["merchants"]
+
+    assert not merchants.empty, "Merchants dataset is empty."
+
+    assert merchants["merchant_id"].is_unique, (
+        "Duplicate merchant IDs found."
+    )
+
+    assert len(merchants) == settings["count"], (
+        "Incorrect merchant count."
+    )
+
+    assert merchants["merchant_name"].notna().all()
+    assert merchants["merchant_category"].notna().all()
+    assert merchants["city"].notna().all()
+    assert merchants["state"].notna().all()
+
+    assert merchants["merchant_category"].isin(
+        MERCHANT_CATEGORIES
+    ).all(), "Invalid merchant categories."
+
+    assert merchants["merchant_type"].isin(
+        ["SMALL", "MEDIUM", "LARGE"]
+    ).all(), "Invalid merchant types."
+
+    assert merchants["merchant_status"].isin(
+        ["ACTIVE", "INACTIVE", "BLOCKED"]
+    ).all(), "Invalid merchant statuses."
+
+    assert merchants["registration_date"].notna().all(), (
+        "Missing merchant registration dates."
+    )
+
+    print("Merchants validation: PASSED")
