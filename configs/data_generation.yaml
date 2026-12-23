@@ -1,1 +1,151 @@
 # Placeholder for data_generation.yaml
+
+# ==========================================
+# UPI FRAUD INTELLIGENCE PLATFORM
+# Synthetic Data Generation Configuration
+# ==========================================
+
+project:
+  name: "UPI Fraud Intelligence Platform"
+  environment: "development"
+
+generation:
+  random_seed: 42
+  reproducible: true
+
+  output_format:
+    - csv
+    - parquet
+
+  output_directory: "data/raw/generated"
+
+# ------------------------------------------
+# ENTITY CONFIGURATION
+# ------------------------------------------
+
+entities:
+
+  users:
+    count: 5000
+    min_age: 18
+    max_age: 75
+    registration_start: "2024-01-01"
+    registration_end: "2025-12-31"
+
+  accounts:
+    count: 6000
+    accounts_per_user:
+      min: 1
+      max: 3
+
+  devices:
+    count: 7000
+    devices_per_user:
+      min: 1
+      max: 3
+
+  merchants:
+    count: 300
+
+  beneficiaries:
+    count: 10000
+
+# ------------------------------------------
+# TRANSACTION CONFIGURATION
+# ------------------------------------------
+
+transactions:
+
+  total_count: 20000
+
+  date_range:
+    start: "2026-01-01"
+    end: "2026-12-22"
+
+  types:
+    p2p: 0.70
+    p2m: 0.30
+
+  amount:
+    min: 1
+    max: 100000
+    distribution: "lognormal"
+
+  status:
+    success: 0.95
+    failed: 0.04
+    pending: 0.01
+
+  payment_channels:
+    - UPI_ID
+    - QR_CODE
+    - MOBILE_NUMBER
+
+# ------------------------------------------
+# CUSTOMER BEHAVIOUR
+# ------------------------------------------
+
+behaviour:
+
+  normal_transaction_frequency:
+    min: 1
+    max: 10
+
+  preferred_transaction_hours:
+    start: 7
+    end: 23
+
+  weekend_activity_multiplier: 1.2
+
+# ------------------------------------------
+# FRAUD SCENARIO CONFIGURATION
+# ------------------------------------------
+
+fraud:
+
+  target_ratio: 0.05
+
+  scenarios:
+
+    high_velocity:
+      enabled: true
+      weight: 0.30
+
+    unusual_amount:
+      enabled: true
+      weight: 0.25
+
+    unusual_device:
+      enabled: true
+      weight: 0.20
+
+    unusual_timing:
+      enabled: true
+      weight: 0.15
+
+    suspicious_beneficiary:
+      enabled: true
+      weight: 0.10
+
+# ------------------------------------------
+# DATA VALIDATION
+# ------------------------------------------
+
+validation:
+
+  check_unique_ids: true
+  check_foreign_keys: true
+  check_missing_values: true
+  check_duplicate_transactions: true
+  check_timestamp_validity: true
+  check_fraud_distribution: true
+
+# ------------------------------------------
+# EXPORT CONFIGURATION
+# ------------------------------------------
+
+export:
+
+  save_generation_metadata: true
+  save_validation_report: true
+  include_generation_timestamp: true
