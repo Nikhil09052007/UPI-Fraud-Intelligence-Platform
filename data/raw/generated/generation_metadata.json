@@ -1,6 +1,6 @@
 {
     "project": "UPI Fraud Intelligence Platform",
-    "generated_at": "2026-12-23T08:53:11.105531+00:00",
+    "generated_at": "2026-12-23T09:58:50.833869+00:00",
     "random_seed": 42,
     "datasets": {
         "users": {
@@ -56,7 +56,7 @@
                 "beneficiary_status"
             ]
         },
-        "transactions": {
+        "transactions_base": {
             "rows": 20000,
             "columns": [
                 "transaction_id",
@@ -72,6 +72,38 @@
                 "payment_channel",
                 "transaction_status"
             ]
+        },
+        "transactions": {
+            "rows": 20000,
+            "columns": [
+                "transaction_id",
+                "sender_user_id",
+                "sender_account_id",
+                "receiver_account_id",
+                "beneficiary_id",
+                "merchant_id",
+                "device_id",
+                "transaction_type",
+                "amount",
+                "timestamp",
+                "payment_channel",
+                "transaction_status",
+                "is_fraud",
+                "fraud_scenario",
+                "fraud_reason"
+            ]
+        }
+    },
+    "fraud_injection": {
+        "high_velocity": {
+            "scenario": "high_velocity",
+            "enabled": true,
+            "target_transactions": 300,
+            "injected_transactions": 300,
+            "selected_users": 75,
+            "transactions_per_burst": 4,
+            "window_minutes": 5,
+            "fraud_ratio": 0.015
         }
     }
 }

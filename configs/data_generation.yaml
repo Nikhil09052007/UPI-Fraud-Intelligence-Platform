@@ -150,3 +150,30 @@ export:
   save_generation_metadata: true
   save_validation_report: true
   include_generation_timestamp: true
+
+
+## Fraud Scenario Injection Configuration
+fraud:
+  target_ratio: 0.05
+  scenarios:
+    high_velocity:
+      enabled: true
+      weight: 0.3
+      window_minutes: 5
+      transactions_per_burst: 4
+
+    unusual_amount:
+      enabled: true
+      weight: 0.25
+
+    unusual_device:
+      enabled: true
+      weight: 0.2
+
+    unusual_timing:
+      enabled: true
+      weight: 0.15
+
+    suspicious_beneficiary:
+      enabled: true
+      weight: 0.1

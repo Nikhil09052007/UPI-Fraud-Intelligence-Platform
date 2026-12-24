@@ -1,13 +1,15 @@
-# Generator scripts for synthetic data generation in UPI fraud detection context.
-# This will connect all the individual generators for users, accounts, devices, merchants, beneficiaries, and transactions.
 
+# Generator scripts for synthetic data generation in UPI fraud detection context.
+# Connects all individual entity and transaction generators.
 
 from pathlib import Path
 from datetime import datetime, timezone
-
 import json
+
 import yaml
 import numpy as np
+
+from .fraud_scenario_injector import inject_high_velocity_fraud
 
 from src.upi_fraud.data_generation.generators.user_generator import (
     generate_users,
@@ -73,7 +75,9 @@ def export_dataframe(
             )
 
 
-def generate_all_data(config_path: str = "configs/data_generation.yaml"):
+def generate_all_data(
+    config_path: str = "configs/data_generation.yaml",
+):
 
     # 1. Load configuration
     config = load_config(config_path)
@@ -125,6 +129,7 @@ def generate_all_data(config_path: str = "configs/data_generation.yaml"):
         config,
         rng,
     )
+
     validate_transactions(
         transactions,
         users,
@@ -135,15 +140,44 @@ def generate_all_data(config_path: str = "configs/data_generation.yaml"):
         config,
     )
 
-    # 5. Export datasets
+    # Preserve original transactions before fraud injection.
+    base_transactions = transactions.copy(deep=True)
+
+    # 5. Inject high-velocity fraud
+    print("\nInjecting high-velocity fraud...")
+
+    transactions, high_velocity_metadata = inject_high_velocity_fraud(
+        transactions=transactions,
+        config=config,
+        rng=rng,
+    )
+
+    print("\nHigh-velocity fraud injection results:")
+    print(high_velocity_metadata)
+
+    # 6. Validate transaction integrity after injection
+    print("\nRevalidating transactions after fraud injection...")
+
+    validate_transactions(
+        transactions,
+        users,
+        accounts,
+        devices,
+        merchants,
+        beneficiaries,
+        config,
+    )
+
+    # 7. Export datasets
     datasets = {
-        "users": users,
-        "accounts": accounts,
-        "devices": devices,
-        "merchants": merchants,
-        "beneficiaries": beneficiaries,
-        "transactions": transactions,
-    }
+    "users": users,
+    "accounts": accounts,
+    "devices": devices,
+    "merchants": merchants,
+    "beneficiaries": beneficiaries,
+    "transactions_base": base_transactions,
+    "transactions": transactions,
+}
 
     print("\nExporting datasets...")
 
@@ -156,22 +190,28 @@ def generate_all_data(config_path: str = "configs/data_generation.yaml"):
         )
         print(f"Exported {name}: {len(dataframe)} records")
 
-    # 6. Save generation metadata
+    # 8. Save generation metadata
     if config.get("export", {}).get(
         "save_generation_metadata", True
     ):
+
         metadata = {
             "project": config["project"]["name"],
             "generated_at": datetime.now(
                 timezone.utc
             ).isoformat(),
             "random_seed": seed,
+
             "datasets": {
                 name: {
                     "rows": len(dataframe),
                     "columns": list(dataframe.columns),
                 }
                 for name, dataframe in datasets.items()
+            },
+
+            "fraud_injection": {
+                "high_velocity": high_velocity_metadata,
             },
         }
 
@@ -182,10 +222,13 @@ def generate_all_data(config_path: str = "configs/data_generation.yaml"):
         ) as file:
             json.dump(metadata, file, indent=4)
 
-    print("\nAll datasets generated, validated and exported successfully.")
+    print(
+        "\nAll datasets generated, validated and exported successfully."
+    )
 
     return datasets
 
 
 if __name__ == "__main__":
     generate_all_data()
+
