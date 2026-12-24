@@ -1,6 +1,6 @@
 {
     "project": "UPI Fraud Intelligence Platform",
-    "generated_at": "2026-12-23T09:58:50.833869+00:00",
+    "generated_at": "2026-12-24T06:43:42.133787+00:00",
     "random_seed": 42,
     "datasets": {
         "users": {
@@ -104,6 +104,3651 @@
             "transactions_per_burst": 4,
             "window_minutes": 5,
             "fraud_ratio": 0.015
+        },
+        "unusual_amount": {
+            "scenario": "unusual_amount",
+            "enabled": true,
+            "target_transactions": 250,
+            "injected_transactions": 250,
+            "selected_users": 250,
+            "minimum_history_transactions": 3,
+            "amount_multiplier": 5.0,
+            "mad_multiplier": 6.0,
+            "maximum_amount": 100000.0,
+            "fraud_ratio": 0.0125,
+            "baseline_details": [
+                {
+                    "sender_user_id": "USR004910",
+                    "baseline_median": 678.12,
+                    "baseline_mad": 339.58,
+                    "injected_amount": 3390.6
+                },
+                {
+                    "sender_user_id": "USR002663",
+                    "baseline_median": 977.1,
+                    "baseline_mad": 602.31,
+                    "injected_amount": 4885.5
+                },
+                {
+                    "sender_user_id": "USR003973",
+                    "baseline_median": 1239.9,
+                    "baseline_mad": 303.3,
+                    "injected_amount": 6199.5
+                },
+                {
+                    "sender_user_id": "USR001972",
+                    "baseline_median": 898.5,
+                    "baseline_mad": 301.43,
+                    "injected_amount": 4492.5
+                },
+                {
+                    "sender_user_id": "USR000553",
+                    "baseline_median": 406.49,
+                    "baseline_mad": 52.17,
+                    "injected_amount": 2032.45
+                },
+                {
+                    "sender_user_id": "USR002559",
+                    "baseline_median": 2299.85,
+                    "baseline_mad": 1872.29,
+                    "injected_amount": 13533.59
+                },
+                {
+                    "sender_user_id": "USR003731",
+                    "baseline_median": 1306.86,
+                    "baseline_mad": 1004.7,
+                    "injected_amount": 7335.06
+                },
+                {
+                    "sender_user_id": "USR002080",
+                    "baseline_median": 468.49,
+                    "baseline_mad": 282.12,
+                    "injected_amount": 2342.45
+                },
+                {
+                    "sender_user_id": "USR000400",
+                    "baseline_median": 1376.78,
+                    "baseline_mad": 779.2,
+                    "injected_amount": 6883.9
+                },
+                {
+                    "sender_user_id": "USR001645",
+                    "baseline_median": 1206.13,
+                    "baseline_mad": 697.37,
+                    "injected_amount": 6030.65
+                },
+                {
+                    "sender_user_id": "USR004278",
+                    "baseline_median": 2521.32,
+                    "baseline_mad": 2037.59,
+                    "injected_amount": 14746.85
+                },
+                {
+                    "sender_user_id": "USR004843",
+                    "baseline_median": 683.44,
+                    "baseline_mad": 191.22,
+                    "injected_amount": 3417.2
+                },
+                {
+                    "sender_user_id": "USR004162",
+                    "baseline_median": 1969.95,
+                    "baseline_mad": 350.53,
+                    "injected_amount": 9849.77
+                },
+                {
+                    "sender_user_id": "USR002210",
+                    "baseline_median": 1809.92,
+                    "baseline_mad": 1392.66,
+                    "injected_amount": 10165.88
+                },
+                {
+                    "sender_user_id": "USR000640",
+                    "baseline_median": 333.82,
+                    "baseline_mad": 83.68,
+                    "injected_amount": 1669.1
+                },
+                {
+                    "sender_user_id": "USR003399",
+                    "baseline_median": 306.52,
+                    "baseline_mad": 63.96,
+                    "injected_amount": 1532.6
+                },
+                {
+                    "sender_user_id": "USR001748",
+                    "baseline_median": 2171.39,
+                    "baseline_mad": 1946.35,
+                    "injected_amount": 13849.49
+                },
+                {
+                    "sender_user_id": "USR004411",
+                    "baseline_median": 356.99,
+                    "baseline_mad": 70.38,
+                    "injected_amount": 1784.95
+                },
+                {
+                    "sender_user_id": "USR004918",
+                    "baseline_median": 444.8,
+                    "baseline_mad": 164.21,
+                    "injected_amount": 2224.0
+                },
+                {
+                    "sender_user_id": "USR000028",
+                    "baseline_median": 965.61,
+                    "baseline_mad": 280.47,
+                    "injected_amount": 4828.05
+                },
+                {
+                    "sender_user_id": "USR003373",
+                    "baseline_median": 1082.48,
+                    "baseline_mad": 898.83,
+                    "injected_amount": 6475.46
+                },
+                {
+                    "sender_user_id": "USR003389",
+                    "baseline_median": 1564.89,
+                    "baseline_mad": 1202.94,
+                    "injected_amount": 8782.53
+                },
+                {
+                    "sender_user_id": "USR000151",
+                    "baseline_median": 673.18,
+                    "baseline_mad": 230.52,
+                    "injected_amount": 3365.9
+                },
+                {
+                    "sender_user_id": "USR000832",
+                    "baseline_median": 1167.12,
+                    "baseline_mad": 638.49,
+                    "injected_amount": 5835.57
+                },
+                {
+                    "sender_user_id": "USR003549",
+                    "baseline_median": 749.16,
+                    "baseline_mad": 151.69,
+                    "injected_amount": 3745.82
+                },
+                {
+                    "sender_user_id": "USR001981",
+                    "baseline_median": 405.72,
+                    "baseline_mad": 83.91,
+                    "injected_amount": 2028.6
+                },
+                {
+                    "sender_user_id": "USR002300",
+                    "baseline_median": 1115.06,
+                    "baseline_mad": 542.0,
+                    "injected_amount": 5575.3
+                },
+                {
+                    "sender_user_id": "USR001917",
+                    "baseline_median": 874.12,
+                    "baseline_mad": 400.44,
+                    "injected_amount": 4370.6
+                },
+                {
+                    "sender_user_id": "USR002281",
+                    "baseline_median": 1969.81,
+                    "baseline_mad": 565.17,
+                    "injected_amount": 9849.05
+                },
+                {
+                    "sender_user_id": "USR001238",
+                    "baseline_median": 878.0,
+                    "baseline_mad": 144.3,
+                    "injected_amount": 4389.98
+                },
+                {
+                    "sender_user_id": "USR004517",
+                    "baseline_median": 799.78,
+                    "baseline_mad": 392.1,
+                    "injected_amount": 3998.9
+                },
+                {
+                    "sender_user_id": "USR001552",
+                    "baseline_median": 433.19,
+                    "baseline_mad": 364.27,
+                    "injected_amount": 2618.81
+                },
+                {
+                    "sender_user_id": "USR000427",
+                    "baseline_median": 1772.8,
+                    "baseline_mad": 1220.13,
+                    "injected_amount": 9093.58
+                },
+                {
+                    "sender_user_id": "USR002416",
+                    "baseline_median": 893.75,
+                    "baseline_mad": 232.17,
+                    "injected_amount": 4468.75
+                },
+                {
+                    "sender_user_id": "USR000731",
+                    "baseline_median": 2608.2,
+                    "baseline_mad": 1648.24,
+                    "injected_amount": 13041.0
+                },
+                {
+                    "sender_user_id": "USR003410",
+                    "baseline_median": 1439.28,
+                    "baseline_mad": 459.55,
+                    "injected_amount": 7196.4
+                },
+                {
+                    "sender_user_id": "USR002288",
+                    "baseline_median": 744.4,
+                    "baseline_mad": 272.05,
+                    "injected_amount": 3722.0
+                },
+                {
+                    "sender_user_id": "USR004194",
+                    "baseline_median": 1133.17,
+                    "baseline_mad": 910.32,
+                    "injected_amount": 6595.09
+                },
+                {
+                    "sender_user_id": "USR004130",
+                    "baseline_median": 531.96,
+                    "baseline_mad": 369.83,
+                    "injected_amount": 2750.94
+                },
+                {
+                    "sender_user_id": "USR004583",
+                    "baseline_median": 732.25,
+                    "baseline_mad": 412.6,
+                    "injected_amount": 3661.25
+                },
+                {
+                    "sender_user_id": "USR003547",
+                    "baseline_median": 668.96,
+                    "baseline_mad": 108.72,
+                    "injected_amount": 3344.8
+                },
+                {
+                    "sender_user_id": "USR000687",
+                    "baseline_median": 657.56,
+                    "baseline_mad": 68.21,
+                    "injected_amount": 3287.8
+                },
+                {
+                    "sender_user_id": "USR004907",
+                    "baseline_median": 337.23,
+                    "baseline_mad": 66.94,
+                    "injected_amount": 1686.12
+                },
+                {
+                    "sender_user_id": "USR000955",
+                    "baseline_median": 1013.09,
+                    "baseline_mad": 338.06,
+                    "injected_amount": 5065.45
+                },
+                {
+                    "sender_user_id": "USR003798",
+                    "baseline_median": 500.86,
+                    "baseline_mad": 56.88,
+                    "injected_amount": 2504.3
+                },
+                {
+                    "sender_user_id": "USR001810",
+                    "baseline_median": 282.87,
+                    "baseline_mad": 86.47,
+                    "injected_amount": 1414.35
+                },
+                {
+                    "sender_user_id": "USR002568",
+                    "baseline_median": 666.58,
+                    "baseline_mad": 595.03,
+                    "injected_amount": 4236.76
+                },
+                {
+                    "sender_user_id": "USR000831",
+                    "baseline_median": 1067.15,
+                    "baseline_mad": 771.77,
+                    "injected_amount": 5697.77
+                },
+                {
+                    "sender_user_id": "USR002455",
+                    "baseline_median": 1065.63,
+                    "baseline_mad": 375.77,
+                    "injected_amount": 5328.15
+                },
+                {
+                    "sender_user_id": "USR004231",
+                    "baseline_median": 1258.93,
+                    "baseline_mad": 368.43,
+                    "injected_amount": 6294.65
+                },
+                {
+                    "sender_user_id": "USR003189",
+                    "baseline_median": 3175.25,
+                    "baseline_mad": 1451.21,
+                    "injected_amount": 15876.25
+                },
+                {
+                    "sender_user_id": "USR003766",
+                    "baseline_median": 1162.38,
+                    "baseline_mad": 533.24,
+                    "injected_amount": 5811.9
+                },
+                {
+                    "sender_user_id": "USR001547",
+                    "baseline_median": 2122.66,
+                    "baseline_mad": 212.4,
+                    "injected_amount": 10613.3
+                },
+                {
+                    "sender_user_id": "USR002289",
+                    "baseline_median": 1551.0,
+                    "baseline_mad": 1218.65,
+                    "injected_amount": 8862.9
+                },
+                {
+                    "sender_user_id": "USR003857",
+                    "baseline_median": 1648.25,
+                    "baseline_mad": 538.03,
+                    "injected_amount": 8241.25
+                },
+                {
+                    "sender_user_id": "USR004416",
+                    "baseline_median": 1222.48,
+                    "baseline_mad": 955.62,
+                    "injected_amount": 6956.2
+                },
+                {
+                    "sender_user_id": "USR001324",
+                    "baseline_median": 282.18,
+                    "baseline_mad": 185.13,
+                    "injected_amount": 1410.9
+                },
+                {
+                    "sender_user_id": "USR000994",
+                    "baseline_median": 470.93,
+                    "baseline_mad": 319.39,
+                    "injected_amount": 2387.26
+                },
+                {
+                    "sender_user_id": "USR000515",
+                    "baseline_median": 509.59,
+                    "baseline_mad": 301.55,
+                    "injected_amount": 2547.93
+                },
+                {
+                    "sender_user_id": "USR004427",
+                    "baseline_median": 944.99,
+                    "baseline_mad": 227.22,
+                    "injected_amount": 4724.95
+                },
+                {
+                    "sender_user_id": "USR002079",
+                    "baseline_median": 841.4,
+                    "baseline_mad": 478.77,
+                    "injected_amount": 4207.0
+                },
+                {
+                    "sender_user_id": "USR002318",
+                    "baseline_median": 1454.87,
+                    "baseline_mad": 658.21,
+                    "injected_amount": 7274.35
+                },
+                {
+                    "sender_user_id": "USR003776",
+                    "baseline_median": 494.54,
+                    "baseline_mad": 173.51,
+                    "injected_amount": 2472.7
+                },
+                {
+                    "sender_user_id": "USR001738",
+                    "baseline_median": 1618.52,
+                    "baseline_mad": 1463.21,
+                    "injected_amount": 10397.78
+                },
+                {
+                    "sender_user_id": "USR000459",
+                    "baseline_median": 507.12,
+                    "baseline_mad": 145.92,
+                    "injected_amount": 2535.6
+                },
+                {
+                    "sender_user_id": "USR002463",
+                    "baseline_median": 1843.4,
+                    "baseline_mad": 637.39,
+                    "injected_amount": 9217.0
+                },
+                {
+                    "sender_user_id": "USR004543",
+                    "baseline_median": 126.15,
+                    "baseline_mad": 21.74,
+                    "injected_amount": 630.75
+                },
+                {
+                    "sender_user_id": "USR003294",
+                    "baseline_median": 758.38,
+                    "baseline_mad": 66.9,
+                    "injected_amount": 3791.9
+                },
+                {
+                    "sender_user_id": "USR000364",
+                    "baseline_median": 1986.31,
+                    "baseline_mad": 566.76,
+                    "injected_amount": 9931.55
+                },
+                {
+                    "sender_user_id": "USR004510",
+                    "baseline_median": 2321.76,
+                    "baseline_mad": 1517.62,
+                    "injected_amount": 11608.8
+                },
+                {
+                    "sender_user_id": "USR000520",
+                    "baseline_median": 779.62,
+                    "baseline_mad": 293.7,
+                    "injected_amount": 3898.1
+                },
+                {
+                    "sender_user_id": "USR002674",
+                    "baseline_median": 1509.44,
+                    "baseline_mad": 895.92,
+                    "injected_amount": 7547.2
+                },
+                {
+                    "sender_user_id": "USR001277",
+                    "baseline_median": 1040.38,
+                    "baseline_mad": 369.43,
+                    "injected_amount": 5201.9
+                },
+                {
+                    "sender_user_id": "USR000691",
+                    "baseline_median": 587.08,
+                    "baseline_mad": 208.92,
+                    "injected_amount": 2935.4
+                },
+                {
+                    "sender_user_id": "USR004518",
+                    "baseline_median": 1565.42,
+                    "baseline_mad": 1165.3,
+                    "injected_amount": 8557.22
+                },
+                {
+                    "sender_user_id": "USR000055",
+                    "baseline_median": 883.05,
+                    "baseline_mad": 675.64,
+                    "injected_amount": 4936.89
+                },
+                {
+                    "sender_user_id": "USR003959",
+                    "baseline_median": 4476.2,
+                    "baseline_mad": 1677.95,
+                    "injected_amount": 22381.0
+                },
+                {
+                    "sender_user_id": "USR000508",
+                    "baseline_median": 622.38,
+                    "baseline_mad": 35.75,
+                    "injected_amount": 3111.9
+                },
+                {
+                    "sender_user_id": "USR002898",
+                    "baseline_median": 1432.13,
+                    "baseline_mad": 606.27,
+                    "injected_amount": 7160.65
+                },
+                {
+                    "sender_user_id": "USR004202",
+                    "baseline_median": 760.9,
+                    "baseline_mad": 586.77,
+                    "injected_amount": 4281.52
+                },
+                {
+                    "sender_user_id": "USR001794",
+                    "baseline_median": 2919.36,
+                    "baseline_mad": 2462.42,
+                    "injected_amount": 17693.91
+                },
+                {
+                    "sender_user_id": "USR002903",
+                    "baseline_median": 1119.42,
+                    "baseline_mad": 869.4,
+                    "injected_amount": 6335.82
+                },
+                {
+                    "sender_user_id": "USR002801",
+                    "baseline_median": 1514.29,
+                    "baseline_mad": 362.29,
+                    "injected_amount": 7571.45
+                },
+                {
+                    "sender_user_id": "USR004332",
+                    "baseline_median": 2925.68,
+                    "baseline_mad": 2677.53,
+                    "injected_amount": 18990.86
+                },
+                {
+                    "sender_user_id": "USR004335",
+                    "baseline_median": 1053.22,
+                    "baseline_mad": 928.99,
+                    "injected_amount": 6627.16
+                },
+                {
+                    "sender_user_id": "USR002436",
+                    "baseline_median": 2550.92,
+                    "baseline_mad": 1809.25,
+                    "injected_amount": 13406.42
+                },
+                {
+                    "sender_user_id": "USR003343",
+                    "baseline_median": 1137.37,
+                    "baseline_mad": 264.13,
+                    "injected_amount": 5686.85
+                },
+                {
+                    "sender_user_id": "USR002046",
+                    "baseline_median": 536.79,
+                    "baseline_mad": 317.66,
+                    "injected_amount": 2683.95
+                },
+                {
+                    "sender_user_id": "USR000315",
+                    "baseline_median": 1218.4,
+                    "baseline_mad": 1045.77,
+                    "injected_amount": 7493.02
+                },
+                {
+                    "sender_user_id": "USR004385",
+                    "baseline_median": 778.74,
+                    "baseline_mad": 374.0,
+                    "injected_amount": 3893.7
+                },
+                {
+                    "sender_user_id": "USR004285",
+                    "baseline_median": 3329.46,
+                    "baseline_mad": 1964.46,
+                    "injected_amount": 16647.3
+                },
+                {
+                    "sender_user_id": "USR001106",
+                    "baseline_median": 2612.89,
+                    "baseline_mad": 1411.75,
+                    "injected_amount": 13064.48
+                },
+                {
+                    "sender_user_id": "USR004017",
+                    "baseline_median": 1781.83,
+                    "baseline_mad": 174.78,
+                    "injected_amount": 8909.15
+                },
+                {
+                    "sender_user_id": "USR001131",
+                    "baseline_median": 1120.49,
+                    "baseline_mad": 41.4,
+                    "injected_amount": 5602.45
+                },
+                {
+                    "sender_user_id": "USR003949",
+                    "baseline_median": 2042.47,
+                    "baseline_mad": 750.22,
+                    "injected_amount": 10212.35
+                },
+                {
+                    "sender_user_id": "USR003325",
+                    "baseline_median": 1155.55,
+                    "baseline_mad": 542.63,
+                    "injected_amount": 5777.75
+                },
+                {
+                    "sender_user_id": "USR000321",
+                    "baseline_median": 740.41,
+                    "baseline_mad": 114.04,
+                    "injected_amount": 3702.05
+                },
+                {
+                    "sender_user_id": "USR004862",
+                    "baseline_median": 686.84,
+                    "baseline_mad": 477.17,
+                    "injected_amount": 3549.83
+                },
+                {
+                    "sender_user_id": "USR004816",
+                    "baseline_median": 1227.13,
+                    "baseline_mad": 570.37,
+                    "injected_amount": 6135.68
+                },
+                {
+                    "sender_user_id": "USR000010",
+                    "baseline_median": 1143.48,
+                    "baseline_mad": 200.43,
+                    "injected_amount": 5717.4
+                },
+                {
+                    "sender_user_id": "USR000830",
+                    "baseline_median": 1296.74,
+                    "baseline_mad": 649.56,
+                    "injected_amount": 6483.7
+                },
+                {
+                    "sender_user_id": "USR003655",
+                    "baseline_median": 1341.24,
+                    "baseline_mad": 401.93,
+                    "injected_amount": 6706.22
+                },
+                {
+                    "sender_user_id": "USR001114",
+                    "baseline_median": 1120.01,
+                    "baseline_mad": 612.3,
+                    "injected_amount": 5600.03
+                },
+                {
+                    "sender_user_id": "USR000779",
+                    "baseline_median": 731.06,
+                    "baseline_mad": 633.02,
+                    "injected_amount": 4529.18
+                },
+                {
+                    "sender_user_id": "USR001706",
+                    "baseline_median": 542.19,
+                    "baseline_mad": 481.24,
+                    "injected_amount": 3429.63
+                },
+                {
+                    "sender_user_id": "USR000477",
+                    "baseline_median": 452.04,
+                    "baseline_mad": 199.93,
+                    "injected_amount": 2260.22
+                },
+                {
+                    "sender_user_id": "USR003415",
+                    "baseline_median": 1023.98,
+                    "baseline_mad": 903.58,
+                    "injected_amount": 6445.46
+                },
+                {
+                    "sender_user_id": "USR004791",
+                    "baseline_median": 648.71,
+                    "baseline_mad": 508.05,
+                    "injected_amount": 3697.01
+                },
+                {
+                    "sender_user_id": "USR004338",
+                    "baseline_median": 513.99,
+                    "baseline_mad": 388.58,
+                    "injected_amount": 2845.47
+                },
+                {
+                    "sender_user_id": "USR004371",
+                    "baseline_median": 553.26,
+                    "baseline_mad": 159.47,
+                    "injected_amount": 2766.3
+                },
+                {
+                    "sender_user_id": "USR002542",
+                    "baseline_median": 781.57,
+                    "baseline_mad": 159.85,
+                    "injected_amount": 3907.85
+                },
+                {
+                    "sender_user_id": "USR001036",
+                    "baseline_median": 1307.36,
+                    "baseline_mad": 358.5,
+                    "injected_amount": 6536.8
+                },
+                {
+                    "sender_user_id": "USR002752",
+                    "baseline_median": 905.83,
+                    "baseline_mad": 501.29,
+                    "injected_amount": 4529.12
+                },
+                {
+                    "sender_user_id": "USR001068",
+                    "baseline_median": 863.08,
+                    "baseline_mad": 595.95,
+                    "injected_amount": 4438.78
+                },
+                {
+                    "sender_user_id": "USR000539",
+                    "baseline_median": 1002.63,
+                    "baseline_mad": 765.5,
+                    "injected_amount": 5595.66
+                },
+                {
+                    "sender_user_id": "USR004963",
+                    "baseline_median": 4105.0,
+                    "baseline_mad": 3037.21,
+                    "injected_amount": 22328.26
+                },
+                {
+                    "sender_user_id": "USR004885",
+                    "baseline_median": 1727.03,
+                    "baseline_mad": 1209.47,
+                    "injected_amount": 8983.85
+                },
+                {
+                    "sender_user_id": "USR003220",
+                    "baseline_median": 882.65,
+                    "baseline_mad": 508.68,
+                    "injected_amount": 4413.27
+                },
+                {
+                    "sender_user_id": "USR003165",
+                    "baseline_median": 1117.7,
+                    "baseline_mad": 871.86,
+                    "injected_amount": 6348.83
+                },
+                {
+                    "sender_user_id": "USR003948",
+                    "baseline_median": 712.16,
+                    "baseline_mad": 604.14,
+                    "injected_amount": 4337.0
+                },
+                {
+                    "sender_user_id": "USR002071",
+                    "baseline_median": 1709.24,
+                    "baseline_mad": 1100.69,
+                    "injected_amount": 8546.2
+                },
+                {
+                    "sender_user_id": "USR001886",
+                    "baseline_median": 869.9,
+                    "baseline_mad": 328.82,
+                    "injected_amount": 4349.5
+                },
+                {
+                    "sender_user_id": "USR000025",
+                    "baseline_median": 703.2,
+                    "baseline_mad": 444.95,
+                    "injected_amount": 3516.0
+                },
+                {
+                    "sender_user_id": "USR003156",
+                    "baseline_median": 1073.27,
+                    "baseline_mad": 753.63,
+                    "injected_amount": 5595.05
+                },
+                {
+                    "sender_user_id": "USR000788",
+                    "baseline_median": 6426.8,
+                    "baseline_mad": 3004.67,
+                    "injected_amount": 32134.0
+                },
+                {
+                    "sender_user_id": "USR004015",
+                    "baseline_median": 1196.66,
+                    "baseline_mad": 897.23,
+                    "injected_amount": 6580.04
+                },
+                {
+                    "sender_user_id": "USR002292",
+                    "baseline_median": 1179.85,
+                    "baseline_mad": 451.46,
+                    "injected_amount": 5899.23
+                },
+                {
+                    "sender_user_id": "USR003787",
+                    "baseline_median": 853.66,
+                    "baseline_mad": 701.42,
+                    "injected_amount": 5062.18
+                },
+                {
+                    "sender_user_id": "USR004120",
+                    "baseline_median": 575.32,
+                    "baseline_mad": 60.78,
+                    "injected_amount": 2876.6
+                },
+                {
+                    "sender_user_id": "USR001291",
+                    "baseline_median": 1188.31,
+                    "baseline_mad": 590.06,
+                    "injected_amount": 5941.55
+                },
+                {
+                    "sender_user_id": "USR004062",
+                    "baseline_median": 163.2,
+                    "baseline_mad": 105.67,
+                    "injected_amount": 816.0
+                },
+                {
+                    "sender_user_id": "USR001564",
+                    "baseline_median": 1823.75,
+                    "baseline_mad": 1490.62,
+                    "injected_amount": 10767.47
+                },
+                {
+                    "sender_user_id": "USR003438",
+                    "baseline_median": 751.44,
+                    "baseline_mad": 139.34,
+                    "injected_amount": 3757.2
+                },
+                {
+                    "sender_user_id": "USR000436",
+                    "baseline_median": 711.23,
+                    "baseline_mad": 126.16,
+                    "injected_amount": 3556.15
+                },
+                {
+                    "sender_user_id": "USR002439",
+                    "baseline_median": 2491.87,
+                    "baseline_mad": 718.78,
+                    "injected_amount": 12459.35
+                },
+                {
+                    "sender_user_id": "USR003988",
+                    "baseline_median": 1025.06,
+                    "baseline_mad": 741.23,
+                    "injected_amount": 5472.44
+                },
+                {
+                    "sender_user_id": "USR002160",
+                    "baseline_median": 1423.42,
+                    "baseline_mad": 426.77,
+                    "injected_amount": 7117.12
+                },
+                {
+                    "sender_user_id": "USR004286",
+                    "baseline_median": 1051.15,
+                    "baseline_mad": 791.72,
+                    "injected_amount": 5801.47
+                },
+                {
+                    "sender_user_id": "USR002550",
+                    "baseline_median": 752.01,
+                    "baseline_mad": 496.19,
+                    "injected_amount": 3760.07
+                },
+                {
+                    "sender_user_id": "USR002533",
+                    "baseline_median": 2959.91,
+                    "baseline_mad": 2513.04,
+                    "injected_amount": 18038.12
+                },
+                {
+                    "sender_user_id": "USR003790",
+                    "baseline_median": 1970.96,
+                    "baseline_mad": 1433.73,
+                    "injected_amount": 10573.35
+                },
+                {
+                    "sender_user_id": "USR004060",
+                    "baseline_median": 824.54,
+                    "baseline_mad": 404.44,
+                    "injected_amount": 4122.7
+                },
+                {
+                    "sender_user_id": "USR001304",
+                    "baseline_median": 594.62,
+                    "baseline_mad": 211.41,
+                    "injected_amount": 2973.07
+                },
+                {
+                    "sender_user_id": "USR002906",
+                    "baseline_median": 3692.37,
+                    "baseline_mad": 59.01,
+                    "injected_amount": 18461.85
+                },
+                {
+                    "sender_user_id": "USR000299",
+                    "baseline_median": 1632.09,
+                    "baseline_mad": 655.48,
+                    "injected_amount": 8160.45
+                },
+                {
+                    "sender_user_id": "USR001857",
+                    "baseline_median": 3379.34,
+                    "baseline_mad": 1804.32,
+                    "injected_amount": 16896.7
+                },
+                {
+                    "sender_user_id": "USR002726",
+                    "baseline_median": 2776.39,
+                    "baseline_mad": 1826.07,
+                    "injected_amount": 13881.95
+                },
+                {
+                    "sender_user_id": "USR002611",
+                    "baseline_median": 776.43,
+                    "baseline_mad": 213.51,
+                    "injected_amount": 3882.15
+                },
+                {
+                    "sender_user_id": "USR001486",
+                    "baseline_median": 1686.89,
+                    "baseline_mad": 166.79,
+                    "injected_amount": 8434.45
+                },
+                {
+                    "sender_user_id": "USR001178",
+                    "baseline_median": 3259.22,
+                    "baseline_mad": 2489.68,
+                    "injected_amount": 18197.3
+                },
+                {
+                    "sender_user_id": "USR001987",
+                    "baseline_median": 837.01,
+                    "baseline_mad": 340.75,
+                    "injected_amount": 4185.05
+                },
+                {
+                    "sender_user_id": "USR002755",
+                    "baseline_median": 5902.72,
+                    "baseline_mad": 1308.66,
+                    "injected_amount": 29513.6
+                },
+                {
+                    "sender_user_id": "USR001229",
+                    "baseline_median": 2442.31,
+                    "baseline_mad": 1194.49,
+                    "injected_amount": 12211.53
+                },
+                {
+                    "sender_user_id": "USR000782",
+                    "baseline_median": 1141.52,
+                    "baseline_mad": 821.92,
+                    "injected_amount": 6073.04
+                },
+                {
+                    "sender_user_id": "USR001967",
+                    "baseline_median": 1865.65,
+                    "baseline_mad": 793.37,
+                    "injected_amount": 9328.25
+                },
+                {
+                    "sender_user_id": "USR002010",
+                    "baseline_median": 725.16,
+                    "baseline_mad": 471.64,
+                    "injected_amount": 3625.8
+                },
+                {
+                    "sender_user_id": "USR002567",
+                    "baseline_median": 1280.96,
+                    "baseline_mad": 91.27,
+                    "injected_amount": 6404.8
+                },
+                {
+                    "sender_user_id": "USR004287",
+                    "baseline_median": 1408.48,
+                    "baseline_mad": 816.07,
+                    "injected_amount": 7042.4
+                },
+                {
+                    "sender_user_id": "USR000404",
+                    "baseline_median": 844.04,
+                    "baseline_mad": 612.19,
+                    "injected_amount": 4517.15
+                },
+                {
+                    "sender_user_id": "USR003162",
+                    "baseline_median": 1230.9,
+                    "baseline_mad": 1120.87,
+                    "injected_amount": 7956.12
+                },
+                {
+                    "sender_user_id": "USR001711",
+                    "baseline_median": 185.74,
+                    "baseline_mad": 65.32,
+                    "injected_amount": 928.7
+                },
+                {
+                    "sender_user_id": "USR001952",
+                    "baseline_median": 1504.62,
+                    "baseline_mad": 556.51,
+                    "injected_amount": 7523.1
+                },
+                {
+                    "sender_user_id": "USR004863",
+                    "baseline_median": 3185.11,
+                    "baseline_mad": 2335.71,
+                    "injected_amount": 17199.38
+                },
+                {
+                    "sender_user_id": "USR000905",
+                    "baseline_median": 2047.16,
+                    "baseline_mad": 1419.69,
+                    "injected_amount": 10565.33
+                },
+                {
+                    "sender_user_id": "USR003602",
+                    "baseline_median": 606.6,
+                    "baseline_mad": 226.19,
+                    "injected_amount": 3033.0
+                },
+                {
+                    "sender_user_id": "USR000437",
+                    "baseline_median": 378.9,
+                    "baseline_mad": 126.87,
+                    "injected_amount": 1894.52
+                },
+                {
+                    "sender_user_id": "USR002769",
+                    "baseline_median": 1256.81,
+                    "baseline_mad": 501.23,
+                    "injected_amount": 6284.05
+                },
+                {
+                    "sender_user_id": "USR004602",
+                    "baseline_median": 2625.72,
+                    "baseline_mad": 566.3,
+                    "injected_amount": 13128.6
+                },
+                {
+                    "sender_user_id": "USR001242",
+                    "baseline_median": 779.05,
+                    "baseline_mad": 273.04,
+                    "injected_amount": 3895.27
+                },
+                {
+                    "sender_user_id": "USR003025",
+                    "baseline_median": 797.41,
+                    "baseline_mad": 422.41,
+                    "injected_amount": 3987.05
+                },
+                {
+                    "sender_user_id": "USR004638",
+                    "baseline_median": 528.73,
+                    "baseline_mad": 96.01,
+                    "injected_amount": 2643.65
+                },
+                {
+                    "sender_user_id": "USR000649",
+                    "baseline_median": 936.15,
+                    "baseline_mad": 658.26,
+                    "injected_amount": 4885.74
+                },
+                {
+                    "sender_user_id": "USR003249",
+                    "baseline_median": 2967.09,
+                    "baseline_mad": 2684.73,
+                    "injected_amount": 19075.47
+                },
+                {
+                    "sender_user_id": "USR004746",
+                    "baseline_median": 673.55,
+                    "baseline_mad": 201.52,
+                    "injected_amount": 3367.75
+                },
+                {
+                    "sender_user_id": "USR001119",
+                    "baseline_median": 1165.79,
+                    "baseline_mad": 476.9,
+                    "injected_amount": 5828.95
+                },
+                {
+                    "sender_user_id": "USR003292",
+                    "baseline_median": 359.38,
+                    "baseline_mad": 147.61,
+                    "injected_amount": 1796.9
+                },
+                {
+                    "sender_user_id": "USR002797",
+                    "baseline_median": 1193.36,
+                    "baseline_mad": 658.32,
+                    "injected_amount": 5966.8
+                },
+                {
+                    "sender_user_id": "USR004189",
+                    "baseline_median": 1141.37,
+                    "baseline_mad": 677.76,
+                    "injected_amount": 5706.82
+                },
+                {
+                    "sender_user_id": "USR000196",
+                    "baseline_median": 380.52,
+                    "baseline_mad": 30.67,
+                    "injected_amount": 1902.62
+                },
+                {
+                    "sender_user_id": "USR003237",
+                    "baseline_median": 4256.58,
+                    "baseline_mad": 3954.53,
+                    "injected_amount": 27983.76
+                },
+                {
+                    "sender_user_id": "USR003140",
+                    "baseline_median": 3142.32,
+                    "baseline_mad": 1870.33,
+                    "injected_amount": 15711.6
+                },
+                {
+                    "sender_user_id": "USR000571",
+                    "baseline_median": 841.57,
+                    "baseline_mad": 202.69,
+                    "injected_amount": 4207.85
+                },
+                {
+                    "sender_user_id": "USR004097",
+                    "baseline_median": 3925.84,
+                    "baseline_mad": 3173.58,
+                    "injected_amount": 22967.32
+                },
+                {
+                    "sender_user_id": "USR001803",
+                    "baseline_median": 1078.45,
+                    "baseline_mad": 586.93,
+                    "injected_amount": 5392.25
+                },
+                {
+                    "sender_user_id": "USR004291",
+                    "baseline_median": 436.0,
+                    "baseline_mad": 200.24,
+                    "injected_amount": 2180.0
+                },
+                {
+                    "sender_user_id": "USR003823",
+                    "baseline_median": 1095.99,
+                    "baseline_mad": 410.2,
+                    "injected_amount": 5479.95
+                },
+                {
+                    "sender_user_id": "USR001350",
+                    "baseline_median": 1183.34,
+                    "baseline_mad": 843.55,
+                    "injected_amount": 6244.63
+                },
+                {
+                    "sender_user_id": "USR001785",
+                    "baseline_median": 1437.79,
+                    "baseline_mad": 1276.96,
+                    "injected_amount": 9099.55
+                },
+                {
+                    "sender_user_id": "USR003648",
+                    "baseline_median": 1363.22,
+                    "baseline_mad": 1088.77,
+                    "injected_amount": 7895.84
+                },
+                {
+                    "sender_user_id": "USR002566",
+                    "baseline_median": 672.41,
+                    "baseline_mad": 312.94,
+                    "injected_amount": 3362.05
+                },
+                {
+                    "sender_user_id": "USR002880",
+                    "baseline_median": 518.47,
+                    "baseline_mad": 351.44,
+                    "injected_amount": 2627.11
+                },
+                {
+                    "sender_user_id": "USR000807",
+                    "baseline_median": 1549.7,
+                    "baseline_mad": 704.27,
+                    "injected_amount": 7748.5
+                },
+                {
+                    "sender_user_id": "USR000843",
+                    "baseline_median": 2962.64,
+                    "baseline_mad": 2714.43,
+                    "injected_amount": 19249.22
+                },
+                {
+                    "sender_user_id": "USR004288",
+                    "baseline_median": 252.49,
+                    "baseline_mad": 94.88,
+                    "injected_amount": 1262.45
+                },
+                {
+                    "sender_user_id": "USR004167",
+                    "baseline_median": 1835.66,
+                    "baseline_mad": 1102.9,
+                    "injected_amount": 9178.33
+                },
+                {
+                    "sender_user_id": "USR000002",
+                    "baseline_median": 323.62,
+                    "baseline_mad": 220.94,
+                    "injected_amount": 1649.26
+                },
+                {
+                    "sender_user_id": "USR000230",
+                    "baseline_median": 828.21,
+                    "baseline_mad": 609.78,
+                    "injected_amount": 4486.89
+                },
+                {
+                    "sender_user_id": "USR001925",
+                    "baseline_median": 906.93,
+                    "baseline_mad": 557.9,
+                    "injected_amount": 4534.67
+                },
+                {
+                    "sender_user_id": "USR001416",
+                    "baseline_median": 1540.36,
+                    "baseline_mad": 389.51,
+                    "injected_amount": 7701.77
+                },
+                {
+                    "sender_user_id": "USR001606",
+                    "baseline_median": 351.75,
+                    "baseline_mad": 6.85,
+                    "injected_amount": 1758.75
+                },
+                {
+                    "sender_user_id": "USR001261",
+                    "baseline_median": 2073.04,
+                    "baseline_mad": 1389.79,
+                    "injected_amount": 10411.78
+                },
+                {
+                    "sender_user_id": "USR002588",
+                    "baseline_median": 1306.05,
+                    "baseline_mad": 263.78,
+                    "injected_amount": 6530.25
+                },
+                {
+                    "sender_user_id": "USR000966",
+                    "baseline_median": 910.18,
+                    "baseline_mad": 441.89,
+                    "injected_amount": 4550.9
+                },
+                {
+                    "sender_user_id": "USR000827",
+                    "baseline_median": 1020.52,
+                    "baseline_mad": 682.05,
+                    "injected_amount": 5112.85
+                },
+                {
+                    "sender_user_id": "USR000428",
+                    "baseline_median": 3317.94,
+                    "baseline_mad": 1992.81,
+                    "injected_amount": 16589.7
+                },
+                {
+                    "sender_user_id": "USR003658",
+                    "baseline_median": 419.83,
+                    "baseline_mad": 330.62,
+                    "injected_amount": 2403.55
+                },
+                {
+                    "sender_user_id": "USR004174",
+                    "baseline_median": 1104.1,
+                    "baseline_mad": 118.56,
+                    "injected_amount": 5520.48
+                },
+                {
+                    "sender_user_id": "USR002240",
+                    "baseline_median": 1425.76,
+                    "baseline_mad": 893.35,
+                    "injected_amount": 7128.8
+                },
+                {
+                    "sender_user_id": "USR001793",
+                    "baseline_median": 1896.02,
+                    "baseline_mad": 1370.68,
+                    "injected_amount": 10120.1
+                },
+                {
+                    "sender_user_id": "USR002632",
+                    "baseline_median": 1899.11,
+                    "baseline_mad": 1704.52,
+                    "injected_amount": 12126.23
+                },
+                {
+                    "sender_user_id": "USR004281",
+                    "baseline_median": 1086.52,
+                    "baseline_mad": 478.41,
+                    "injected_amount": 5432.6
+                },
+                {
+                    "sender_user_id": "USR004621",
+                    "baseline_median": 1413.07,
+                    "baseline_mad": 98.15,
+                    "injected_amount": 7065.35
+                },
+                {
+                    "sender_user_id": "USR003332",
+                    "baseline_median": 551.2,
+                    "baseline_mad": 483.15,
+                    "injected_amount": 3450.1
+                },
+                {
+                    "sender_user_id": "USR000466",
+                    "baseline_median": 1016.78,
+                    "baseline_mad": 201.07,
+                    "injected_amount": 5083.9
+                },
+                {
+                    "sender_user_id": "USR002333",
+                    "baseline_median": 784.71,
+                    "baseline_mad": 416.92,
+                    "injected_amount": 3923.55
+                },
+                {
+                    "sender_user_id": "USR003618",
+                    "baseline_median": 550.32,
+                    "baseline_mad": 24.34,
+                    "injected_amount": 2751.6
+                },
+                {
+                    "sender_user_id": "USR004873",
+                    "baseline_median": 813.05,
+                    "baseline_mad": 316.41,
+                    "injected_amount": 4065.25
+                },
+                {
+                    "sender_user_id": "USR004596",
+                    "baseline_median": 667.25,
+                    "baseline_mad": 313.27,
+                    "injected_amount": 3336.28
+                },
+                {
+                    "sender_user_id": "USR001023",
+                    "baseline_median": 535.72,
+                    "baseline_mad": 162.25,
+                    "injected_amount": 2678.6
+                },
+                {
+                    "sender_user_id": "USR004867",
+                    "baseline_median": 938.46,
+                    "baseline_mad": 580.06,
+                    "injected_amount": 4692.3
+                },
+                {
+                    "sender_user_id": "USR001392",
+                    "baseline_median": 789.74,
+                    "baseline_mad": 532.2,
+                    "injected_amount": 3982.94
+                },
+                {
+                    "sender_user_id": "USR002761",
+                    "baseline_median": 416.66,
+                    "baseline_mad": 141.42,
+                    "injected_amount": 2083.3
+                },
+                {
+                    "sender_user_id": "USR000162",
+                    "baseline_median": 1997.83,
+                    "baseline_mad": 697.26,
+                    "injected_amount": 9989.15
+                },
+                {
+                    "sender_user_id": "USR001050",
+                    "baseline_median": 3172.81,
+                    "baseline_mad": 2184.01,
+                    "injected_amount": 16276.87
+                },
+                {
+                    "sender_user_id": "USR003323",
+                    "baseline_median": 1219.56,
+                    "baseline_mad": 942.48,
+                    "injected_amount": 6874.44
+                },
+                {
+                    "sender_user_id": "USR000695",
+                    "baseline_median": 1815.57,
+                    "baseline_mad": 1557.78,
+                    "injected_amount": 11162.24
+                },
+                {
+                    "sender_user_id": "USR002102",
+                    "baseline_median": 690.33,
+                    "baseline_mad": 381.41,
+                    "injected_amount": 3451.62
+                },
+                {
+                    "sender_user_id": "USR004175",
+                    "baseline_median": 792.03,
+                    "baseline_mad": 123.1,
+                    "injected_amount": 3960.15
+                },
+                {
+                    "sender_user_id": "USR003670",
+                    "baseline_median": 802.15,
+                    "baseline_mad": 682.53,
+                    "injected_amount": 4897.33
+                },
+                {
+                    "sender_user_id": "USR002966",
+                    "baseline_median": 2199.01,
+                    "baseline_mad": 1120.43,
+                    "injected_amount": 10995.03
+                },
+                {
+                    "sender_user_id": "USR003167",
+                    "baseline_median": 1230.45,
+                    "baseline_mad": 6.24,
+                    "injected_amount": 6152.25
+                },
+                {
+                    "sender_user_id": "USR000758",
+                    "baseline_median": 554.4,
+                    "baseline_mad": 288.09,
+                    "injected_amount": 2772.0
+                },
+                {
+                    "sender_user_id": "USR003356",
+                    "baseline_median": 669.55,
+                    "baseline_mad": 338.47,
+                    "injected_amount": 3347.75
+                },
+                {
+                    "sender_user_id": "USR003003",
+                    "baseline_median": 279.62,
+                    "baseline_mad": 144.53,
+                    "injected_amount": 1398.1
+                },
+                {
+                    "sender_user_id": "USR004817",
+                    "baseline_median": 622.86,
+                    "baseline_mad": 158.09,
+                    "injected_amount": 3114.3
+                },
+                {
+                    "sender_user_id": "USR002247",
+                    "baseline_median": 1840.36,
+                    "baseline_mad": 313.42,
+                    "injected_amount": 9201.8
+                },
+                {
+                    "sender_user_id": "USR004042",
+                    "baseline_median": 1774.85,
+                    "baseline_mad": 79.88,
+                    "injected_amount": 8874.23
+                },
+                {
+                    "sender_user_id": "USR001483",
+                    "baseline_median": 10099.11,
+                    "baseline_mad": 54.5,
+                    "injected_amount": 50495.55
+                },
+                {
+                    "sender_user_id": "USR001529",
+                    "baseline_median": 597.33,
+                    "baseline_mad": 395.58,
+                    "injected_amount": 2986.65
+                },
+                {
+                    "sender_user_id": "USR004821",
+                    "baseline_median": 967.96,
+                    "baseline_mad": 791.44,
+                    "injected_amount": 5716.6
+                },
+                {
+                    "sender_user_id": "USR001975",
+                    "baseline_median": 617.92,
+                    "baseline_mad": 414.83,
+                    "injected_amount": 3106.9
+                },
+                {
+                    "sender_user_id": "USR003650",
+                    "baseline_median": 728.84,
+                    "baseline_mad": 330.39,
+                    "injected_amount": 3644.2
+                },
+                {
+                    "sender_user_id": "USR001823",
+                    "baseline_median": 1625.36,
+                    "baseline_mad": 549.36,
+                    "injected_amount": 8126.8
+                },
+                {
+                    "sender_user_id": "USR000386",
+                    "baseline_median": 667.15,
+                    "baseline_mad": 65.29,
+                    "injected_amount": 3335.75
+                },
+                {
+                    "sender_user_id": "USR000077",
+                    "baseline_median": 1507.23,
+                    "baseline_mad": 893.26,
+                    "injected_amount": 7536.17
+                },
+                {
+                    "sender_user_id": "USR002170",
+                    "baseline_median": 1241.84,
+                    "baseline_mad": 157.29,
+                    "injected_amount": 6209.2
+                },
+                {
+                    "sender_user_id": "USR001928",
+                    "baseline_median": 626.06,
+                    "baseline_mad": 382.6,
+                    "injected_amount": 3130.3
+                },
+                {
+                    "sender_user_id": "USR003816",
+                    "baseline_median": 883.01,
+                    "baseline_mad": 160.16,
+                    "injected_amount": 4415.05
+                },
+                {
+                    "sender_user_id": "USR000086",
+                    "baseline_median": 1690.6,
+                    "baseline_mad": 1598.43,
+                    "injected_amount": 11281.18
+                },
+                {
+                    "sender_user_id": "USR000925",
+                    "baseline_median": 434.88,
+                    "baseline_mad": 138.19,
+                    "injected_amount": 2174.4
+                }
+            ]
+        },
+        "unusual_device": {
+            "scenario": "unusual_device",
+            "enabled": true,
+            "target_transactions": 200,
+            "injected_transactions": 200,
+            "selected_users": 200,
+            "device_ownership_validated": true,
+            "fraud_ratio": 0.01,
+            "injection_details": [
+                {
+                    "sender_user_id": "USR000119",
+                    "transaction_id": "TXN00008572",
+                    "original_device_id": "DEV000170",
+                    "injected_device_id": "DEV000172"
+                },
+                {
+                    "sender_user_id": "USR004824",
+                    "transaction_id": "TXN00007076",
+                    "original_device_id": "DEV006758",
+                    "injected_device_id": "DEV006757"
+                },
+                {
+                    "sender_user_id": "USR000583",
+                    "transaction_id": "TXN00015201",
+                    "original_device_id": "DEV000822",
+                    "injected_device_id": "DEV000821"
+                },
+                {
+                    "sender_user_id": "USR003556",
+                    "transaction_id": "TXN00011046",
+                    "original_device_id": "DEV005007",
+                    "injected_device_id": "DEV005006"
+                },
+                {
+                    "sender_user_id": "USR000706",
+                    "transaction_id": "TXN00003706",
+                    "original_device_id": "DEV000994",
+                    "injected_device_id": "DEV000995"
+                },
+                {
+                    "sender_user_id": "USR001046",
+                    "transaction_id": "TXN00007868",
+                    "original_device_id": "DEV001464",
+                    "injected_device_id": "DEV001463"
+                },
+                {
+                    "sender_user_id": "USR004964",
+                    "transaction_id": "TXN00006101",
+                    "original_device_id": "DEV006948",
+                    "injected_device_id": "DEV006949"
+                },
+                {
+                    "sender_user_id": "USR004047",
+                    "transaction_id": "TXN00015178",
+                    "original_device_id": "DEV005699",
+                    "injected_device_id": "DEV005700"
+                },
+                {
+                    "sender_user_id": "USR002942",
+                    "transaction_id": "TXN00006572",
+                    "original_device_id": "DEV004137",
+                    "injected_device_id": "DEV004138"
+                },
+                {
+                    "sender_user_id": "USR000295",
+                    "transaction_id": "TXN00003840",
+                    "original_device_id": "DEV000424",
+                    "injected_device_id": "DEV000423"
+                },
+                {
+                    "sender_user_id": "USR000381",
+                    "transaction_id": "TXN00002769",
+                    "original_device_id": "DEV000550",
+                    "injected_device_id": "DEV000551"
+                },
+                {
+                    "sender_user_id": "USR004956",
+                    "transaction_id": "TXN00011335",
+                    "original_device_id": "DEV006936",
+                    "injected_device_id": "DEV006935"
+                },
+                {
+                    "sender_user_id": "USR001895",
+                    "transaction_id": "TXN00005217",
+                    "original_device_id": "DEV002668",
+                    "injected_device_id": "DEV002667"
+                },
+                {
+                    "sender_user_id": "USR001125",
+                    "transaction_id": "TXN00000125",
+                    "original_device_id": "DEV001582",
+                    "injected_device_id": "DEV001581"
+                },
+                {
+                    "sender_user_id": "USR000361",
+                    "transaction_id": "TXN00009180",
+                    "original_device_id": "DEV000524",
+                    "injected_device_id": "DEV000525"
+                },
+                {
+                    "sender_user_id": "USR003546",
+                    "transaction_id": "TXN00016254",
+                    "original_device_id": "DEV004994",
+                    "injected_device_id": "DEV004993"
+                },
+                {
+                    "sender_user_id": "USR004550",
+                    "transaction_id": "TXN00014616",
+                    "original_device_id": "DEV006375",
+                    "injected_device_id": "DEV006376"
+                },
+                {
+                    "sender_user_id": "USR000692",
+                    "transaction_id": "TXN00010169",
+                    "original_device_id": "DEV000975",
+                    "injected_device_id": "DEV000974"
+                },
+                {
+                    "sender_user_id": "USR004700",
+                    "transaction_id": "TXN00009609",
+                    "original_device_id": "DEV006571",
+                    "injected_device_id": "DEV006572"
+                },
+                {
+                    "sender_user_id": "USR000124",
+                    "transaction_id": "TXN00008797",
+                    "original_device_id": "DEV000182",
+                    "injected_device_id": "DEV000181"
+                },
+                {
+                    "sender_user_id": "USR003190",
+                    "transaction_id": "TXN00004730",
+                    "original_device_id": "DEV004496",
+                    "injected_device_id": "DEV004497"
+                },
+                {
+                    "sender_user_id": "USR000341",
+                    "transaction_id": "TXN00017971",
+                    "original_device_id": "DEV000491",
+                    "injected_device_id": "DEV000492"
+                },
+                {
+                    "sender_user_id": "USR003808",
+                    "transaction_id": "TXN00014467",
+                    "original_device_id": "DEV005364",
+                    "injected_device_id": "DEV005365"
+                },
+                {
+                    "sender_user_id": "USR001221",
+                    "transaction_id": "TXN00008672",
+                    "original_device_id": "DEV001711",
+                    "injected_device_id": "DEV001710"
+                },
+                {
+                    "sender_user_id": "USR001743",
+                    "transaction_id": "TXN00015982",
+                    "original_device_id": "DEV002448",
+                    "injected_device_id": "DEV002449"
+                },
+                {
+                    "sender_user_id": "USR003771",
+                    "transaction_id": "TXN00008315",
+                    "original_device_id": "DEV005309",
+                    "injected_device_id": "DEV005308"
+                },
+                {
+                    "sender_user_id": "USR003354",
+                    "transaction_id": "TXN00000159",
+                    "original_device_id": "DEV004715",
+                    "injected_device_id": "DEV004716"
+                },
+                {
+                    "sender_user_id": "USR001984",
+                    "transaction_id": "TXN00018803",
+                    "original_device_id": "DEV002797",
+                    "injected_device_id": "DEV002796"
+                },
+                {
+                    "sender_user_id": "USR003639",
+                    "transaction_id": "TXN00009599",
+                    "original_device_id": "DEV005128",
+                    "injected_device_id": "DEV005129"
+                },
+                {
+                    "sender_user_id": "USR000635",
+                    "transaction_id": "TXN00011307",
+                    "original_device_id": "DEV000898",
+                    "injected_device_id": "DEV000896"
+                },
+                {
+                    "sender_user_id": "USR000495",
+                    "transaction_id": "TXN00017412",
+                    "original_device_id": "DEV000700",
+                    "injected_device_id": "DEV000702"
+                },
+                {
+                    "sender_user_id": "USR000947",
+                    "transaction_id": "TXN00000302",
+                    "original_device_id": "DEV001326",
+                    "injected_device_id": "DEV001327"
+                },
+                {
+                    "sender_user_id": "USR002478",
+                    "transaction_id": "TXN00011232",
+                    "original_device_id": "DEV003488",
+                    "injected_device_id": "DEV003489"
+                },
+                {
+                    "sender_user_id": "USR004371",
+                    "transaction_id": "TXN00011538",
+                    "original_device_id": "DEV006139",
+                    "injected_device_id": "DEV006137"
+                },
+                {
+                    "sender_user_id": "USR000273",
+                    "transaction_id": "TXN00010829",
+                    "original_device_id": "DEV000390",
+                    "injected_device_id": "DEV000391"
+                },
+                {
+                    "sender_user_id": "USR001484",
+                    "transaction_id": "TXN00003041",
+                    "original_device_id": "DEV002086",
+                    "injected_device_id": "DEV002087"
+                },
+                {
+                    "sender_user_id": "USR003125",
+                    "transaction_id": "TXN00009410",
+                    "original_device_id": "DEV004409",
+                    "injected_device_id": "DEV004408"
+                },
+                {
+                    "sender_user_id": "USR001917",
+                    "transaction_id": "TXN00006283",
+                    "original_device_id": "DEV002701",
+                    "injected_device_id": "DEV002702"
+                },
+                {
+                    "sender_user_id": "USR003611",
+                    "transaction_id": "TXN00008102",
+                    "original_device_id": "DEV005088",
+                    "injected_device_id": "DEV005087"
+                },
+                {
+                    "sender_user_id": "USR004008",
+                    "transaction_id": "TXN00003133",
+                    "original_device_id": "DEV005647",
+                    "injected_device_id": "DEV005645"
+                },
+                {
+                    "sender_user_id": "USR002055",
+                    "transaction_id": "TXN00005877",
+                    "original_device_id": "DEV002898",
+                    "injected_device_id": "DEV002896"
+                },
+                {
+                    "sender_user_id": "USR003458",
+                    "transaction_id": "TXN00008766",
+                    "original_device_id": "DEV004862",
+                    "injected_device_id": "DEV004861"
+                },
+                {
+                    "sender_user_id": "USR004821",
+                    "transaction_id": "TXN00009470",
+                    "original_device_id": "DEV006750",
+                    "injected_device_id": "DEV006751"
+                },
+                {
+                    "sender_user_id": "USR003953",
+                    "transaction_id": "TXN00005858",
+                    "original_device_id": "DEV005571",
+                    "injected_device_id": "DEV005572"
+                },
+                {
+                    "sender_user_id": "USR001689",
+                    "transaction_id": "TXN00017591",
+                    "original_device_id": "DEV002371",
+                    "injected_device_id": "DEV002372"
+                },
+                {
+                    "sender_user_id": "USR000872",
+                    "transaction_id": "TXN00016552",
+                    "original_device_id": "DEV001229",
+                    "injected_device_id": "DEV001230"
+                },
+                {
+                    "sender_user_id": "USR001904",
+                    "transaction_id": "TXN00015619",
+                    "original_device_id": "DEV002683",
+                    "injected_device_id": "DEV002682"
+                },
+                {
+                    "sender_user_id": "USR004536",
+                    "transaction_id": "TXN00019397",
+                    "original_device_id": "DEV006359",
+                    "injected_device_id": "DEV006358"
+                },
+                {
+                    "sender_user_id": "USR001947",
+                    "transaction_id": "TXN00001533",
+                    "original_device_id": "DEV002743",
+                    "injected_device_id": "DEV002742"
+                },
+                {
+                    "sender_user_id": "USR004685",
+                    "transaction_id": "TXN00013617",
+                    "original_device_id": "DEV006554",
+                    "injected_device_id": "DEV006555"
+                },
+                {
+                    "sender_user_id": "USR003866",
+                    "transaction_id": "TXN00000606",
+                    "original_device_id": "DEV005447",
+                    "injected_device_id": "DEV005446"
+                },
+                {
+                    "sender_user_id": "USR001006",
+                    "transaction_id": "TXN00019652",
+                    "original_device_id": "DEV001401",
+                    "injected_device_id": "DEV001402"
+                },
+                {
+                    "sender_user_id": "USR004739",
+                    "transaction_id": "TXN00010438",
+                    "original_device_id": "DEV006632",
+                    "injected_device_id": "DEV006631"
+                },
+                {
+                    "sender_user_id": "USR000691",
+                    "transaction_id": "TXN00013232",
+                    "original_device_id": "DEV000971",
+                    "injected_device_id": "DEV000973"
+                },
+                {
+                    "sender_user_id": "USR000738",
+                    "transaction_id": "TXN00006966",
+                    "original_device_id": "DEV001037",
+                    "injected_device_id": "DEV001038"
+                },
+                {
+                    "sender_user_id": "USR000406",
+                    "transaction_id": "TXN00004187",
+                    "original_device_id": "DEV000581",
+                    "injected_device_id": "DEV000582"
+                },
+                {
+                    "sender_user_id": "USR001651",
+                    "transaction_id": "TXN00008666",
+                    "original_device_id": "DEV002320",
+                    "injected_device_id": "DEV002321"
+                },
+                {
+                    "sender_user_id": "USR002275",
+                    "transaction_id": "TXN00012678",
+                    "original_device_id": "DEV003200",
+                    "injected_device_id": "DEV003201"
+                },
+                {
+                    "sender_user_id": "USR003290",
+                    "transaction_id": "TXN00007769",
+                    "original_device_id": "DEV004626",
+                    "injected_device_id": "DEV004627"
+                },
+                {
+                    "sender_user_id": "USR003117",
+                    "transaction_id": "TXN00015337",
+                    "original_device_id": "DEV004393",
+                    "injected_device_id": "DEV004392"
+                },
+                {
+                    "sender_user_id": "USR003302",
+                    "transaction_id": "TXN00007484",
+                    "original_device_id": "DEV004646",
+                    "injected_device_id": "DEV004644"
+                },
+                {
+                    "sender_user_id": "USR003235",
+                    "transaction_id": "TXN00015951",
+                    "original_device_id": "DEV004556",
+                    "injected_device_id": "DEV004557"
+                },
+                {
+                    "sender_user_id": "USR004404",
+                    "transaction_id": "TXN00013162",
+                    "original_device_id": "DEV006180",
+                    "injected_device_id": "DEV006179"
+                },
+                {
+                    "sender_user_id": "USR000080",
+                    "transaction_id": "TXN00004867",
+                    "original_device_id": "DEV000117",
+                    "injected_device_id": "DEV000116"
+                },
+                {
+                    "sender_user_id": "USR004957",
+                    "transaction_id": "TXN00009789",
+                    "original_device_id": "DEV006937",
+                    "injected_device_id": "DEV006938"
+                },
+                {
+                    "sender_user_id": "USR002338",
+                    "transaction_id": "TXN00017486",
+                    "original_device_id": "DEV003291",
+                    "injected_device_id": "DEV003292"
+                },
+                {
+                    "sender_user_id": "USR001122",
+                    "transaction_id": "TXN00005280",
+                    "original_device_id": "DEV001577",
+                    "injected_device_id": "DEV001576"
+                },
+                {
+                    "sender_user_id": "USR003171",
+                    "transaction_id": "TXN00001550",
+                    "original_device_id": "DEV004473",
+                    "injected_device_id": "DEV004472"
+                },
+                {
+                    "sender_user_id": "USR004329",
+                    "transaction_id": "TXN00002554",
+                    "original_device_id": "DEV006084",
+                    "injected_device_id": "DEV006083"
+                },
+                {
+                    "sender_user_id": "USR003917",
+                    "transaction_id": "TXN00001119",
+                    "original_device_id": "DEV005524",
+                    "injected_device_id": "DEV005523"
+                },
+                {
+                    "sender_user_id": "USR004412",
+                    "transaction_id": "TXN00019009",
+                    "original_device_id": "DEV006188",
+                    "injected_device_id": "DEV006189"
+                },
+                {
+                    "sender_user_id": "USR001044",
+                    "transaction_id": "TXN00000057",
+                    "original_device_id": "DEV001461",
+                    "injected_device_id": "DEV001460"
+                },
+                {
+                    "sender_user_id": "USR003673",
+                    "transaction_id": "TXN00019979",
+                    "original_device_id": "DEV005174",
+                    "injected_device_id": "DEV005175"
+                },
+                {
+                    "sender_user_id": "USR002395",
+                    "transaction_id": "TXN00009742",
+                    "original_device_id": "DEV003376",
+                    "injected_device_id": "DEV003375"
+                },
+                {
+                    "sender_user_id": "USR000491",
+                    "transaction_id": "TXN00010800",
+                    "original_device_id": "DEV000692",
+                    "injected_device_id": "DEV000693"
+                },
+                {
+                    "sender_user_id": "USR003796",
+                    "transaction_id": "TXN00006609",
+                    "original_device_id": "DEV005344",
+                    "injected_device_id": "DEV005345"
+                },
+                {
+                    "sender_user_id": "USR001928",
+                    "transaction_id": "TXN00005116",
+                    "original_device_id": "DEV002715",
+                    "injected_device_id": "DEV002716"
+                },
+                {
+                    "sender_user_id": "USR002787",
+                    "transaction_id": "TXN00003931",
+                    "original_device_id": "DEV003915",
+                    "injected_device_id": "DEV003914"
+                },
+                {
+                    "sender_user_id": "USR003321",
+                    "transaction_id": "TXN00009959",
+                    "original_device_id": "DEV004672",
+                    "injected_device_id": "DEV004673"
+                },
+                {
+                    "sender_user_id": "USR000695",
+                    "transaction_id": "TXN00019231",
+                    "original_device_id": "DEV000979",
+                    "injected_device_id": "DEV000980"
+                },
+                {
+                    "sender_user_id": "USR000534",
+                    "transaction_id": "TXN00017108",
+                    "original_device_id": "DEV000751",
+                    "injected_device_id": "DEV000750"
+                },
+                {
+                    "sender_user_id": "USR001796",
+                    "transaction_id": "TXN00005892",
+                    "original_device_id": "DEV002527",
+                    "injected_device_id": "DEV002526"
+                },
+                {
+                    "sender_user_id": "USR003663",
+                    "transaction_id": "TXN00009297",
+                    "original_device_id": "DEV005160",
+                    "injected_device_id": "DEV005161"
+                },
+                {
+                    "sender_user_id": "USR002446",
+                    "transaction_id": "TXN00008647",
+                    "original_device_id": "DEV003442",
+                    "injected_device_id": "DEV003444"
+                },
+                {
+                    "sender_user_id": "USR000484",
+                    "transaction_id": "TXN00004780",
+                    "original_device_id": "DEV000682",
+                    "injected_device_id": "DEV000683"
+                },
+                {
+                    "sender_user_id": "USR002179",
+                    "transaction_id": "TXN00000386",
+                    "original_device_id": "DEV003066",
+                    "injected_device_id": "DEV003065"
+                },
+                {
+                    "sender_user_id": "USR004818",
+                    "transaction_id": "TXN00012981",
+                    "original_device_id": "DEV006746",
+                    "injected_device_id": "DEV006745"
+                },
+                {
+                    "sender_user_id": "USR001268",
+                    "transaction_id": "TXN00008854",
+                    "original_device_id": "DEV001769",
+                    "injected_device_id": "DEV001771"
+                },
+                {
+                    "sender_user_id": "USR004927",
+                    "transaction_id": "TXN00005649",
+                    "original_device_id": "DEV006899",
+                    "injected_device_id": "DEV006900"
+                },
+                {
+                    "sender_user_id": "USR004709",
+                    "transaction_id": "TXN00018352",
+                    "original_device_id": "DEV006586",
+                    "injected_device_id": "DEV006585"
+                },
+                {
+                    "sender_user_id": "USR002300",
+                    "transaction_id": "TXN00015512",
+                    "original_device_id": "DEV003238",
+                    "injected_device_id": "DEV003237"
+                },
+                {
+                    "sender_user_id": "USR001298",
+                    "transaction_id": "TXN00004088",
+                    "original_device_id": "DEV001812",
+                    "injected_device_id": "DEV001813"
+                },
+                {
+                    "sender_user_id": "USR000563",
+                    "transaction_id": "TXN00015970",
+                    "original_device_id": "DEV000793",
+                    "injected_device_id": "DEV000795"
+                },
+                {
+                    "sender_user_id": "USR002613",
+                    "transaction_id": "TXN00005893",
+                    "original_device_id": "DEV003670",
+                    "injected_device_id": "DEV003671"
+                },
+                {
+                    "sender_user_id": "USR000899",
+                    "transaction_id": "TXN00017001",
+                    "original_device_id": "DEV001266",
+                    "injected_device_id": "DEV001267"
+                },
+                {
+                    "sender_user_id": "USR003187",
+                    "transaction_id": "TXN00008249",
+                    "original_device_id": "DEV004492",
+                    "injected_device_id": "DEV004493"
+                },
+                {
+                    "sender_user_id": "USR001999",
+                    "transaction_id": "TXN00004702",
+                    "original_device_id": "DEV002814",
+                    "injected_device_id": "DEV002815"
+                },
+                {
+                    "sender_user_id": "USR000449",
+                    "transaction_id": "TXN00001365",
+                    "original_device_id": "DEV000638",
+                    "injected_device_id": "DEV000637"
+                },
+                {
+                    "sender_user_id": "USR000230",
+                    "transaction_id": "TXN00016276",
+                    "original_device_id": "DEV000335",
+                    "injected_device_id": "DEV000336"
+                },
+                {
+                    "sender_user_id": "USR000121",
+                    "transaction_id": "TXN00011974",
+                    "original_device_id": "DEV000176",
+                    "injected_device_id": "DEV000177"
+                },
+                {
+                    "sender_user_id": "USR002827",
+                    "transaction_id": "TXN00015697",
+                    "original_device_id": "DEV003976",
+                    "injected_device_id": "DEV003977"
+                },
+                {
+                    "sender_user_id": "USR001746",
+                    "transaction_id": "TXN00008474",
+                    "original_device_id": "DEV002455",
+                    "injected_device_id": "DEV002454"
+                },
+                {
+                    "sender_user_id": "USR001962",
+                    "transaction_id": "TXN00010405",
+                    "original_device_id": "DEV002768",
+                    "injected_device_id": "DEV002767"
+                },
+                {
+                    "sender_user_id": "USR000605",
+                    "transaction_id": "TXN00000227",
+                    "original_device_id": "DEV000855",
+                    "injected_device_id": "DEV000854"
+                },
+                {
+                    "sender_user_id": "USR002703",
+                    "transaction_id": "TXN00015412",
+                    "original_device_id": "DEV003801",
+                    "injected_device_id": "DEV003802"
+                },
+                {
+                    "sender_user_id": "USR004256",
+                    "transaction_id": "TXN00011098",
+                    "original_device_id": "DEV005990",
+                    "injected_device_id": "DEV005989"
+                },
+                {
+                    "sender_user_id": "USR002995",
+                    "transaction_id": "TXN00015927",
+                    "original_device_id": "DEV004220",
+                    "injected_device_id": "DEV004219"
+                },
+                {
+                    "sender_user_id": "USR000540",
+                    "transaction_id": "TXN00011580",
+                    "original_device_id": "DEV000760",
+                    "injected_device_id": "DEV000761"
+                },
+                {
+                    "sender_user_id": "USR004139",
+                    "transaction_id": "TXN00003554",
+                    "original_device_id": "DEV005815",
+                    "injected_device_id": "DEV005816"
+                },
+                {
+                    "sender_user_id": "USR000321",
+                    "transaction_id": "TXN00006961",
+                    "original_device_id": "DEV000463",
+                    "injected_device_id": "DEV000462"
+                },
+                {
+                    "sender_user_id": "USR002883",
+                    "transaction_id": "TXN00008472",
+                    "original_device_id": "DEV004051",
+                    "injected_device_id": "DEV004052"
+                },
+                {
+                    "sender_user_id": "USR004464",
+                    "transaction_id": "TXN00009928",
+                    "original_device_id": "DEV006265",
+                    "injected_device_id": "DEV006266"
+                },
+                {
+                    "sender_user_id": "USR004209",
+                    "transaction_id": "TXN00000609",
+                    "original_device_id": "DEV005921",
+                    "injected_device_id": "DEV005920"
+                },
+                {
+                    "sender_user_id": "USR000043",
+                    "transaction_id": "TXN00002800",
+                    "original_device_id": "DEV000066",
+                    "injected_device_id": "DEV000067"
+                },
+                {
+                    "sender_user_id": "USR002598",
+                    "transaction_id": "TXN00005302",
+                    "original_device_id": "DEV003648",
+                    "injected_device_id": "DEV003647"
+                },
+                {
+                    "sender_user_id": "USR002610",
+                    "transaction_id": "TXN00011785",
+                    "original_device_id": "DEV003666",
+                    "injected_device_id": "DEV003667"
+                },
+                {
+                    "sender_user_id": "USR004395",
+                    "transaction_id": "TXN00015713",
+                    "original_device_id": "DEV006170",
+                    "injected_device_id": "DEV006169"
+                },
+                {
+                    "sender_user_id": "USR001281",
+                    "transaction_id": "TXN00012641",
+                    "original_device_id": "DEV001792",
+                    "injected_device_id": "DEV001793"
+                },
+                {
+                    "sender_user_id": "USR002016",
+                    "transaction_id": "TXN00015452",
+                    "original_device_id": "DEV002836",
+                    "injected_device_id": "DEV002837"
+                },
+                {
+                    "sender_user_id": "USR003801",
+                    "transaction_id": "TXN00015020",
+                    "original_device_id": "DEV005353",
+                    "injected_device_id": "DEV005355"
+                },
+                {
+                    "sender_user_id": "USR003394",
+                    "transaction_id": "TXN00019788",
+                    "original_device_id": "DEV004775",
+                    "injected_device_id": "DEV004774"
+                },
+                {
+                    "sender_user_id": "USR001236",
+                    "transaction_id": "TXN00016025",
+                    "original_device_id": "DEV001731",
+                    "injected_device_id": "DEV001730"
+                },
+                {
+                    "sender_user_id": "USR001419",
+                    "transaction_id": "TXN00003587",
+                    "original_device_id": "DEV001996",
+                    "injected_device_id": "DEV001997"
+                },
+                {
+                    "sender_user_id": "USR001953",
+                    "transaction_id": "TXN00000119",
+                    "original_device_id": "DEV002754",
+                    "injected_device_id": "DEV002753"
+                },
+                {
+                    "sender_user_id": "USR001032",
+                    "transaction_id": "TXN00016518",
+                    "original_device_id": "DEV001440",
+                    "injected_device_id": "DEV001439"
+                },
+                {
+                    "sender_user_id": "USR003357",
+                    "transaction_id": "TXN00009837",
+                    "original_device_id": "DEV004721",
+                    "injected_device_id": "DEV004722"
+                },
+                {
+                    "sender_user_id": "USR002008",
+                    "transaction_id": "TXN00000290",
+                    "original_device_id": "DEV002825",
+                    "injected_device_id": "DEV002826"
+                },
+                {
+                    "sender_user_id": "USR004394",
+                    "transaction_id": "TXN00010511",
+                    "original_device_id": "DEV006168",
+                    "injected_device_id": "DEV006167"
+                },
+                {
+                    "sender_user_id": "USR000163",
+                    "transaction_id": "TXN00019689",
+                    "original_device_id": "DEV000238",
+                    "injected_device_id": "DEV000236"
+                },
+                {
+                    "sender_user_id": "USR003085",
+                    "transaction_id": "TXN00007751",
+                    "original_device_id": "DEV004346",
+                    "injected_device_id": "DEV004345"
+                },
+                {
+                    "sender_user_id": "USR000304",
+                    "transaction_id": "TXN00014026",
+                    "original_device_id": "DEV000438",
+                    "injected_device_id": "DEV000437"
+                },
+                {
+                    "sender_user_id": "USR000630",
+                    "transaction_id": "TXN00002008",
+                    "original_device_id": "DEV000890",
+                    "injected_device_id": "DEV000889"
+                },
+                {
+                    "sender_user_id": "USR004181",
+                    "transaction_id": "TXN00015626",
+                    "original_device_id": "DEV005876",
+                    "injected_device_id": "DEV005875"
+                },
+                {
+                    "sender_user_id": "USR002376",
+                    "transaction_id": "TXN00002696",
+                    "original_device_id": "DEV003344",
+                    "injected_device_id": "DEV003345"
+                },
+                {
+                    "sender_user_id": "USR004928",
+                    "transaction_id": "TXN00017281",
+                    "original_device_id": "DEV006901",
+                    "injected_device_id": "DEV006902"
+                },
+                {
+                    "sender_user_id": "USR002281",
+                    "transaction_id": "TXN00009586",
+                    "original_device_id": "DEV003210",
+                    "injected_device_id": "DEV003209"
+                },
+                {
+                    "sender_user_id": "USR003297",
+                    "transaction_id": "TXN00001716",
+                    "original_device_id": "DEV004635",
+                    "injected_device_id": "DEV004634"
+                },
+                {
+                    "sender_user_id": "USR004290",
+                    "transaction_id": "TXN00012329",
+                    "original_device_id": "DEV006030",
+                    "injected_device_id": "DEV006031"
+                },
+                {
+                    "sender_user_id": "USR002507",
+                    "transaction_id": "TXN00018103",
+                    "original_device_id": "DEV003528",
+                    "injected_device_id": "DEV003527"
+                },
+                {
+                    "sender_user_id": "USR004028",
+                    "transaction_id": "TXN00009006",
+                    "original_device_id": "DEV005674",
+                    "injected_device_id": "DEV005673"
+                },
+                {
+                    "sender_user_id": "USR001036",
+                    "transaction_id": "TXN00007167",
+                    "original_device_id": "DEV001446",
+                    "injected_device_id": "DEV001448"
+                },
+                {
+                    "sender_user_id": "USR003054",
+                    "transaction_id": "TXN00018083",
+                    "original_device_id": "DEV004299",
+                    "injected_device_id": "DEV004298"
+                },
+                {
+                    "sender_user_id": "USR004012",
+                    "transaction_id": "TXN00012939",
+                    "original_device_id": "DEV005653",
+                    "injected_device_id": "DEV005654"
+                },
+                {
+                    "sender_user_id": "USR001659",
+                    "transaction_id": "TXN00006560",
+                    "original_device_id": "DEV002331",
+                    "injected_device_id": "DEV002330"
+                },
+                {
+                    "sender_user_id": "USR000882",
+                    "transaction_id": "TXN00010331",
+                    "original_device_id": "DEV001245",
+                    "injected_device_id": "DEV001244"
+                },
+                {
+                    "sender_user_id": "USR004486",
+                    "transaction_id": "TXN00013243",
+                    "original_device_id": "DEV006292",
+                    "injected_device_id": "DEV006294"
+                },
+                {
+                    "sender_user_id": "USR002964",
+                    "transaction_id": "TXN00019396",
+                    "original_device_id": "DEV004174",
+                    "injected_device_id": "DEV004173"
+                },
+                {
+                    "sender_user_id": "USR001546",
+                    "transaction_id": "TXN00016746",
+                    "original_device_id": "DEV002183",
+                    "injected_device_id": "DEV002182"
+                },
+                {
+                    "sender_user_id": "USR003565",
+                    "transaction_id": "TXN00005173",
+                    "original_device_id": "DEV005023",
+                    "injected_device_id": "DEV005022"
+                },
+                {
+                    "sender_user_id": "USR000654",
+                    "transaction_id": "TXN00003124",
+                    "original_device_id": "DEV000921",
+                    "injected_device_id": "DEV000922"
+                },
+                {
+                    "sender_user_id": "USR003118",
+                    "transaction_id": "TXN00008083",
+                    "original_device_id": "DEV004395",
+                    "injected_device_id": "DEV004394"
+                },
+                {
+                    "sender_user_id": "USR002512",
+                    "transaction_id": "TXN00009678",
+                    "original_device_id": "DEV003534",
+                    "injected_device_id": "DEV003535"
+                },
+                {
+                    "sender_user_id": "USR002627",
+                    "transaction_id": "TXN00018394",
+                    "original_device_id": "DEV003692",
+                    "injected_device_id": "DEV003691"
+                },
+                {
+                    "sender_user_id": "USR002570",
+                    "transaction_id": "TXN00009534",
+                    "original_device_id": "DEV003611",
+                    "injected_device_id": "DEV003610"
+                },
+                {
+                    "sender_user_id": "USR003511",
+                    "transaction_id": "TXN00004429",
+                    "original_device_id": "DEV004937",
+                    "injected_device_id": "DEV004936"
+                },
+                {
+                    "sender_user_id": "USR003434",
+                    "transaction_id": "TXN00015643",
+                    "original_device_id": "DEV004828",
+                    "injected_device_id": "DEV004827"
+                },
+                {
+                    "sender_user_id": "USR001804",
+                    "transaction_id": "TXN00011161",
+                    "original_device_id": "DEV002542",
+                    "injected_device_id": "DEV002541"
+                },
+                {
+                    "sender_user_id": "USR003957",
+                    "transaction_id": "TXN00006066",
+                    "original_device_id": "DEV005578",
+                    "injected_device_id": "DEV005579"
+                },
+                {
+                    "sender_user_id": "USR001864",
+                    "transaction_id": "TXN00006134",
+                    "original_device_id": "DEV002624",
+                    "injected_device_id": "DEV002623"
+                },
+                {
+                    "sender_user_id": "USR001429",
+                    "transaction_id": "TXN00003244",
+                    "original_device_id": "DEV002011",
+                    "injected_device_id": "DEV002012"
+                },
+                {
+                    "sender_user_id": "USR003813",
+                    "transaction_id": "TXN00005197",
+                    "original_device_id": "DEV005371",
+                    "injected_device_id": "DEV005370"
+                },
+                {
+                    "sender_user_id": "USR002390",
+                    "transaction_id": "TXN00014118",
+                    "original_device_id": "DEV003369",
+                    "injected_device_id": "DEV003368"
+                },
+                {
+                    "sender_user_id": "USR000265",
+                    "transaction_id": "TXN00002681",
+                    "original_device_id": "DEV000378",
+                    "injected_device_id": "DEV000379"
+                },
+                {
+                    "sender_user_id": "USR003759",
+                    "transaction_id": "TXN00014487",
+                    "original_device_id": "DEV005291",
+                    "injected_device_id": "DEV005290"
+                },
+                {
+                    "sender_user_id": "USR001193",
+                    "transaction_id": "TXN00004558",
+                    "original_device_id": "DEV001668",
+                    "injected_device_id": "DEV001666"
+                },
+                {
+                    "sender_user_id": "USR002222",
+                    "transaction_id": "TXN00019195",
+                    "original_device_id": "DEV003127",
+                    "injected_device_id": "DEV003128"
+                },
+                {
+                    "sender_user_id": "USR001076",
+                    "transaction_id": "TXN00006335",
+                    "original_device_id": "DEV001506",
+                    "injected_device_id": "DEV001505"
+                },
+                {
+                    "sender_user_id": "USR003095",
+                    "transaction_id": "TXN00001554",
+                    "original_device_id": "DEV004360",
+                    "injected_device_id": "DEV004361"
+                },
+                {
+                    "sender_user_id": "USR000747",
+                    "transaction_id": "TXN00011837",
+                    "original_device_id": "DEV001052",
+                    "injected_device_id": "DEV001050"
+                },
+                {
+                    "sender_user_id": "USR003869",
+                    "transaction_id": "TXN00012321",
+                    "original_device_id": "DEV005453",
+                    "injected_device_id": "DEV005452"
+                },
+                {
+                    "sender_user_id": "USR004840",
+                    "transaction_id": "TXN00018145",
+                    "original_device_id": "DEV006779",
+                    "injected_device_id": "DEV006781"
+                },
+                {
+                    "sender_user_id": "USR002253",
+                    "transaction_id": "TXN00006232",
+                    "original_device_id": "DEV003173",
+                    "injected_device_id": "DEV003172"
+                },
+                {
+                    "sender_user_id": "USR000823",
+                    "transaction_id": "TXN00010692",
+                    "original_device_id": "DEV001157",
+                    "injected_device_id": "DEV001156"
+                },
+                {
+                    "sender_user_id": "USR003749",
+                    "transaction_id": "TXN00004156",
+                    "original_device_id": "DEV005279",
+                    "injected_device_id": "DEV005278"
+                },
+                {
+                    "sender_user_id": "USR003166",
+                    "transaction_id": "TXN00002482",
+                    "original_device_id": "DEV004464",
+                    "injected_device_id": "DEV004463"
+                },
+                {
+                    "sender_user_id": "USR003205",
+                    "transaction_id": "TXN00002820",
+                    "original_device_id": "DEV004522",
+                    "injected_device_id": "DEV004521"
+                },
+                {
+                    "sender_user_id": "USR001900",
+                    "transaction_id": "TXN00011005",
+                    "original_device_id": "DEV002675",
+                    "injected_device_id": "DEV002677"
+                },
+                {
+                    "sender_user_id": "USR004224",
+                    "transaction_id": "TXN00007347",
+                    "original_device_id": "DEV005943",
+                    "injected_device_id": "DEV005941"
+                },
+                {
+                    "sender_user_id": "USR001567",
+                    "transaction_id": "TXN00011405",
+                    "original_device_id": "DEV002212",
+                    "injected_device_id": "DEV002211"
+                },
+                {
+                    "sender_user_id": "USR003042",
+                    "transaction_id": "TXN00003237",
+                    "original_device_id": "DEV004280",
+                    "injected_device_id": "DEV004282"
+                },
+                {
+                    "sender_user_id": "USR002949",
+                    "transaction_id": "TXN00006890",
+                    "original_device_id": "DEV004150",
+                    "injected_device_id": "DEV004151"
+                },
+                {
+                    "sender_user_id": "USR004888",
+                    "transaction_id": "TXN00010128",
+                    "original_device_id": "DEV006842",
+                    "injected_device_id": "DEV006841"
+                },
+                {
+                    "sender_user_id": "USR001799",
+                    "transaction_id": "TXN00007728",
+                    "original_device_id": "DEV002533",
+                    "injected_device_id": "DEV002532"
+                },
+                {
+                    "sender_user_id": "USR000541",
+                    "transaction_id": "TXN00016749",
+                    "original_device_id": "DEV000763",
+                    "injected_device_id": "DEV000762"
+                },
+                {
+                    "sender_user_id": "USR004720",
+                    "transaction_id": "TXN00011212",
+                    "original_device_id": "DEV006602",
+                    "injected_device_id": "DEV006601"
+                },
+                {
+                    "sender_user_id": "USR002311",
+                    "transaction_id": "TXN00013536",
+                    "original_device_id": "DEV003254",
+                    "injected_device_id": "DEV003253"
+                },
+                {
+                    "sender_user_id": "USR002307",
+                    "transaction_id": "TXN00015247",
+                    "original_device_id": "DEV003249",
+                    "injected_device_id": "DEV003248"
+                },
+                {
+                    "sender_user_id": "USR004103",
+                    "transaction_id": "TXN00018879",
+                    "original_device_id": "DEV005771",
+                    "injected_device_id": "DEV005770"
+                },
+                {
+                    "sender_user_id": "USR003489",
+                    "transaction_id": "TXN00013282",
+                    "original_device_id": "DEV004907",
+                    "injected_device_id": "DEV004906"
+                },
+                {
+                    "sender_user_id": "USR003838",
+                    "transaction_id": "TXN00010163",
+                    "original_device_id": "DEV005406",
+                    "injected_device_id": "DEV005407"
+                },
+                {
+                    "sender_user_id": "USR004414",
+                    "transaction_id": "TXN00011453",
+                    "original_device_id": "DEV006191",
+                    "injected_device_id": "DEV006192"
+                },
+                {
+                    "sender_user_id": "USR000866",
+                    "transaction_id": "TXN00011300",
+                    "original_device_id": "DEV001218",
+                    "injected_device_id": "DEV001219"
+                },
+                {
+                    "sender_user_id": "USR001911",
+                    "transaction_id": "TXN00016568",
+                    "original_device_id": "DEV002694",
+                    "injected_device_id": "DEV002693"
+                },
+                {
+                    "sender_user_id": "USR000841",
+                    "transaction_id": "TXN00017254",
+                    "original_device_id": "DEV001183",
+                    "injected_device_id": "DEV001184"
+                },
+                {
+                    "sender_user_id": "USR001520",
+                    "transaction_id": "TXN00015016",
+                    "original_device_id": "DEV002141",
+                    "injected_device_id": "DEV002142"
+                },
+                {
+                    "sender_user_id": "USR001273",
+                    "transaction_id": "TXN00011708",
+                    "original_device_id": "DEV001780",
+                    "injected_device_id": "DEV001779"
+                },
+                {
+                    "sender_user_id": "USR003211",
+                    "transaction_id": "TXN00005625",
+                    "original_device_id": "DEV004531",
+                    "injected_device_id": "DEV004529"
+                },
+                {
+                    "sender_user_id": "USR000552",
+                    "transaction_id": "TXN00005838",
+                    "original_device_id": "DEV000776",
+                    "injected_device_id": "DEV000777"
+                },
+                {
+                    "sender_user_id": "USR003122",
+                    "transaction_id": "TXN00013503",
+                    "original_device_id": "DEV004403",
+                    "injected_device_id": "DEV004404"
+                },
+                {
+                    "sender_user_id": "USR000350",
+                    "transaction_id": "TXN00014536",
+                    "original_device_id": "DEV000507",
+                    "injected_device_id": "DEV000508"
+                }
+            ]
+        },
+        "unusual_timing": {
+            "scenario": "unusual_timing",
+            "enabled": true,
+            "target_transactions": 150,
+            "injected_transactions": 150,
+            "selected_users": 150,
+            "preferred_hours": {
+                "start": 7,
+                "end": 23
+            },
+            "unusual_hours": {
+                "start": 0,
+                "end": 5
+            },
+            "minimum_history_transactions": 2,
+            "transaction_dates_preserved": true,
+            "fraud_ratio": 0.0075,
+            "injection_details": [
+                {
+                    "sender_user_id": "USR001794",
+                    "transaction_id": "TXN00005060",
+                    "original_timestamp": "2026-11-07 23:55:50",
+                    "injected_timestamp": "2026-11-07 01:43:47"
+                },
+                {
+                    "sender_user_id": "USR003268",
+                    "transaction_id": "TXN00009019",
+                    "original_timestamp": "2026-01-20 05:43:36",
+                    "injected_timestamp": "2026-01-20 01:05:46"
+                },
+                {
+                    "sender_user_id": "USR001398",
+                    "transaction_id": "TXN00016449",
+                    "original_timestamp": "2026-09-18 13:19:03",
+                    "injected_timestamp": "2026-09-18 01:34:33"
+                },
+                {
+                    "sender_user_id": "USR001260",
+                    "transaction_id": "TXN00009170",
+                    "original_timestamp": "2026-12-12 06:49:08",
+                    "injected_timestamp": "2026-12-12 05:44:37"
+                },
+                {
+                    "sender_user_id": "USR004499",
+                    "transaction_id": "TXN00009487",
+                    "original_timestamp": "2026-05-30 19:36:57",
+                    "injected_timestamp": "2026-05-30 05:56:38"
+                },
+                {
+                    "sender_user_id": "USR003337",
+                    "transaction_id": "TXN00006883",
+                    "original_timestamp": "2026-11-18 05:51:46",
+                    "injected_timestamp": "2026-11-18 01:56:24"
+                },
+                {
+                    "sender_user_id": "USR004259",
+                    "transaction_id": "TXN00002201",
+                    "original_timestamp": "2026-01-31 18:49:32",
+                    "injected_timestamp": "2026-01-31 02:44:09"
+                },
+                {
+                    "sender_user_id": "USR003671",
+                    "transaction_id": "TXN00008902",
+                    "original_timestamp": "2026-09-15 01:34:48",
+                    "injected_timestamp": "2026-09-15 02:01:20"
+                },
+                {
+                    "sender_user_id": "USR001654",
+                    "transaction_id": "TXN00005228",
+                    "original_timestamp": "2026-07-24 01:58:25",
+                    "injected_timestamp": "2026-07-24 02:46:02"
+                },
+                {
+                    "sender_user_id": "USR004529",
+                    "transaction_id": "TXN00013603",
+                    "original_timestamp": "2026-04-13 08:06:05",
+                    "injected_timestamp": "2026-04-13 00:38:49"
+                },
+                {
+                    "sender_user_id": "USR001872",
+                    "transaction_id": "TXN00001443",
+                    "original_timestamp": "2026-06-23 08:53:40",
+                    "injected_timestamp": "2026-06-23 00:07:11"
+                },
+                {
+                    "sender_user_id": "USR002071",
+                    "transaction_id": "TXN00016305",
+                    "original_timestamp": "2026-07-16 17:03:25",
+                    "injected_timestamp": "2026-07-16 04:39:32"
+                },
+                {
+                    "sender_user_id": "USR004734",
+                    "transaction_id": "TXN00011947",
+                    "original_timestamp": "2026-10-21 01:41:16",
+                    "injected_timestamp": "2026-10-21 02:47:42"
+                },
+                {
+                    "sender_user_id": "USR003420",
+                    "transaction_id": "TXN00018226",
+                    "original_timestamp": "2026-08-21 11:46:48",
+                    "injected_timestamp": "2026-08-21 02:20:20"
+                },
+                {
+                    "sender_user_id": "USR004794",
+                    "transaction_id": "TXN00006102",
+                    "original_timestamp": "2026-03-25 18:55:04",
+                    "injected_timestamp": "2026-03-25 05:30:16"
+                },
+                {
+                    "sender_user_id": "USR003234",
+                    "transaction_id": "TXN00004398",
+                    "original_timestamp": "2026-05-25 12:35:48",
+                    "injected_timestamp": "2026-05-25 05:16:30"
+                },
+                {
+                    "sender_user_id": "USR002464",
+                    "transaction_id": "TXN00018881",
+                    "original_timestamp": "2026-03-11 03:49:44",
+                    "injected_timestamp": "2026-03-11 03:15:42"
+                },
+                {
+                    "sender_user_id": "USR002099",
+                    "transaction_id": "TXN00009317",
+                    "original_timestamp": "2026-06-06 05:34:34",
+                    "injected_timestamp": "2026-06-06 02:17:02"
+                },
+                {
+                    "sender_user_id": "USR004333",
+                    "transaction_id": "TXN00001919",
+                    "original_timestamp": "2026-06-26 00:53:36",
+                    "injected_timestamp": "2026-06-26 02:13:43"
+                },
+                {
+                    "sender_user_id": "USR000367",
+                    "transaction_id": "TXN00008404",
+                    "original_timestamp": "2026-07-16 05:29:10",
+                    "injected_timestamp": "2026-07-16 04:27:17"
+                },
+                {
+                    "sender_user_id": "USR001104",
+                    "transaction_id": "TXN00010406",
+                    "original_timestamp": "2026-09-15 06:47:43",
+                    "injected_timestamp": "2026-09-15 04:30:19"
+                },
+                {
+                    "sender_user_id": "USR001537",
+                    "transaction_id": "TXN00000901",
+                    "original_timestamp": "2026-05-27 05:43:40",
+                    "injected_timestamp": "2026-05-27 03:12:46"
+                },
+                {
+                    "sender_user_id": "USR002341",
+                    "transaction_id": "TXN00004053",
+                    "original_timestamp": "2026-09-05 03:23:56",
+                    "injected_timestamp": "2026-09-05 02:00:42"
+                },
+                {
+                    "sender_user_id": "USR000095",
+                    "transaction_id": "TXN00003194",
+                    "original_timestamp": "2026-05-28 03:55:30",
+                    "injected_timestamp": "2026-05-28 05:33:22"
+                },
+                {
+                    "sender_user_id": "USR001190",
+                    "transaction_id": "TXN00017122",
+                    "original_timestamp": "2026-12-18 23:20:15",
+                    "injected_timestamp": "2026-12-18 01:23:36"
+                },
+                {
+                    "sender_user_id": "USR003718",
+                    "transaction_id": "TXN00019747",
+                    "original_timestamp": "2026-11-30 05:53:53",
+                    "injected_timestamp": "2026-11-30 05:28:56"
+                },
+                {
+                    "sender_user_id": "USR004598",
+                    "transaction_id": "TXN00008077",
+                    "original_timestamp": "2026-08-23 00:48:03",
+                    "injected_timestamp": "2026-08-23 05:20:08"
+                },
+                {
+                    "sender_user_id": "USR002869",
+                    "transaction_id": "TXN00004200",
+                    "original_timestamp": "2026-11-23 01:53:51",
+                    "injected_timestamp": "2026-11-23 01:27:10"
+                },
+                {
+                    "sender_user_id": "USR001747",
+                    "transaction_id": "TXN00015112",
+                    "original_timestamp": "2026-03-22 05:11:56",
+                    "injected_timestamp": "2026-03-22 01:46:01"
+                },
+                {
+                    "sender_user_id": "USR000133",
+                    "transaction_id": "TXN00001224",
+                    "original_timestamp": "2026-01-09 20:13:18",
+                    "injected_timestamp": "2026-01-09 00:53:43"
+                },
+                {
+                    "sender_user_id": "USR001037",
+                    "transaction_id": "TXN00010350",
+                    "original_timestamp": "2026-09-12 02:27:19",
+                    "injected_timestamp": "2026-09-12 03:45:39"
+                },
+                {
+                    "sender_user_id": "USR004415",
+                    "transaction_id": "TXN00003872",
+                    "original_timestamp": "2026-06-11 11:33:07",
+                    "injected_timestamp": "2026-06-11 05:02:25"
+                },
+                {
+                    "sender_user_id": "USR002335",
+                    "transaction_id": "TXN00009617",
+                    "original_timestamp": "2026-03-16 00:38:43",
+                    "injected_timestamp": "2026-03-16 01:04:56"
+                },
+                {
+                    "sender_user_id": "USR003190",
+                    "transaction_id": "TXN00007655",
+                    "original_timestamp": "2026-08-17 17:25:52",
+                    "injected_timestamp": "2026-08-17 02:06:43"
+                },
+                {
+                    "sender_user_id": "USR003971",
+                    "transaction_id": "TXN00013051",
+                    "original_timestamp": "2026-12-16 11:27:02",
+                    "injected_timestamp": "2026-12-16 01:21:11"
+                },
+                {
+                    "sender_user_id": "USR000255",
+                    "transaction_id": "TXN00011332",
+                    "original_timestamp": "2026-10-31 01:24:00",
+                    "injected_timestamp": "2026-10-31 02:15:42"
+                },
+                {
+                    "sender_user_id": "USR003928",
+                    "transaction_id": "TXN00019837",
+                    "original_timestamp": "2026-08-14 23:43:12",
+                    "injected_timestamp": "2026-08-14 00:32:52"
+                },
+                {
+                    "sender_user_id": "USR000373",
+                    "transaction_id": "TXN00015451",
+                    "original_timestamp": "2026-05-13 05:33:49",
+                    "injected_timestamp": "2026-05-13 02:40:14"
+                },
+                {
+                    "sender_user_id": "USR002451",
+                    "transaction_id": "TXN00005690",
+                    "original_timestamp": "2026-04-03 23:50:20",
+                    "injected_timestamp": "2026-04-03 05:56:40"
+                },
+                {
+                    "sender_user_id": "USR003509",
+                    "transaction_id": "TXN00001066",
+                    "original_timestamp": "2026-04-02 19:09:51",
+                    "injected_timestamp": "2026-04-02 04:46:32"
+                },
+                {
+                    "sender_user_id": "USR000704",
+                    "transaction_id": "TXN00006703",
+                    "original_timestamp": "2026-09-10 13:34:48",
+                    "injected_timestamp": "2026-09-10 04:03:13"
+                },
+                {
+                    "sender_user_id": "USR001333",
+                    "transaction_id": "TXN00015206",
+                    "original_timestamp": "2026-11-25 01:18:33",
+                    "injected_timestamp": "2026-11-25 00:30:26"
+                },
+                {
+                    "sender_user_id": "USR003520",
+                    "transaction_id": "TXN00009186",
+                    "original_timestamp": "2026-02-03 02:33:28",
+                    "injected_timestamp": "2026-02-03 05:38:53"
+                },
+                {
+                    "sender_user_id": "USR002304",
+                    "transaction_id": "TXN00018812",
+                    "original_timestamp": "2026-05-19 04:26:28",
+                    "injected_timestamp": "2026-05-19 04:05:35"
+                },
+                {
+                    "sender_user_id": "USR001960",
+                    "transaction_id": "TXN00017714",
+                    "original_timestamp": "2026-07-21 10:32:44",
+                    "injected_timestamp": "2026-07-21 01:16:26"
+                },
+                {
+                    "sender_user_id": "USR001610",
+                    "transaction_id": "TXN00008945",
+                    "original_timestamp": "2026-03-21 18:22:27",
+                    "injected_timestamp": "2026-03-21 00:00:12"
+                },
+                {
+                    "sender_user_id": "USR003815",
+                    "transaction_id": "TXN00000745",
+                    "original_timestamp": "2026-09-03 23:25:08",
+                    "injected_timestamp": "2026-09-03 00:27:21"
+                },
+                {
+                    "sender_user_id": "USR001920",
+                    "transaction_id": "TXN00002330",
+                    "original_timestamp": "2026-07-16 12:10:22",
+                    "injected_timestamp": "2026-07-16 02:55:16"
+                },
+                {
+                    "sender_user_id": "USR001770",
+                    "transaction_id": "TXN00005444",
+                    "original_timestamp": "2026-10-17 03:40:06",
+                    "injected_timestamp": "2026-10-17 00:58:05"
+                },
+                {
+                    "sender_user_id": "USR001427",
+                    "transaction_id": "TXN00013042",
+                    "original_timestamp": "2026-09-05 23:10:50",
+                    "injected_timestamp": "2026-09-05 02:56:34"
+                },
+                {
+                    "sender_user_id": "USR003829",
+                    "transaction_id": "TXN00001751",
+                    "original_timestamp": "2026-04-20 04:34:58",
+                    "injected_timestamp": "2026-04-20 01:55:17"
+                },
+                {
+                    "sender_user_id": "USR004159",
+                    "transaction_id": "TXN00003623",
+                    "original_timestamp": "2026-11-17 05:41:03",
+                    "injected_timestamp": "2026-11-17 05:58:59"
+                },
+                {
+                    "sender_user_id": "USR003793",
+                    "transaction_id": "TXN00000970",
+                    "original_timestamp": "2026-12-20 23:03:11",
+                    "injected_timestamp": "2026-12-20 01:59:13"
+                },
+                {
+                    "sender_user_id": "USR004077",
+                    "transaction_id": "TXN00008071",
+                    "original_timestamp": "2026-03-19 06:08:35",
+                    "injected_timestamp": "2026-03-19 04:10:17"
+                },
+                {
+                    "sender_user_id": "USR000504",
+                    "transaction_id": "TXN00018488",
+                    "original_timestamp": "2026-04-06 13:35:55",
+                    "injected_timestamp": "2026-04-06 02:36:48"
+                },
+                {
+                    "sender_user_id": "USR004840",
+                    "transaction_id": "TXN00004768",
+                    "original_timestamp": "2026-08-02 02:47:26",
+                    "injected_timestamp": "2026-08-02 02:09:28"
+                },
+                {
+                    "sender_user_id": "USR004188",
+                    "transaction_id": "TXN00000563",
+                    "original_timestamp": "2026-09-05 11:54:00",
+                    "injected_timestamp": "2026-09-05 04:26:28"
+                },
+                {
+                    "sender_user_id": "USR003814",
+                    "transaction_id": "TXN00003051",
+                    "original_timestamp": "2026-10-24 02:25:41",
+                    "injected_timestamp": "2026-10-24 04:48:54"
+                },
+                {
+                    "sender_user_id": "USR003615",
+                    "transaction_id": "TXN00007454",
+                    "original_timestamp": "2026-07-03 17:01:56",
+                    "injected_timestamp": "2026-07-03 05:00:50"
+                },
+                {
+                    "sender_user_id": "USR001568",
+                    "transaction_id": "TXN00007684",
+                    "original_timestamp": "2026-03-01 02:03:58",
+                    "injected_timestamp": "2026-03-01 00:44:36"
+                },
+                {
+                    "sender_user_id": "USR004097",
+                    "transaction_id": "TXN00013777",
+                    "original_timestamp": "2026-11-10 01:43:23",
+                    "injected_timestamp": "2026-11-10 05:26:05"
+                },
+                {
+                    "sender_user_id": "USR004596",
+                    "transaction_id": "TXN00009840",
+                    "original_timestamp": "2026-05-17 05:46:27",
+                    "injected_timestamp": "2026-05-17 05:47:11"
+                },
+                {
+                    "sender_user_id": "USR000706",
+                    "transaction_id": "TXN00007483",
+                    "original_timestamp": "2026-01-22 22:57:14",
+                    "injected_timestamp": "2026-01-22 00:27:36"
+                },
+                {
+                    "sender_user_id": "USR001422",
+                    "transaction_id": "TXN00019129",
+                    "original_timestamp": "2026-11-16 16:46:29",
+                    "injected_timestamp": "2026-11-16 04:56:32"
+                },
+                {
+                    "sender_user_id": "USR004651",
+                    "transaction_id": "TXN00004552",
+                    "original_timestamp": "2026-08-03 04:13:51",
+                    "injected_timestamp": "2026-08-03 03:21:22"
+                },
+                {
+                    "sender_user_id": "USR004226",
+                    "transaction_id": "TXN00005013",
+                    "original_timestamp": "2026-02-09 04:35:54",
+                    "injected_timestamp": "2026-02-09 02:46:27"
+                },
+                {
+                    "sender_user_id": "USR003589",
+                    "transaction_id": "TXN00018766",
+                    "original_timestamp": "2026-01-29 04:51:53",
+                    "injected_timestamp": "2026-01-29 03:56:45"
+                },
+                {
+                    "sender_user_id": "USR004590",
+                    "transaction_id": "TXN00015998",
+                    "original_timestamp": "2026-12-14 03:56:55",
+                    "injected_timestamp": "2026-12-14 01:51:06"
+                },
+                {
+                    "sender_user_id": "USR004041",
+                    "transaction_id": "TXN00010960",
+                    "original_timestamp": "2026-02-13 05:00:42",
+                    "injected_timestamp": "2026-02-13 02:32:17"
+                },
+                {
+                    "sender_user_id": "USR000755",
+                    "transaction_id": "TXN00017937",
+                    "original_timestamp": "2026-09-26 02:14:06",
+                    "injected_timestamp": "2026-09-26 03:41:48"
+                },
+                {
+                    "sender_user_id": "USR000176",
+                    "transaction_id": "TXN00019479",
+                    "original_timestamp": "2026-06-04 21:03:36",
+                    "injected_timestamp": "2026-06-04 04:37:20"
+                },
+                {
+                    "sender_user_id": "USR003567",
+                    "transaction_id": "TXN00010055",
+                    "original_timestamp": "2026-02-15 06:20:10",
+                    "injected_timestamp": "2026-02-15 05:42:49"
+                },
+                {
+                    "sender_user_id": "USR000338",
+                    "transaction_id": "TXN00008230",
+                    "original_timestamp": "2026-11-30 05:36:02",
+                    "injected_timestamp": "2026-11-30 03:39:58"
+                },
+                {
+                    "sender_user_id": "USR003549",
+                    "transaction_id": "TXN00019537",
+                    "original_timestamp": "2026-08-10 06:19:51",
+                    "injected_timestamp": "2026-08-10 05:18:56"
+                },
+                {
+                    "sender_user_id": "USR000086",
+                    "transaction_id": "TXN00004457",
+                    "original_timestamp": "2026-09-01 14:04:16",
+                    "injected_timestamp": "2026-09-01 04:21:00"
+                },
+                {
+                    "sender_user_id": "USR001336",
+                    "transaction_id": "TXN00000238",
+                    "original_timestamp": "2026-05-07 02:40:38",
+                    "injected_timestamp": "2026-05-07 02:59:05"
+                },
+                {
+                    "sender_user_id": "USR003148",
+                    "transaction_id": "TXN00012797",
+                    "original_timestamp": "2026-11-21 18:49:06",
+                    "injected_timestamp": "2026-11-21 02:49:01"
+                },
+                {
+                    "sender_user_id": "USR001331",
+                    "transaction_id": "TXN00014549",
+                    "original_timestamp": "2026-03-05 03:47:39",
+                    "injected_timestamp": "2026-03-05 04:27:14"
+                },
+                {
+                    "sender_user_id": "USR001551",
+                    "transaction_id": "TXN00014783",
+                    "original_timestamp": "2026-07-14 03:36:05",
+                    "injected_timestamp": "2026-07-14 00:47:21"
+                },
+                {
+                    "sender_user_id": "USR004481",
+                    "transaction_id": "TXN00008986",
+                    "original_timestamp": "2026-01-01 04:14:55",
+                    "injected_timestamp": "2026-01-01 00:24:22"
+                },
+                {
+                    "sender_user_id": "USR002802",
+                    "transaction_id": "TXN00000699",
+                    "original_timestamp": "2026-10-16 14:22:07",
+                    "injected_timestamp": "2026-10-16 04:53:22"
+                },
+                {
+                    "sender_user_id": "USR003651",
+                    "transaction_id": "TXN00002430",
+                    "original_timestamp": "2026-02-14 16:22:32",
+                    "injected_timestamp": "2026-02-14 05:24:28"
+                },
+                {
+                    "sender_user_id": "USR000212",
+                    "transaction_id": "TXN00002766",
+                    "original_timestamp": "2026-05-05 14:52:40",
+                    "injected_timestamp": "2026-05-05 05:51:49"
+                },
+                {
+                    "sender_user_id": "USR003330",
+                    "transaction_id": "TXN00004488",
+                    "original_timestamp": "2026-08-30 23:08:03",
+                    "injected_timestamp": "2026-08-30 03:33:28"
+                },
+                {
+                    "sender_user_id": "USR001170",
+                    "transaction_id": "TXN00015456",
+                    "original_timestamp": "2026-07-01 03:57:39",
+                    "injected_timestamp": "2026-07-01 04:23:51"
+                },
+                {
+                    "sender_user_id": "USR000930",
+                    "transaction_id": "TXN00012807",
+                    "original_timestamp": "2026-10-15 23:09:51",
+                    "injected_timestamp": "2026-10-15 03:08:28"
+                },
+                {
+                    "sender_user_id": "USR002302",
+                    "transaction_id": "TXN00001609",
+                    "original_timestamp": "2026-07-31 03:34:23",
+                    "injected_timestamp": "2026-07-31 00:27:17"
+                },
+                {
+                    "sender_user_id": "USR003211",
+                    "transaction_id": "TXN00005717",
+                    "original_timestamp": "2026-11-03 04:29:34",
+                    "injected_timestamp": "2026-11-03 02:40:49"
+                },
+                {
+                    "sender_user_id": "USR004558",
+                    "transaction_id": "TXN00007818",
+                    "original_timestamp": "2026-01-23 02:24:37",
+                    "injected_timestamp": "2026-01-23 05:07:10"
+                },
+                {
+                    "sender_user_id": "USR002123",
+                    "transaction_id": "TXN00000222",
+                    "original_timestamp": "2026-06-27 15:39:16",
+                    "injected_timestamp": "2026-06-27 04:54:18"
+                },
+                {
+                    "sender_user_id": "USR001621",
+                    "transaction_id": "TXN00017634",
+                    "original_timestamp": "2026-08-16 02:17:35",
+                    "injected_timestamp": "2026-08-16 05:07:44"
+                },
+                {
+                    "sender_user_id": "USR002792",
+                    "transaction_id": "TXN00008706",
+                    "original_timestamp": "2026-06-28 02:48:50",
+                    "injected_timestamp": "2026-06-28 02:09:03"
+                },
+                {
+                    "sender_user_id": "USR002169",
+                    "transaction_id": "TXN00009449",
+                    "original_timestamp": "2026-01-27 07:57:15",
+                    "injected_timestamp": "2026-01-27 00:57:07"
+                },
+                {
+                    "sender_user_id": "USR003228",
+                    "transaction_id": "TXN00017157",
+                    "original_timestamp": "2026-10-04 02:42:02",
+                    "injected_timestamp": "2026-10-04 03:37:49"
+                },
+                {
+                    "sender_user_id": "USR002739",
+                    "transaction_id": "TXN00014116",
+                    "original_timestamp": "2026-05-24 09:02:32",
+                    "injected_timestamp": "2026-05-24 04:04:55"
+                },
+                {
+                    "sender_user_id": "USR001704",
+                    "transaction_id": "TXN00011026",
+                    "original_timestamp": "2026-01-16 04:01:39",
+                    "injected_timestamp": "2026-01-16 03:59:54"
+                },
+                {
+                    "sender_user_id": "USR002236",
+                    "transaction_id": "TXN00012479",
+                    "original_timestamp": "2026-12-03 05:56:40",
+                    "injected_timestamp": "2026-12-03 01:12:54"
+                },
+                {
+                    "sender_user_id": "USR003204",
+                    "transaction_id": "TXN00008240",
+                    "original_timestamp": "2026-11-05 00:16:44",
+                    "injected_timestamp": "2026-11-05 01:15:10"
+                },
+                {
+                    "sender_user_id": "USR003267",
+                    "transaction_id": "TXN00009812",
+                    "original_timestamp": "2026-07-16 23:40:46",
+                    "injected_timestamp": "2026-07-16 04:09:33"
+                },
+                {
+                    "sender_user_id": "USR002759",
+                    "transaction_id": "TXN00008617",
+                    "original_timestamp": "2026-03-23 01:48:57",
+                    "injected_timestamp": "2026-03-23 03:16:10"
+                },
+                {
+                    "sender_user_id": "USR000200",
+                    "transaction_id": "TXN00014515",
+                    "original_timestamp": "2026-02-27 17:27:42",
+                    "injected_timestamp": "2026-02-27 05:17:46"
+                },
+                {
+                    "sender_user_id": "USR003884",
+                    "transaction_id": "TXN00002211",
+                    "original_timestamp": "2026-07-04 01:37:44",
+                    "injected_timestamp": "2026-07-04 03:25:31"
+                },
+                {
+                    "sender_user_id": "USR000868",
+                    "transaction_id": "TXN00019806",
+                    "original_timestamp": "2026-09-07 02:58:15",
+                    "injected_timestamp": "2026-09-07 00:44:52"
+                },
+                {
+                    "sender_user_id": "USR001971",
+                    "transaction_id": "TXN00013622",
+                    "original_timestamp": "2026-09-15 06:46:32",
+                    "injected_timestamp": "2026-09-15 03:49:24"
+                },
+                {
+                    "sender_user_id": "USR001677",
+                    "transaction_id": "TXN00010007",
+                    "original_timestamp": "2026-12-11 04:15:29",
+                    "injected_timestamp": "2026-12-11 04:52:51"
+                },
+                {
+                    "sender_user_id": "USR000509",
+                    "transaction_id": "TXN00005754",
+                    "original_timestamp": "2026-03-07 06:19:10",
+                    "injected_timestamp": "2026-03-07 05:29:25"
+                },
+                {
+                    "sender_user_id": "USR003899",
+                    "transaction_id": "TXN00014942",
+                    "original_timestamp": "2026-05-13 23:43:59",
+                    "injected_timestamp": "2026-05-13 00:44:15"
+                },
+                {
+                    "sender_user_id": "USR004863",
+                    "transaction_id": "TXN00016364",
+                    "original_timestamp": "2026-10-21 04:06:54",
+                    "injected_timestamp": "2026-10-21 03:23:41"
+                },
+                {
+                    "sender_user_id": "USR002318",
+                    "transaction_id": "TXN00004323",
+                    "original_timestamp": "2026-03-19 20:12:14",
+                    "injected_timestamp": "2026-03-19 02:19:46"
+                },
+                {
+                    "sender_user_id": "USR001295",
+                    "transaction_id": "TXN00005206",
+                    "original_timestamp": "2026-07-08 03:08:40",
+                    "injected_timestamp": "2026-07-08 02:31:26"
+                },
+                {
+                    "sender_user_id": "USR002148",
+                    "transaction_id": "TXN00007515",
+                    "original_timestamp": "2026-08-07 03:13:17",
+                    "injected_timestamp": "2026-08-07 05:44:09"
+                },
+                {
+                    "sender_user_id": "USR002855",
+                    "transaction_id": "TXN00001405",
+                    "original_timestamp": "2026-01-14 17:44:44",
+                    "injected_timestamp": "2026-01-14 00:03:55"
+                },
+                {
+                    "sender_user_id": "USR000531",
+                    "transaction_id": "TXN00015803",
+                    "original_timestamp": "2026-03-25 06:20:00",
+                    "injected_timestamp": "2026-03-25 03:44:22"
+                },
+                {
+                    "sender_user_id": "USR003391",
+                    "transaction_id": "TXN00005238",
+                    "original_timestamp": "2026-10-14 04:47:46",
+                    "injected_timestamp": "2026-10-14 05:23:08"
+                },
+                {
+                    "sender_user_id": "USR004889",
+                    "transaction_id": "TXN00019245",
+                    "original_timestamp": "2026-01-17 23:13:26",
+                    "injected_timestamp": "2026-01-17 03:34:45"
+                },
+                {
+                    "sender_user_id": "USR003717",
+                    "transaction_id": "TXN00002954",
+                    "original_timestamp": "2026-01-25 06:55:49",
+                    "injected_timestamp": "2026-01-25 05:30:40"
+                },
+                {
+                    "sender_user_id": "USR000195",
+                    "transaction_id": "TXN00017482",
+                    "original_timestamp": "2026-05-05 04:35:24",
+                    "injected_timestamp": "2026-05-05 05:59:54"
+                },
+                {
+                    "sender_user_id": "USR001684",
+                    "transaction_id": "TXN00006366",
+                    "original_timestamp": "2026-09-03 16:28:53",
+                    "injected_timestamp": "2026-09-03 05:58:25"
+                },
+                {
+                    "sender_user_id": "USR003284",
+                    "transaction_id": "TXN00013524",
+                    "original_timestamp": "2026-10-08 00:00:07",
+                    "injected_timestamp": "2026-10-08 04:36:02"
+                },
+                {
+                    "sender_user_id": "USR003856",
+                    "transaction_id": "TXN00012534",
+                    "original_timestamp": "2026-02-06 00:40:15",
+                    "injected_timestamp": "2026-02-06 04:14:04"
+                },
+                {
+                    "sender_user_id": "USR004033",
+                    "transaction_id": "TXN00015548",
+                    "original_timestamp": "2026-04-14 13:43:01",
+                    "injected_timestamp": "2026-04-14 02:22:23"
+                },
+                {
+                    "sender_user_id": "USR001348",
+                    "transaction_id": "TXN00012966",
+                    "original_timestamp": "2026-04-11 05:02:50",
+                    "injected_timestamp": "2026-04-11 04:01:53"
+                },
+                {
+                    "sender_user_id": "USR001163",
+                    "transaction_id": "TXN00003746",
+                    "original_timestamp": "2026-01-10 04:32:48",
+                    "injected_timestamp": "2026-01-10 05:01:34"
+                },
+                {
+                    "sender_user_id": "USR004339",
+                    "transaction_id": "TXN00006761",
+                    "original_timestamp": "2026-10-02 02:38:53",
+                    "injected_timestamp": "2026-10-02 00:00:14"
+                },
+                {
+                    "sender_user_id": "USR002329",
+                    "transaction_id": "TXN00004233",
+                    "original_timestamp": "2026-08-01 23:29:16",
+                    "injected_timestamp": "2026-08-01 04:04:39"
+                },
+                {
+                    "sender_user_id": "USR000380",
+                    "transaction_id": "TXN00018037",
+                    "original_timestamp": "2026-07-26 01:59:05",
+                    "injected_timestamp": "2026-07-26 01:38:11"
+                },
+                {
+                    "sender_user_id": "USR002180",
+                    "transaction_id": "TXN00001011",
+                    "original_timestamp": "2026-11-08 19:36:39",
+                    "injected_timestamp": "2026-11-08 04:03:14"
+                },
+                {
+                    "sender_user_id": "USR002475",
+                    "transaction_id": "TXN00006972",
+                    "original_timestamp": "2026-03-02 03:44:39",
+                    "injected_timestamp": "2026-03-02 01:34:16"
+                },
+                {
+                    "sender_user_id": "USR002918",
+                    "transaction_id": "TXN00004531",
+                    "original_timestamp": "2026-09-14 17:02:28",
+                    "injected_timestamp": "2026-09-14 02:17:52"
+                },
+                {
+                    "sender_user_id": "USR004577",
+                    "transaction_id": "TXN00018871",
+                    "original_timestamp": "2026-05-01 03:31:01",
+                    "injected_timestamp": "2026-05-01 05:04:13"
+                },
+                {
+                    "sender_user_id": "USR004395",
+                    "transaction_id": "TXN00005526",
+                    "original_timestamp": "2026-08-10 02:08:04",
+                    "injected_timestamp": "2026-08-10 02:23:25"
+                },
+                {
+                    "sender_user_id": "USR004969",
+                    "transaction_id": "TXN00003139",
+                    "original_timestamp": "2026-11-14 12:44:11",
+                    "injected_timestamp": "2026-11-14 05:09:51"
+                },
+                {
+                    "sender_user_id": "USR004649",
+                    "transaction_id": "TXN00011738",
+                    "original_timestamp": "2026-08-21 00:54:15",
+                    "injected_timestamp": "2026-08-21 01:08:38"
+                },
+                {
+                    "sender_user_id": "USR003083",
+                    "transaction_id": "TXN00003561",
+                    "original_timestamp": "2026-04-19 22:34:03",
+                    "injected_timestamp": "2026-04-19 04:48:52"
+                },
+                {
+                    "sender_user_id": "USR000415",
+                    "transaction_id": "TXN00000081",
+                    "original_timestamp": "2026-02-04 02:40:10",
+                    "injected_timestamp": "2026-02-04 00:15:45"
+                },
+                {
+                    "sender_user_id": "USR004528",
+                    "transaction_id": "TXN00005743",
+                    "original_timestamp": "2026-12-22 01:47:56",
+                    "injected_timestamp": "2026-12-22 00:14:48"
+                },
+                {
+                    "sender_user_id": "USR004781",
+                    "transaction_id": "TXN00016934",
+                    "original_timestamp": "2026-09-13 08:53:31",
+                    "injected_timestamp": "2026-09-13 03:06:44"
+                },
+                {
+                    "sender_user_id": "USR003478",
+                    "transaction_id": "TXN00001033",
+                    "original_timestamp": "2026-10-24 13:18:12",
+                    "injected_timestamp": "2026-10-24 00:26:46"
+                },
+                {
+                    "sender_user_id": "USR000593",
+                    "transaction_id": "TXN00008600",
+                    "original_timestamp": "2026-10-21 06:29:46",
+                    "injected_timestamp": "2026-10-21 01:57:52"
+                },
+                {
+                    "sender_user_id": "USR004867",
+                    "transaction_id": "TXN00004659",
+                    "original_timestamp": "2026-03-28 05:51:53",
+                    "injected_timestamp": "2026-03-28 05:28:11"
+                },
+                {
+                    "sender_user_id": "USR004666",
+                    "transaction_id": "TXN00009440",
+                    "original_timestamp": "2026-05-29 03:54:19",
+                    "injected_timestamp": "2026-05-29 05:59:07"
+                },
+                {
+                    "sender_user_id": "USR000324",
+                    "transaction_id": "TXN00016913",
+                    "original_timestamp": "2026-04-02 06:54:14",
+                    "injected_timestamp": "2026-04-02 02:19:44"
+                },
+                {
+                    "sender_user_id": "USR002714",
+                    "transaction_id": "TXN00004950",
+                    "original_timestamp": "2026-10-11 03:34:44",
+                    "injected_timestamp": "2026-10-11 02:42:34"
+                },
+                {
+                    "sender_user_id": "USR003948",
+                    "transaction_id": "TXN00014519",
+                    "original_timestamp": "2026-02-14 09:51:52",
+                    "injected_timestamp": "2026-02-14 02:42:40"
+                },
+                {
+                    "sender_user_id": "USR000859",
+                    "transaction_id": "TXN00004145",
+                    "original_timestamp": "2026-10-14 15:30:45",
+                    "injected_timestamp": "2026-10-14 03:59:29"
+                },
+                {
+                    "sender_user_id": "USR000811",
+                    "transaction_id": "TXN00004160",
+                    "original_timestamp": "2026-11-01 05:04:49",
+                    "injected_timestamp": "2026-11-01 01:51:56"
+                },
+                {
+                    "sender_user_id": "USR004538",
+                    "transaction_id": "TXN00016589",
+                    "original_timestamp": "2026-12-22 00:22:21",
+                    "injected_timestamp": "2026-12-22 00:46:20"
+                },
+                {
+                    "sender_user_id": "USR001885",
+                    "transaction_id": "TXN00015768",
+                    "original_timestamp": "2026-11-04 02:29:43",
+                    "injected_timestamp": "2026-11-04 00:32:38"
+                },
+                {
+                    "sender_user_id": "USR001224",
+                    "transaction_id": "TXN00001118",
+                    "original_timestamp": "2026-11-21 05:21:43",
+                    "injected_timestamp": "2026-11-21 01:35:54"
+                },
+                {
+                    "sender_user_id": "USR001480",
+                    "transaction_id": "TXN00017633",
+                    "original_timestamp": "2026-03-21 07:58:08",
+                    "injected_timestamp": "2026-03-21 03:58:27"
+                }
+            ]
         }
     }
 }

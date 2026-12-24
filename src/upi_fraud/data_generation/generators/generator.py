@@ -9,7 +9,12 @@ import json
 import yaml
 import numpy as np
 
-from .fraud_scenario_injector import inject_high_velocity_fraud
+from .fraud_scenario_injector import (
+    inject_high_velocity_fraud,
+    inject_unusual_amount_fraud,
+    inject_unusual_device_fraud,
+    inject_unusual_timing_fraud,
+)
 
 from src.upi_fraud.data_generation.generators.user_generator import (
     generate_users,
@@ -155,6 +160,64 @@ def generate_all_data(
     print("\nHigh-velocity fraud injection results:")
     print(high_velocity_metadata)
 
+
+
+    print("\nInjecting unusual-amount fraud...")
+
+    transactions, unusual_amount_metadata = inject_unusual_amount_fraud(
+        transactions=transactions,
+        config=config,
+        rng=rng,
+    )
+
+    print("\nUnusual-amount fraud injection results:")
+    print({
+        key: value
+        for key, value in unusual_amount_metadata.items()
+        if key != "baseline_details"
+    })
+
+
+    print("\nInjecting unusual-device fraud...")
+
+    transactions, unusual_device_metadata = (
+        inject_unusual_device_fraud(
+            transactions=transactions,
+            devices=devices,
+            config=config,
+            rng=rng,
+        )
+    )
+
+    print("\nUnusual-device fraud injection results:")
+
+    print({
+        key: value
+        for key, value in unusual_device_metadata.items()
+        if key != "injection_details"
+    })
+
+
+    print("\nInjecting unusual-timing fraud...")
+
+    transactions, unusual_timing_metadata = (
+        inject_unusual_timing_fraud(
+            transactions=transactions,
+            config=config,
+            rng=rng,
+        )
+    )
+
+    print("\nUnusual-timing fraud injection results:")
+
+    print({
+        key: value
+        for key, value in unusual_timing_metadata.items()
+        if key != "injection_details"
+    })
+
+
+
     # 6. Validate transaction integrity after injection
     print("\nRevalidating transactions after fraud injection...")
 
@@ -212,6 +275,9 @@ def generate_all_data(
 
             "fraud_injection": {
                 "high_velocity": high_velocity_metadata,
+                "unusual_amount": unusual_amount_metadata,
+                "unusual_device": unusual_device_metadata,
+                "unusual_timing": unusual_timing_metadata,
             },
         }
 

@@ -1,4 +1,3 @@
-# Placeholder for data_generation.yaml
 
 # ==========================================
 # UPI FRAUD INTELLIGENCE PLATFORM
@@ -8,6 +7,10 @@
 project:
   name: "UPI Fraud Intelligence Platform"
   environment: "development"
+
+# ------------------------------------------
+# GENERATION SETTINGS
+# ------------------------------------------
 
 generation:
   random_seed: 42
@@ -47,9 +50,8 @@ entities:
     count: 300
 
   beneficiaries:
-     count: 10000
-     max_per_user: 10
-        
+    count: 10000
+    max_per_user: 10
 
 # ------------------------------------------
 # TRANSACTION CONFIGURATION
@@ -108,22 +110,33 @@ fraud:
 
   scenarios:
 
+    # Scenario 1: Multiple transactions in a short period.
     high_velocity:
       enabled: true
       weight: 0.30
+      window_minutes: 5
+      transactions_per_burst: 4
 
+    # Scenario 2: Transaction amount deviates from
+    # the sender's historical spending behaviour.
     unusual_amount:
       enabled: true
       weight: 0.25
+      minimum_history_transactions: 3
+      amount_multiplier: 5.0
+      mad_multiplier: 6.0
 
+    # Scenario 3: Transaction from an unusual device.
     unusual_device:
       enabled: true
       weight: 0.20
 
+    # Scenario 4: Transaction at an unusual time.
     unusual_timing:
       enabled: true
       weight: 0.15
 
+    # Scenario 5: Suspicious beneficiary behaviour.
     suspicious_beneficiary:
       enabled: true
       weight: 0.10
@@ -150,30 +163,3 @@ export:
   save_generation_metadata: true
   save_validation_report: true
   include_generation_timestamp: true
-
-
-## Fraud Scenario Injection Configuration
-fraud:
-  target_ratio: 0.05
-  scenarios:
-    high_velocity:
-      enabled: true
-      weight: 0.3
-      window_minutes: 5
-      transactions_per_burst: 4
-
-    unusual_amount:
-      enabled: true
-      weight: 0.25
-
-    unusual_device:
-      enabled: true
-      weight: 0.2
-
-    unusual_timing:
-      enabled: true
-      weight: 0.15
-
-    suspicious_beneficiary:
-      enabled: true
-      weight: 0.1
