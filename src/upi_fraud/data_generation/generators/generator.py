@@ -14,6 +14,7 @@ from .fraud_scenario_injector import (
     inject_unusual_amount_fraud,
     inject_unusual_device_fraud,
     inject_unusual_timing_fraud,
+    inject_suspicious_beneficiary_fraud,
 )
 
 from src.upi_fraud.data_generation.generators.user_generator import (
@@ -217,6 +218,26 @@ def generate_all_data(
     })
 
 
+    print("\nInjecting suspicious-beneficiary fraud...")
+
+    transactions, suspicious_beneficiary_metadata = (
+        inject_suspicious_beneficiary_fraud(
+            transactions=transactions,
+            beneficiaries=beneficiaries,
+            config=config,
+            rng=rng,
+        )
+    )
+
+    print("\nSuspicious-beneficiary fraud injection results:")
+
+    print({
+        key: value
+        for key, value in suspicious_beneficiary_metadata.items()
+        if key != "injection_details"
+    })
+
+
 
     # 6. Validate transaction integrity after injection
     print("\nRevalidating transactions after fraud injection...")
@@ -278,6 +299,7 @@ def generate_all_data(
                 "unusual_amount": unusual_amount_metadata,
                 "unusual_device": unusual_device_metadata,
                 "unusual_timing": unusual_timing_metadata,
+                "suspicious_beneficiary": suspicious_beneficiary_metadata,
             },
         }
 

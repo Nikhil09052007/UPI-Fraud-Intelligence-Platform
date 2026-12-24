@@ -1,6 +1,6 @@
 {
     "project": "UPI Fraud Intelligence Platform",
-    "generated_at": "2026-12-24T06:43:42.133787+00:00",
+    "generated_at": "2026-12-24T07:00:00.693084+00:00",
     "random_seed": 42,
     "datasets": {
         "users": {
@@ -3747,6 +3747,922 @@
                     "transaction_id": "TXN00017633",
                     "original_timestamp": "2026-03-21 07:58:08",
                     "injected_timestamp": "2026-03-21 03:58:27"
+                }
+            ]
+        },
+        "suspicious_beneficiary": {
+            "scenario": "suspicious_beneficiary",
+            "enabled": true,
+            "target_transactions": 100,
+            "injected_transactions": 100,
+            "selected_users": 100,
+            "suspicious_beneficiary_statuses": {
+                "INACTIVE": 78,
+                "BLOCKED": 22
+            },
+            "beneficiary_ownership_validated": true,
+            "receiver_account_relationship_validated": true,
+            "fraud_ratio": 0.005,
+            "injection_details": [
+                {
+                    "sender_user_id": "USR000937",
+                    "transaction_id": "TXN00002020",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN006421",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC003488",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR004959",
+                    "transaction_id": "TXN00013653",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN000338",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC002688",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001756",
+                    "transaction_id": "TXN00010032",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN004183",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC005121",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR000274",
+                    "transaction_id": "TXN00003203",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN007795",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001717",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR003984",
+                    "transaction_id": "TXN00011459",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN003956",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001447",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR002416",
+                    "transaction_id": "TXN00003949",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN008247",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC004464",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR002547",
+                    "transaction_id": "TXN00006594",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN009541",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC004803",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001030",
+                    "transaction_id": "TXN00002465",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN001662",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001753",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR003124",
+                    "transaction_id": "TXN00006671",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN008057",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC005950",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR001591",
+                    "transaction_id": "TXN00018442",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN005463",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC005465",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR004132",
+                    "transaction_id": "TXN00000666",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN007191",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC004862",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR003799",
+                    "transaction_id": "TXN00002724",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN003679",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC000277",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001151",
+                    "transaction_id": "TXN00013317",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN005009",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC005766",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001225",
+                    "transaction_id": "TXN00004705",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN003233",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC002804",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR002887",
+                    "transaction_id": "TXN00014322",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN001635",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC005659",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR003639",
+                    "transaction_id": "TXN00001702",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN005356",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001443",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR003222",
+                    "transaction_id": "TXN00015216",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN007533",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001817",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR000622",
+                    "transaction_id": "TXN00017583",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN009966",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC004011",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR000624",
+                    "transaction_id": "TXN00009135",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN003048",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001120",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001114",
+                    "transaction_id": "TXN00012299",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN009986",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC005165",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR000544",
+                    "transaction_id": "TXN00015345",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN003309",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC005458",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR004224",
+                    "transaction_id": "TXN00010904",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN003363",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC000880",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001001",
+                    "transaction_id": "TXN00016166",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN009173",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC005428",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001767",
+                    "transaction_id": "TXN00002496",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN003446",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC005286",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001578",
+                    "transaction_id": "TXN00017606",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN002532",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC005875",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR000498",
+                    "transaction_id": "TXN00000476",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN009746",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC003164",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR000264",
+                    "transaction_id": "TXN00007465",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN008263",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC003142",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR002409",
+                    "transaction_id": "TXN00010902",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN003303",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC002826",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR000110",
+                    "transaction_id": "TXN00009072",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN006671",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC004500",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR002287",
+                    "transaction_id": "TXN00001597",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN003436",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC003870",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001620",
+                    "transaction_id": "TXN00005843",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN004575",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC002134",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR002590",
+                    "transaction_id": "TXN00012326",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN003871",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC002256",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR004213",
+                    "transaction_id": "TXN00006824",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN000468",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC002988",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR003473",
+                    "transaction_id": "TXN00008652",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN009712",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC002938",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR002666",
+                    "transaction_id": "TXN00011789",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN007850",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC004796",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR001130",
+                    "transaction_id": "TXN00016467",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN000028",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC005155",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR003845",
+                    "transaction_id": "TXN00003239",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN000738",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC000726",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR002799",
+                    "transaction_id": "TXN00006690",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN001835",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC004436",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR001656",
+                    "transaction_id": "TXN00005347",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN004087",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001407",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR004416",
+                    "transaction_id": "TXN00018327",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN001732",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC002854",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR002196",
+                    "transaction_id": "TXN00018344",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN007904",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC000360",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR004015",
+                    "transaction_id": "TXN00000328",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN009178",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC003492",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001353",
+                    "transaction_id": "TXN00001017",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN000267",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC002625",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001551",
+                    "transaction_id": "TXN00005827",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN004128",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC002079",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR000007",
+                    "transaction_id": "TXN00016398",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN009421",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC005030",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR000662",
+                    "transaction_id": "TXN00010650",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN009308",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC000626",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR002918",
+                    "transaction_id": "TXN00011748",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN007542",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001380",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR001429",
+                    "transaction_id": "TXN00018909",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN006041",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC000699",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR004944",
+                    "transaction_id": "TXN00000883",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN000534",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001782",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR000555",
+                    "transaction_id": "TXN00001768",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN009410",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC004210",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR003781",
+                    "transaction_id": "TXN00015289",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN004609",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC002666",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001805",
+                    "transaction_id": "TXN00007668",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN005897",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC000737",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR003231",
+                    "transaction_id": "TXN00019260",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN002626",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC005804",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001061",
+                    "transaction_id": "TXN00014889",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN006793",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001976",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR000383",
+                    "transaction_id": "TXN00005336",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN004086",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC002468",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR003538",
+                    "transaction_id": "TXN00004551",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN008240",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001152",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR003253",
+                    "transaction_id": "TXN00013172",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN002304",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC003198",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR004878",
+                    "transaction_id": "TXN00012663",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN006763",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC000490",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR000659",
+                    "transaction_id": "TXN00009188",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN008301",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001689",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR003801",
+                    "transaction_id": "TXN00014107",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN008283",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC003287",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001240",
+                    "transaction_id": "TXN00004949",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN005025",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001556",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001724",
+                    "transaction_id": "TXN00000995",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN008961",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001775",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR004768",
+                    "transaction_id": "TXN00006642",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN000682",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC005794",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR002772",
+                    "transaction_id": "TXN00018263",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN009160",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC004760",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR002255",
+                    "transaction_id": "TXN00014173",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN008414",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC004311",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR000689",
+                    "transaction_id": "TXN00005352",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN008425",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC003089",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001678",
+                    "transaction_id": "TXN00016821",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN006835",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001768",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR000104",
+                    "transaction_id": "TXN00018414",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN006113",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC004327",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR003996",
+                    "transaction_id": "TXN00019666",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN006837",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC002630",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR004897",
+                    "transaction_id": "TXN00015947",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN001109",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC003337",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR004251",
+                    "transaction_id": "TXN00003494",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN001327",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001541",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR001055",
+                    "transaction_id": "TXN00017635",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN007589",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC002259",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR004875",
+                    "transaction_id": "TXN00002582",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN004617",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC004047",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR000342",
+                    "transaction_id": "TXN00003549",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN000431",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC005515",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR004019",
+                    "transaction_id": "TXN00017509",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN001465",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC002672",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001785",
+                    "transaction_id": "TXN00015719",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN007622",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC000740",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR000335",
+                    "transaction_id": "TXN00018203",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN002394",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC004867",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR004211",
+                    "transaction_id": "TXN00002880",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN006381",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC004448",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR002684",
+                    "transaction_id": "TXN00006216",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN006767",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC003284",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR001162",
+                    "transaction_id": "TXN00017948",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN008921",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC003244",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR003629",
+                    "transaction_id": "TXN00007824",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN001161",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001959",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR000701",
+                    "transaction_id": "TXN00004408",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN002222",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC005133",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR003985",
+                    "transaction_id": "TXN00019634",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN009737",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC005324",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001280",
+                    "transaction_id": "TXN00019868",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN000716",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC004040",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001315",
+                    "transaction_id": "TXN00005159",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN008252",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC002447",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR000485",
+                    "transaction_id": "TXN00010787",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN007376",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC002631",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001596",
+                    "transaction_id": "TXN00007963",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN007666",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC005492",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR004896",
+                    "transaction_id": "TXN00018922",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN007187",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC003428",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR004389",
+                    "transaction_id": "TXN00018057",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN004726",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC002793",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR002451",
+                    "transaction_id": "TXN00001977",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN004448",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC002298",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR004486",
+                    "transaction_id": "TXN00002542",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN009125",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC000136",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR002552",
+                    "transaction_id": "TXN00000788",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN001958",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001534",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR004273",
+                    "transaction_id": "TXN00005125",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN007044",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC003685",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR004291",
+                    "transaction_id": "TXN00012390",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN001479",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC003196",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR004907",
+                    "transaction_id": "TXN00001424",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN000191",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC000744",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR001608",
+                    "transaction_id": "TXN00004189",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN001269",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001914",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR003044",
+                    "transaction_id": "TXN00005986",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN008682",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001014",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR003116",
+                    "transaction_id": "TXN00012036",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN003454",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC003682",
+                    "beneficiary_status": "INACTIVE"
+                },
+                {
+                    "sender_user_id": "USR004741",
+                    "transaction_id": "TXN00013870",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN009677",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC004812",
+                    "beneficiary_status": "BLOCKED"
+                },
+                {
+                    "sender_user_id": "USR000174",
+                    "transaction_id": "TXN00019501",
+                    "original_beneficiary_id": "None",
+                    "injected_beneficiary_id": "BEN002087",
+                    "original_receiver_account": "None",
+                    "injected_receiver_account": "ACC001595",
+                    "beneficiary_status": "INACTIVE"
                 }
             ]
         }

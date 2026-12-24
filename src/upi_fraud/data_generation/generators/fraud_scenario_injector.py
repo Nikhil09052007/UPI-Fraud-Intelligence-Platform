@@ -1029,3 +1029,371 @@ def inject_unusual_timing_fraud(
     }
 
     return result, metadata
+
+def inject_suspicious_beneficiary_fraud(
+    transactions: pd.DataFrame,
+    beneficiaries: pd.DataFrame,
+    config: dict,
+    rng: np.random.Generator,
+) -> tuple[pd.DataFrame, dict]:
+    """
+    Inject suspicious-beneficiary fraud into synthetic transactions.
+
+    A selected sender performs a P2P transaction using a beneficiary
+    belonging to that sender whose status is not ACTIVE.
+
+    The beneficiary and receiver account relationship remains valid.
+
+    Returns:
+        Updated transaction DataFrame and injection metadata.
+    """
+
+    result = transactions.copy(deep=True)
+
+    fraud_config = config["fraud"]
+    scenario_config = fraud_config["scenarios"]["suspicious_beneficiary"]
+
+    if not scenario_config["enabled"]:
+        return result, {
+            "scenario": "suspicious_beneficiary",
+            "enabled": False,
+            "injected_transactions": 0,
+        }
+
+    # 1. Read and validate configuration.
+    target_ratio = float(fraud_config["target_ratio"])
+    scenario_weight = float(scenario_config["weight"])
+
+    if not 0 < target_ratio <= 1:
+        raise ValueError("Invalid fraud target ratio.")
+
+    if not 0 < scenario_weight <= 1:
+        raise ValueError("Invalid scenario weight.")
+
+    transaction_columns = {
+        "transaction_id",
+        "sender_user_id",
+        "transaction_type",
+        "receiver_account_id",
+        "beneficiary_id",
+        "is_fraud",
+    }
+
+    beneficiary_columns = {
+        "beneficiary_id",
+        "sender_user_id",
+        "receiver_account_id",
+        "beneficiary_status",
+    }
+
+    missing_transaction_columns = (
+        transaction_columns - set(result.columns)
+    )
+
+    missing_beneficiary_columns = (
+        beneficiary_columns - set(beneficiaries.columns)
+    )
+
+    if missing_transaction_columns:
+        raise ValueError(
+            "Missing transaction columns: "
+            f"{sorted(missing_transaction_columns)}"
+        )
+
+    if missing_beneficiary_columns:
+        raise ValueError(
+            "Missing beneficiary columns: "
+            f"{sorted(missing_beneficiary_columns)}"
+        )
+
+    if beneficiaries["beneficiary_id"].duplicated().any():
+        raise ValueError("Beneficiary IDs must be unique.")
+
+    if beneficiaries[
+        ["beneficiary_id", "sender_user_id",
+         "receiver_account_id", "beneficiary_status"]
+    ].isna().any().any():
+        raise ValueError(
+            "Beneficiary records contain missing required values."
+        )
+
+    if result["sender_user_id"].isna().any():
+        raise ValueError("Transaction sender IDs contain missing values.")
+
+    if result["is_fraud"].isna().any():
+        raise ValueError("Transaction fraud labels contain missing values.")
+
+    # 2. Calculate target allocation.
+    target_count = round(
+        len(result) * target_ratio * scenario_weight
+    )
+
+    if target_count <= 0:
+        raise ValueError("Suspicious-beneficiary target is zero.")
+
+    # 3. Identify non-active beneficiaries.
+    # Any status other than ACTIVE is treated as suspicious.
+    beneficiary_data = beneficiaries.copy()
+
+    beneficiary_data["_normalized_status"] = (
+        beneficiary_data["beneficiary_status"]
+        .astype(str)
+        .str.strip()
+        .str.upper()
+    )
+
+    suspicious_beneficiaries = beneficiary_data.loc[
+        beneficiary_data["_normalized_status"] != "ACTIVE"
+    ].copy()
+
+    if suspicious_beneficiaries.empty:
+        raise ValueError(
+            "No non-active beneficiaries are available."
+        )
+
+    # 4. Identify normal P2P transactions.
+    normal_p2p = result.loc[
+        (result["is_fraud"] == 0)
+        & (
+            result["transaction_type"]
+            .astype(str)
+            .str.strip()
+            .str.upper() == "P2P"
+        )
+    ]
+
+    # 5. Build a sender-specific beneficiary mapping.
+    suspicious_by_sender = {
+        sender_id: group
+        for sender_id, group in suspicious_beneficiaries.groupby(
+            "sender_user_id"
+        )
+    }
+
+    # 6. Find eligible transactions.
+    # A sender must own at least one non-active beneficiary
+    # different from the beneficiary already used.
+    eligible_options = {}
+
+    for transaction_index, transaction in normal_p2p.iterrows():
+
+        sender_id = transaction["sender_user_id"]
+        current_beneficiary = transaction["beneficiary_id"]
+        current_receiver = transaction["receiver_account_id"]
+
+        sender_beneficiaries = suspicious_by_sender.get(sender_id)
+
+        if sender_beneficiaries is None:
+            continue
+
+        candidates = sender_beneficiaries.loc[
+            (
+                sender_beneficiaries["beneficiary_id"]
+                != current_beneficiary
+            )
+            & (
+                sender_beneficiaries["receiver_account_id"]
+                != current_receiver
+            )
+        ]
+
+        if candidates.empty:
+            continue
+
+        eligible_options.setdefault(sender_id, []).append(
+            (transaction_index, candidates)
+        )
+
+    # 7. Require enough distinct eligible senders.
+    eligible_users = list(eligible_options.keys())
+
+    if len(eligible_users) < target_count:
+        raise ValueError(
+            "Insufficient eligible senders for suspicious-beneficiary "
+            f"injection. Required: {target_count}; "
+            f"Available: {len(eligible_users)}. "
+            "Inspect beneficiary ownership and status distribution."
+        )
+
+    # 8. Select distinct senders.
+    selected_users = rng.choice(
+        np.asarray(eligible_users, dtype=object),
+        size=target_count,
+        replace=False,
+    )
+
+    injected_indices = []
+    injection_details = []
+
+    # 9. Inject suspicious-beneficiary transactions.
+    for sender_id in selected_users:
+
+        sender_options = eligible_options[sender_id]
+
+        option_index = int(
+            rng.integers(0, len(sender_options))
+        )
+
+        transaction_index, candidates = sender_options[option_index]
+
+        candidate_position = int(
+            rng.integers(0, len(candidates))
+        )
+
+        selected_beneficiary = candidates.iloc[candidate_position]
+
+        original_beneficiary_id = result.at[
+            transaction_index, "beneficiary_id"
+        ]
+
+        original_receiver_account = result.at[
+            transaction_index, "receiver_account_id"
+        ]
+
+        new_beneficiary_id = selected_beneficiary["beneficiary_id"]
+        new_receiver_account = selected_beneficiary["receiver_account_id"]
+        beneficiary_status = selected_beneficiary["beneficiary_status"]
+
+        # Modify beneficiary and its matching receiver account.
+        result.at[
+            transaction_index, "beneficiary_id"
+        ] = new_beneficiary_id
+
+        result.at[
+            transaction_index, "receiver_account_id"
+        ] = new_receiver_account
+
+        # Apply ground-truth labels.
+        result.at[
+            transaction_index, "is_fraud"
+        ] = 1
+
+        result.at[
+            transaction_index, "fraud_scenario"
+        ] = "suspicious_beneficiary"
+
+        result.at[
+            transaction_index, "fraud_reason"
+        ] = (
+            f"Transaction directed to non-active beneficiary "
+            f"{new_beneficiary_id} "
+            f"(status: {beneficiary_status})"
+        )
+
+        injected_indices.append(transaction_index)
+
+        injection_details.append({
+            "sender_user_id": str(sender_id),
+            "transaction_id": str(
+                result.at[transaction_index, "transaction_id"]
+            ),
+            "original_beneficiary_id": str(original_beneficiary_id),
+            "injected_beneficiary_id": str(new_beneficiary_id),
+            "original_receiver_account": str(
+                original_receiver_account
+            ),
+            "injected_receiver_account": str(new_receiver_account),
+            "beneficiary_status": str(beneficiary_status),
+        })
+
+    # 10. Validate beneficiary ownership and relationships.
+    injected_transactions = result.loc[
+        injected_indices,
+        [
+            "sender_user_id",
+            "beneficiary_id",
+            "receiver_account_id",
+            "is_fraud",
+            "fraud_scenario",
+        ],
+    ]
+
+    ownership_check = injected_transactions.merge(
+        beneficiaries[
+            [
+                "beneficiary_id",
+                "sender_user_id",
+                "receiver_account_id",
+                "beneficiary_status",
+            ]
+        ],
+        on="beneficiary_id",
+        how="left",
+        suffixes=("_transaction", "_beneficiary"),
+        validate="many_to_one",
+    )
+
+    if ownership_check["sender_user_id_beneficiary"].isna().any():
+        raise AssertionError(
+            "Injected beneficiary reference does not exist."
+        )
+
+    if not (
+        ownership_check["sender_user_id_transaction"]
+        == ownership_check["sender_user_id_beneficiary"]
+    ).all():
+        raise AssertionError(
+            "Injected beneficiary belongs to another sender."
+        )
+
+    if not (
+        ownership_check["receiver_account_id_transaction"]
+        == ownership_check["receiver_account_id_beneficiary"]
+    ).all():
+        raise AssertionError(
+            "Beneficiary and receiver account relationship is invalid."
+        )
+
+    normalized_status = (
+        ownership_check["beneficiary_status"]
+        .astype(str)
+        .str.strip()
+        .str.upper()
+    )
+
+    if not (normalized_status != "ACTIVE").all():
+        raise AssertionError(
+            "An active beneficiary was incorrectly selected."
+        )
+
+    if not (
+        ownership_check["fraud_scenario"]
+        == "suspicious_beneficiary"
+    ).all():
+        raise AssertionError(
+            "Incorrect suspicious-beneficiary fraud labels."
+        )
+
+    if not (
+        ownership_check["is_fraud"] == 1
+    ).all():
+        raise AssertionError(
+            "Suspicious-beneficiary transactions are not labelled as fraud."
+        )
+
+    if len(injected_indices) != target_count:
+        raise AssertionError(
+            "Suspicious-beneficiary injection count does not match target."
+        )
+
+    result["is_fraud"] = result["is_fraud"].astype("int8")
+
+    # 11. Generate metadata.
+    status_distribution = (
+        normalized_status.value_counts().to_dict()
+    )
+
+    metadata = {
+        "scenario": "suspicious_beneficiary",
+        "enabled": True,
+        "target_transactions": target_count,
+        "injected_transactions": len(injected_indices),
+        "selected_users": len(selected_users),
+        "suspicious_beneficiary_statuses": status_distribution,
+        "beneficiary_ownership_validated": True,
+        "receiver_account_relationship_validated": True,
+        "fraud_ratio": len(injected_indices) / len(result),
+        "injection_details": injection_details,
+    }
+
+    return result, metadata
