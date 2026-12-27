@@ -7,3 +7,4 @@ __pycache__/
 *.db
 *.csv
 *.joblib
+test_Readme.md
