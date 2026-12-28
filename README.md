@@ -189,21 +189,21 @@ Each phase will be considered complete only after its implementation and relevan
 
 | Phase | Description | Status |
 |---|---|---|
-| 01 | Project Foundation and Environment Setup | Completed |
-| 02 | Synthetic Data Generation and Fraud Injection | Completed |
-| 03 | Data Ingestion Pipeline | Planned |
-| 04 | PostgreSQL Database Integration | Planned |
-| 05 | Exploratory Data Analysis and SQL Analytics | Planned |
+| 01 | Foundation and Synthetic Data Generation | Completed |
+| 02 | Fraud Injection and Data Validation | Completed |
+| 03 | EDA and Data Quality | Completed |
+| 04 | PostgreSQL Database Engineering | Planned |
+| 05 | SQL Analytics | Planned |
 | 06 | Feature Engineering | Planned |
-| 07 | Machine Learning Development | Planned |
+| 07 | Machine Learning | Planned |
 | 08 | Explainable AI | Planned |
-| 09 | Risk Intelligence and Scoring | Planned |
-| 10 | FastAPI Development | Planned |
-| 11 | Fraud Investigation System | Planned |
-| 12 | Streamlit Dashboard | Planned |
-| 13 | Testing and Monitoring | Planned |
+| 09 | Risk Scoring and Decision Engine | Planned |
+| 10 | FastAPI Backend | Planned |
+| 11 | Streamlit Investigation Dashboard | Planned |
+| 12 | Testing and Quality Engineering | Planned |
+| 13 | MLOps and Monitoring | Planned |
 | 14 | Docker and Deployment | Planned |
-| 15 | Final Integration and Documentation | Planned |
+| 15 | Integration and Portfolio Readiness | Planned |
 
 ---
 
@@ -1092,24 +1092,14 @@ The next development milestones are:
 16. Containerize and deploy the application.
 17. Complete system integration and technical documentation.
 
-### Immediate Next Milestone: Exploratory Data Analysis
+### Completed Milestone: Exploratory Data Analysis
 
-The next stage will focus on understanding the generated data before building predictive models.
+Phase 03 profiles the generated datasets, investigates conditional missingness, checks transaction quality, compares synthetic fraud behavior, and exports interactive visualizations. The detailed findings and acceptance criteria are recorded in [`docs/phase_03_eda.md`](docs/phase_03_eda.md), with field meanings and leakage boundaries in [`docs/data_dictionary.md`](docs/data_dictionary.md).
 
-Planned analysis includes:
+The current dataset contains 20,000 transactions: 19,000 legitimate and 1,000 injected fraud records. All findings are synthetic and should not be presented as real-world UPI behavior. The EDA script was validated end-to-end with output redirected to a temporary directory so existing report changes were preserved.
 
-- Dataset profiling and descriptive statistics.
-- Missing-value and duplicate analysis.
-- Transaction amount distributions.
-- Transaction frequency by user.
-- Transaction activity by hour and day.
-- P2P versus P2M comparisons.
-- Fraud versus legitimate transaction comparisons.
-- Fraud scenario distributions.
-- User, device and beneficiary relationships.
-- Feature suitability and data-leakage assessment.
+The next phase is PostgreSQL database engineering, followed by SQL analytics.
 
-The objective is to establish analytical confidence in the generated dataset before feature engineering and model development.
 
 ---
 
