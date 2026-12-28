@@ -2,13 +2,7 @@
 
 ### An End-to-End Intelligent System for UPI Transaction Monitoring, Fraud Detection, Risk Assessment and Investigation
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.12-blue?logo=python" />
-  <img src="https://img.shields.io/badge/Status-Active%20Development-orange" />
-  <img src="https://img.shields.io/badge/Architecture-Modular%20Monolith-purple" />
-  <img src="https://img.shields.io/badge/Data-Synthetic-lightgrey" />
-  <img src="https://img.shields.io/badge/Phase%2002-Completed-brightgreen" />
-</p>
+\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.12-blue?logo=python](https://img.shields.io/badge/Python-3.12-blue?logo=python)" />   \<img src="[https://img.shields.io/badge/Status-In%20Development-orange](https://img.shields.io/badge/Status-In%20Development-orange)" />   \<img src="[https://img.shields.io/badge/Architecture-Modular%20Monolith-purple](https://img.shields.io/badge/Architecture-Modular%20Monolith-purple)" />   \<img src="[https://img.shields.io/badge/Data-Synthetic-lightgrey](https://img.shields.io/badge/Data-Synthetic-lightgrey)" /> \</p>
 
 ---
 
@@ -20,18 +14,11 @@ The project aims to go beyond conventional fraud detection models that simply cl
 
 Instead, it focuses on developing a complete operational workflow that connects synthetic data generation, data validation, database management, transaction processing, machine learning, explainable AI, risk intelligence and interactive monitoring.
 
-The system simulates a UPI-like ecosystem containing:
+The system simulates a UPI-like ecosystem containing users, bank accounts, devices, merchants, beneficiaries and financial transactions.
 
-- Users.
-- Bank accounts.
-- Devices.
-- Merchants.
-- Beneficiaries.
-- Financial transactions.
+Using this simulated environment, the platform is being developed to identify suspicious transaction patterns and provide meaningful information to support fraud investigation.
 
-Using this simulated environment, the platform will progressively develop the capabilities required to identify suspicious transaction patterns and provide meaningful information to support fraud investigation.
-
-**Data disclaimer:** All currently generated records are synthetic. They do not represent actual UPI transactions, bank customers or financial institutions. The configured fraud ratio and fraud scenarios are controlled simulation parameters, not estimates of real-world fraud prevalence.
+**Important:** All generated records currently used in the project are synthetic. They do not represent actual UPI transactions, bank customers or financial institutions.
 
 ## 2. Problem Statement
 
@@ -58,20 +45,22 @@ This project aims to combine these capabilities into one integrated fraud intell
 
 The primary objectives are:
 
-1. Build a synthetic UPI ecosystem.
+1. Build a realistic synthetic UPI ecosystem.
 2. Generate interconnected entities and transaction records.
-3. Establish reliable data validation mechanisms.
-4. Develop a structured data ingestion pipeline.
-5. Store operational transaction data in PostgreSQL.
-6. Perform exploratory data analysis and behavioural analysis.
-7. Engineer meaningful fraud detection features.
-8. Develop and evaluate machine learning models.
-9. Implement explainable AI for model interpretability.
-10. Develop transaction-level risk scoring.
-11. Build APIs for transaction processing and fraud prediction.
-12. Develop an investigation-oriented dashboard.
-13. Monitor model performance and data quality.
-14. Containerize and deploy the application.
+3. Simulate multiple fraudulent transaction scenarios.
+4. Establish reliable data validation and quality assessment mechanisms.
+5. Develop a structured data ingestion pipeline.
+6. Store operational transaction data in PostgreSQL.
+7. Perform exploratory data analysis and behavioural analysis.
+8. Develop SQL-based analytical workflows.
+9. Engineer meaningful, prediction-time-available fraud detection features.
+10. Develop and evaluate machine learning models.
+11. Implement explainable AI for model interpretability.
+12. Develop transaction-level risk scoring and decision mechanisms.
+13. Build APIs for transaction processing and fraud prediction.
+14. Develop an investigation-oriented dashboard.
+15. Implement monitoring, feedback and auditability.
+16. Containerize and deploy the application.
 
 ## 4. System Architecture
 
@@ -81,169 +70,183 @@ Different functional components are organized into separate modules while remain
 
 The architecture is designed to maintain separation of responsibilities and make individual components easier to develop, test and maintain.
 
-### 4.1 Intended End-to-End System Workflow
+### High-Level System Workflow
 
-The following diagram represents the overall planned platform architecture. Components beyond the current data-generation stage are not yet operational.
-
-```mermaid
-flowchart TD
-    A["UPI Fraud Intelligence Platform"] --> B["Synthetic Data Generation"]
-    B --> C["Entity Generation"]
-    C --> D["Transaction Generation"]
-    D --> E["Data Validation"]
-    E --> F["Fraud Scenario Injection"]
-    F --> G["Post-Injection Validation"]
-    G --> H["CSV Export"]
-    H --> I["Data Ingestion"]
-    I --> J[("PostgreSQL")]
-    J --> K["SQL Analytics"]
-    J --> L["Data Processing"]
-    K --> M["Feature Engineering"]
-    L --> M
-    M --> N["Machine Learning"]
-    N --> O["Fraud Prediction"]
-    O --> P["Risk Intelligence"]
-    P --> Q["Explainable AI"]
-    P --> R["Risk Scoring"]
-    Q --> S["Investigation System"]
-    R --> S
-    S --> T["Streamlit Dashboard"]
-    T --> U["Monitoring and Alerts"]
-
-    style B fill:#d1fae5,stroke:#059669,color:#111827
-    style C fill:#d1fae5,stroke:#059669,color:#111827
-    style D fill:#d1fae5,stroke:#059669,color:#111827
-    style E fill:#d1fae5,stroke:#059669,color:#111827
-    style F fill:#d1fae5,stroke:#059669,color:#111827
-    style G fill:#d1fae5,stroke:#059669,color:#111827
-    style H fill:#d1fae5,stroke:#059669,color:#111827
+```text
+                    UPI FRAUD INTELLIGENCE PLATFORM
+                                  |
+                                  v
+                       SYNTHETIC UPI ECOSYSTEM
+                                  |
+             +--------------------+--------------------+
+             |                    |                    |
+           Users               Accounts              Devices
+             |                    |                    |
+             +--------------------+--------------------+
+                                  |
+                       Merchants / Beneficiaries
+                                  |
+                                  v
+                         TRANSACTION GENERATION
+                                  |
+                                  v
+                         FRAUD SCENARIO INJECTION
+                                  |
+                                  v
+                           DATA VALIDATION
+                                  |
+                                  v
+                      DATA INGESTION / PROCESSING
+                                  |
+                                  v
+                             POSTGRESQL
+                          SYSTEM OF RECORD
+                                  |
+                 +----------------+----------------+
+                 |                                 |
+                 v                                 v
+            SQL ANALYTICS                    DATA PROCESSING
+                 |                                 |
+                 +----------------+----------------+
+                                  |
+                                  v
+                         FEATURE ENGINEERING
+                                  |
+                                  v
+                         MACHINE LEARNING
+                                  |
+                                  v
+                         FRAUD PREDICTION
+                                  |
+                                  v
+                      PREDICTION PERSISTENCE
+                                  |
+                                  v
+                        RISK INTELLIGENCE
+                                  |
+                     +------------+------------+
+                     |                         |
+                     v                         v
+                EXPLAINABLE AI             RISK SCORING
+                     |                         |
+                     +------------+------------+
+                                  |
+                                  v
+                       INVESTIGATION SYSTEM
+                                  |
+                                  v
+                       STREAMLIT DASHBOARD
+                                  |
+                                  v
+                     FEEDBACK / AUDIT / MONITORING
+                                  |
+                                  v
+                       MODEL AND DATA IMPROVEMENT
 ```
 
-Green components represent the completed data-generation and export workflow. The remaining components represent the intended development roadmap.
+*This represents the intended end-to-end architecture. Only the components explicitly identified in the development progress section are currently implemented and validated.*
 
-### 4.2 Current Implemented Data Pipeline
+### Architectural Principles
 
-```mermaid
-flowchart TD
-    A["configs/data_generation.yaml"] --> B["Master Generation Pipeline"]
-    B --> C["Generate Users"]
-    B --> D["Generate Accounts"]
-    B --> E["Generate Devices"]
-    B --> F["Generate Merchants"]
-    B --> G["Generate Beneficiaries"]
-    C --> H["Generate Transactions"]
-    D --> H
-    E --> H
-    F --> H
-    G --> H
-    H --> I["Validate Base Transactions"]
-    I --> J["High-Velocity Fraud"]
-    J --> K["Unusual-Amount Fraud"]
-    K --> L["Unusual-Device Fraud"]
-    L --> M["Unusual-Timing Fraud"]
-    M --> N["Suspicious-Beneficiary Fraud"]
-    N --> O["Revalidate Transactions"]
-    O --> P["Export CSV Datasets"]
-    P --> Q["Generation Metadata"]
+The intended production-oriented design follows these principles:
 
-    style A fill:#dbeafe,stroke:#2563eb,color:#111827
-    style I fill:#d1fae5,stroke:#059669,color:#111827
-    style O fill:#d1fae5,stroke:#059669,color:#111827
-    style P fill:#d1fae5,stroke:#059669,color:#111827
-    style Q fill:#d1fae5,stroke:#059669,color:#111827
-```
+- PostgreSQL will act as the primary system of record.
+- Original transaction records must remain separate from model predictions and risk decisions.
+- Model predictions, risk scores, investigation actions and feedback will be stored separately.
+- CSV and Parquet files may be used as generated-data and analytical artifacts, but not as the production runtime database.
+- Feature generation must respect the information available at the time of transaction prediction.
+- The platform will maintain auditability and reproducibility throughout the transaction lifecycle.
 
 ## 5. Technology Stack
 
 The project is designed around the following technologies.
 
-| Technology | Responsibility |
-|---|---|
-| Python 3.12 | Primary programming language |
-| uv | Dependency and environment management |
-| NumPy | Numerical operations and random generation |
-| Pandas | Structured data manipulation |
-| PyYAML | Configuration management |
-| Faker | Synthetic data generation |
-| PostgreSQL | Primary operational database |
-| SQLAlchemy | Database ORM |
-| Alembic | Database migrations |
-| FastAPI | Backend API development |
-| Scikit-learn | Machine learning |
-| XGBoost | Gradient boosting |
-| LightGBM | Gradient boosting |
-| SHAP | Explainable AI |
-| Streamlit | Interactive dashboard |
-| Plotly | Data visualization |
-| MLflow | Experiment tracking and model management |
-| Pytest | Automated testing |
-| Docker | Containerization and deployment |
+| Technology   | Responsibility                             |
+| ------------ | ------------------------------------------ |
+| Python 3.12  | Primary programming language               |
+| uv           | Dependency and environment management      |
+| NumPy        | Numerical operations and random generation |
+| Pandas       | Structured data manipulation and analysis  |
+| PyYAML       | Configuration management                   |
+| Faker        | Synthetic data generation                  |
+| PostgreSQL   | Primary operational database               |
+| SQLAlchemy   | Database ORM                               |
+| Alembic      | Database migrations                        |
+| FastAPI      | Backend API development                    |
+| Scikit-learn | Machine learning                           |
+| XGBoost      | Gradient boosting                          |
+| LightGBM     | Gradient boosting                          |
+| SHAP         | Explainable AI                             |
+| Streamlit    | Interactive dashboard                      |
+| Plotly       | Interactive data visualization             |
+| MLflow       | Experiment tracking and model management   |
+| Pytest       | Automated testing                          |
+| Docker       | Containerization and deployment            |
 
-The technologies listed above represent the intended stack. Their implementation will be documented as each component is developed.
+The technologies listed above represent the project's intended stack. Their implementation will be documented as each component is developed.
 
 ## 6. Project Development Progress
 
-Development is organized into multiple phases.
+Development is organized into sequential phases.
 
-Each phase will be considered complete only after its implementation and relevant validation have been completed. Documentation will continue to evolve alongside implementation.
+Each phase will be considered complete only after its implementation, validation and corresponding technical documentation are finished.
 
-| Phase | Description | Status |
-|---|---|---|
-| 01 | Foundation and Synthetic Data Generation | Completed |
-| 02 | Fraud Injection and Data Validation | Completed |
-| 03 | EDA and Data Quality | Completed |
-| 04 | PostgreSQL Database Engineering | Planned |
-| 05 | SQL Analytics | Planned |
-| 06 | Feature Engineering | Planned |
-| 07 | Machine Learning | Planned |
-| 08 | Explainable AI | Planned |
-| 09 | Risk Scoring and Decision Engine | Planned |
-| 10 | FastAPI Backend | Planned |
-| 11 | Streamlit Investigation Dashboard | Planned |
-| 12 | Testing and Quality Engineering | Planned |
-| 13 | MLOps and Monitoring | Planned |
-| 14 | Docker and Deployment | Planned |
-| 15 | Integration and Portfolio Readiness | Planned |
+| Phase | Description                                           | Status      |
+| ----- | ----------------------------------------------------- | ----------- |
+| 01    | Synthetic UPI Ecosystem and Data Generation           | Completed   |
+| 02    | Fraud Scenario Injection and Validation               | Completed   |
+| 03    | Initial EDA and Data Quality Assessment               | In Progress |
+| 04    | PostgreSQL Database Design and Integration            | Planned     |
+| 05    | SQL Analytics and Behavioural Analysis                | Planned     |
+| 06    | Feature Engineering and ML Dataset Construction       | Planned     |
+| 07    | Machine Learning Development and Evaluation           | Planned     |
+| 08    | Explainable AI                                        | Planned     |
+| 09    | Risk Intelligence and Scoring                         | Planned     |
+| 10    | FastAPI Transaction Processing and Prediction Service | Planned     |
+| 11    | Fraud Investigation System                            | Planned     |
+| 12    | Streamlit Dashboard                                   | Planned     |
+| 13    | Monitoring, Feedback and Model Lifecycle              | Planned     |
+| 14    | Automated Testing and Quality Assurance               | Planned     |
+| 15    | Docker, Deployment and Final Integration              | Planned     |
 
 ---
 
-## 7. Current Implementation: Synthetic Data Generation
+## 7. Current Implementation
 
-**Current milestone: Synthetic data generation, fraud scenario injection, validation and export completed.**
+### 7.1 Phase 01 — Synthetic UPI Ecosystem and Data Generation
 
-The first major implementation stage builds a synthetic UPI ecosystem.
+**Status: Completed**
 
-Before generating transactions, the project establishes the entities that participate in the simulated payment environment and defines their relationships.
+The first implementation phase established the entities participating in the simulated UPI environment and generated interconnected datasets.
 
-For example:
+The generated ecosystem consists of:
 
-- A user owns one or more bank accounts.
-- A user can register multiple devices.
-- A merchant can receive payments.
-- A user can transfer money to different beneficiaries.
-- Transactions connect these entities.
+| Dataset       | Generated Records |
+| ------------- | ----------------: |
+| Users         |             5,000 |
+| Bank Accounts |             6,000 |
+| Devices       |             7,000 |
+| Merchants     |               300 |
+| Beneficiaries |            10,000 |
+| Transactions  |            20,000 |
 
-This entity-based approach generates interconnected records rather than unrelated random datasets.
+**Total generated records across all datasets: 48,300.**
 
-### 7.1 Configuration-Driven Generation
+#### Configuration-Driven Generation
 
 The generation process uses:
 
 `configs/data_generation.yaml`
 
-This file centralizes generation parameters such as:
+The configuration centralizes generation parameters such as:
 
 - Random seed.
 - Target entity counts.
-- Development environment settings.
 - Entity-specific generation parameters.
 - Transaction generation targets.
 - Fraud ratio targets.
-- Fraud scenario configurations.
-- Validation settings.
-- Export settings.
 
-The generation pipeline uses NumPy's random number generation functionality with a configured seed of `42`.
+The configured random seed is `42`.
 
 Example:
 
@@ -253,189 +256,101 @@ import numpy as np
 rng = np.random.default_rng(42)
 ```
 
-The same seed and generation configuration allow reproducibility, provided that the generation operations and their order remain consistent.
+This supports reproducible generation when the same configuration and generation sequence are used.
 
-### 7.2 Generated Dataset Summary
+#### Implemented Components
 
-The following datasets were successfully generated, validated and exported.
-
-| Entity | Generated Records |
-|---|---:|
-| Users | 5,000 |
-| Bank Accounts | 6,000 |
-| Devices | 7,000 |
-| Merchants | 300 |
-| Beneficiaries | 10,000 |
-| Base Transactions | 20,000 |
-| Final Transactions | 20,000 |
-
-**Total transaction records:** 20,000.
-
-**Configured fraud target:** 5%.
-
-### 7.3 Implemented Entity Generators
-
-All six generation components below have been executed successfully through the master generation pipeline.
-
-#### A. User Generator
+**A. User Generator**
 
 File:
 
 `src/upi_fraud/data_generation/generators/user_generator.py`
 
-Purpose:
-
 Generates synthetic user records for the simulated payment ecosystem.
 
-Generated attributes include:
+Generated information includes:
 
-- `user_id`
-- `age`
-- `city`
-- `state`
-- `registration_date`
+- User identifiers.
+- Age.
+- Location.
+- Registration dates.
 
-**Generated records:** 5,000.
+**Generated records:** 5,000 users.
 
-#### B. Account Generator
+**B. Account Generator**
 
 File:
 
 `src/upi_fraud/data_generation/generators/account_generator.py`
 
-Purpose:
-
 Generates synthetic bank account records associated with previously generated users.
 
 Important characteristics:
 
-- Each account has a unique identifier.
-- Every account references an existing user.
-- A user can own between one and three accounts.
-- Account generation depends on the previously generated user dataset.
+- Unique account identifiers.
+- Account-to-user relationships.
+- One to three accounts per user under the generation rules.
+- Valid user references.
 
-**Generated records:** 6,000.
+**Generated records:** 6,000 accounts.
 
-#### C. Device Generator
+**C. Device Generator**
 
 File:
 
 `src/upi_fraud/data_generation/generators/device_generator.py`
 
-Purpose:
-
 Generates device records associated with users.
 
-Device information supports transaction-level behavioural analysis and the identification of unfamiliar devices.
+Device information supports future device ownership, device novelty and suspicious-device analysis.
 
-Generated attributes include device identifiers, user relationships, operating systems, device models, device status and registration dates.
+**Generated records:** 7,000 devices.
 
-**Generated records:** 7,000.
-
-#### D. Merchant Generator
+**D. Merchant Generator**
 
 File:
 
 `src/upi_fraud/data_generation/generators/merchant_generator.py`
 
-Purpose:
+Generates merchant records participating in the simulated UPI environment.
 
-Represents merchants participating in the simulated UPI environment.
+These records support merchant-level transaction relationships and future merchant behavioural analysis.
 
-Merchant records provide a foundation for merchant-level transaction analysis and suspicious payment behaviour.
+**Generated records:** 300 merchants.
 
-**Generated records:** 300.
-
-#### E. Beneficiary Generator
+**E. Beneficiary Generator**
 
 File:
 
 `src/upi_fraud/data_generation/generators/beneficiary_generator.py`
 
-Purpose:
+Generates beneficiary records representing recipient relationships within the payment ecosystem.
 
-Represents recipients of transactions.
+These relationships support future beneficiary-level behavioural and fraud analysis.
 
-Beneficiary relationships help simulate payment networks and support the identification of suspicious transfer patterns.
+**Generated records:** 10,000 beneficiaries.
 
-**Generated records:** 10,000.
-
-#### F. Transaction Generator
+**F. Transaction Generator**
 
 File:
 
 `src/upi_fraud/data_generation/generators/transaction_generator.py`
 
-Purpose:
+Generates transaction records connecting the previously generated entities.
 
-Generates transaction records connecting previously generated entities.
+The generated transaction information includes transaction identifiers, sender and receiver relationships, transaction amounts, timestamps, transaction types, payment channels and transaction statuses.
 
-Transaction attributes include:
+**Generated records:** 20,000 transactions.
 
-- `transaction_id`
-- `sender_user_id`
-- `sender_account_id`
-- `receiver_account_id`
-- `beneficiary_id`
-- `merchant_id`
-- `device_id`
-- `transaction_type`
-- `amount`
-- `timestamp`
-- `payment_channel`
-- `transaction_status`
-
-**Generated records:** 20,000.
-
-### 7.4 Transaction Generation Characteristics
-
-The transaction generator uses configuration-driven parameters.
-
-| Parameter | Configuration |
-|---|---|
-| Total transactions | 20,000 |
-| Transaction date start | 2026-01-01 |
-| Transaction date end | 2026-12-22 |
-| P2P transaction share | 70% |
-| P2M transaction share | 30% |
-| Minimum amount | ₹1 |
-| Maximum amount | ₹100,000 |
-| Amount distribution | Lognormal |
-| Successful transactions | 95% |
-| Failed transactions | 4% |
-| Pending transactions | 1% |
-| Random seed | 42 |
-
-Payment channels:
-
-- `UPI_ID`
-- `QR_CODE`
-- `MOBILE_NUMBER`
-
-The generated transaction records reference the simulated ecosystem's users, accounts, devices, merchants and beneficiaries.
-
-Some transaction fields are conditionally empty depending on transaction type. For example, merchant-related fields are not expected to be populated for every P2P transaction.
-
-### 7.5 Data Validation
+#### Data Validation
 
 File:
 
 `src/upi_fraud/data_generation/validators/entity_validator.py`
 
-Data validation is an essential part of the generation process.
+The validation layer checks generated entities against structural and logical constraints.
 
-Generating records is not sufficient. The generated entities must also satisfy structural and logical constraints.
-
-Implemented validation functions include:
-
-- `validate_users()`
-- `validate_accounts()`
-- `validate_devices()`
-- `validate_merchants()`
-- `validate_beneficiaries()`
-- `validate_transactions()`
-
-The validation workflow checks relevant constraints, including:
+Validation includes:
 
 - Required fields.
 - Missing values.
@@ -444,361 +359,425 @@ The validation workflow checks relevant constraints, including:
 - Allowed attribute values.
 - Referential integrity.
 - Entity relationships.
-- Transaction timestamp validity.
-- Transaction amount validity.
-- Transaction type consistency.
-- Fraud label and transaction integrity after injection.
 
-For example, account validation checks whether account records reference valid users. Transaction validation checks relationships between transaction records and their corresponding entities.
+The generation pipeline validates the generated entities before exporting them.
 
-This prevents invalid or orphaned records from entering subsequent stages of the system.
+#### Data Export
 
-### 7.6 Master Generation Pipeline
+Generated datasets are exported to:
 
-File:
+`data/raw/generated/`
 
-`src/upi_fraud/data_generation/generators/generator.py`
+The generated artifacts include:
 
-The master generation pipeline coordinates the complete generation workflow.
+```text
+data/raw/generated/
+│
+├── users.csv
+├── accounts.csv
+├── devices.csv
+├── merchants.csv
+├── beneficiaries.csv
+├── transactions_base.csv
+├── transactions.csv
+├── generation_metadata.json
+└── validation_report.json
+```
 
-Its responsibilities include:
+The two transaction files serve distinct purposes:
 
-1. Loading the YAML configuration.
-2. Initializing reproducible random generation.
-3. Generating users.
-4. Generating accounts.
-5. Generating devices.
-6. Generating merchants.
-7. Generating beneficiaries.
-8. Generating transactions.
-9. Validating generated datasets.
-10. Injecting configured fraud scenarios.
-11. Revalidating final transactions.
-12. Exporting datasets.
-13. Saving generation metadata.
+- `transactions_base.csv` preserves the transaction dataset before fraud injection.
+- `transactions.csv` contains the transaction dataset after fraud injection.
+
+The exact exported artifacts should be checked against the current repository when reproducing the pipeline.
+
+### 7.2 Phase 02 — Fraud Scenario Injection and Validation
+
+**Status: Completed**
+
+After generating the synthetic UPI ecosystem, the next phase introduced controlled fraudulent transaction patterns.
+
+The objective was to create a labelled dataset containing both legitimate and fraudulent transactions for subsequent analytical and machine-learning work.
+
+#### Fraud Distribution
+
+A total of 1,000 fraudulent transactions were introduced into the 20,000-transaction dataset.
+
+| Class      | Transactions | Percentage |
+| ---------- | -----------: | ---------: |
+| Legitimate |       19,000 |        95% |
+| Fraud      |        1,000 |         5% |
+| **Total**  |   **20,000** |   **100%** |
+
+#### Implemented Fraud Scenarios
+
+| Fraud Scenario         | Transactions | Share of Fraud |
+| ---------------------- | -----------: | -------------: |
+| High Velocity          |          300 |            30% |
+| Unusual Amount         |          250 |            25% |
+| Unusual Device         |          200 |            20% |
+| Unusual Timing         |          150 |            15% |
+| Suspicious Beneficiary |          100 |            10% |
+| **Total**              |    **1,000** |       **100%** |
+
+**A. High-Velocity Fraud**
+
+Simulates rapid successive transactions within a short time window.
+
+Generation parameters included:
+
+- 300 fraudulent transactions.
+- 75 users.
+- Four transactions per burst.
+- Five-minute transaction window.
+
+**B. Unusual-Amount Fraud**
+
+Simulates transactions whose amounts deviate substantially from expected user behaviour.
+
+Generation parameters included:
+
+- 250 fraudulent transactions.
+- 250 users.
+- Minimum historical transaction count of three.
+- Amount multiplier of five.
+- MAD multiplier of six.
+- Maximum generated amount of ₹100,000.
+
+MAD refers to Median Absolute Deviation.
+
+These are synthetic generation heuristics and are not calibrated real-world fraud thresholds.
+
+**C. Unusual-Device Fraud**
+
+Simulates fraudulent transactions involving devices that do not match the expected device ownership relationship.
+
+Generation parameters included:
+
+- 200 fraudulent transactions.
+- 200 users.
+- Device ownership validation.
+
+**D. Unusual-Timing Fraud**
+
+Simulates suspicious transactions occurring during unusual hours.
+
+Generation parameters included:
+
+- 150 fraudulent transactions.
+- Preferred activity window: 07:00–22:59.
+- Unusual activity window: 00:00–05:59.
+
+**E. Suspicious-Beneficiary Fraud**
+
+Simulates transactions involving suspicious beneficiary relationships.
+
+Generation parameters included:
+
+- 100 fraudulent transactions.
+- 100 users.
+- Beneficiary status and relationship validation.
+
+#### Fraud Injection Validation
+
+The fraud injection process was validated to ensure:
+
+- The target fraud count was achieved.
+- The total transaction count remained 20,000.
+- Fraud labels were valid.
+- Fraud scenario metadata was assigned correctly.
+- Legitimate transactions did not receive fraud scenario metadata.
+- Transaction identifiers remained unique.
+- Entity relationships remained valid.
+- Fraud injection scenarios selected previously legitimate transactions, preventing overlapping scenario assignments.
+
+The resulting dataset preserves the original pre-injection transaction artifact separately from the labelled transaction dataset.
+
+### 7.3 Phase 03 — Initial EDA and Data Quality Assessment
+
+**Status: In Progress — Initial analysis successfully executed; final review and sign-off pending.**
+
+Phase 03 investigates the structure, quality, statistical properties and behavioural patterns of the generated transaction ecosystem.
+
+The objective is to understand the dataset before database-backed analytics, feature engineering and machine-learning development.
+
+#### EDA Implementation
+
+Main module:
+
+`src/upi_fraud/analytics/exploratory_analysis.py`
 
 Execution command:
 
 ```powershell
-uv run python -m src.upi_fraud.data_generation.generators.generator
+uv run python src/upi_fraud/analytics/exploratory_analysis.py
 ```
 
-The pipeline completed successfully with all six entity and transaction validation stages passing.
+Output directory:
 
-### 7.7 Fraud Scenario Injection
+`reports/phase_03/`
 
-File:
+The analysis currently covers the following areas.
 
-`src/upi_fraud/data_generation/generators/fraud_scenario_injector.py`
+#### A. Dataset Profiling
 
-After generating and validating the base transactions, the pipeline introduces controlled fraudulent behaviour through five configured scenarios.
+All seven generated datasets were loaded and profiled.
 
-The target fraud ratio is 5% of 20,000 transactions:
+| Dataset           |   Rows | Columns |
+| ----------------- | -----: | ------: |
+| Users             |  5,000 |       5 |
+| Accounts          |  6,000 |       5 |
+| Devices           |  7,000 |       6 |
+| Merchants         |    300 |       8 |
+| Beneficiaries     | 10,000 |       4 |
+| Transactions Base | 20,000 |      12 |
+| Transactions      | 20,000 |      15 |
 
-\[
-20,000 \times 0.05 = 1,000
-\]
+The profiling process examined:
 
-The fraud scenarios are designed to be mutually exclusive during injection. Each scenario selects transactions that have not already been labelled as fraudulent.
+- Dataset dimensions.
+- Duplicate rows.
+- Missing cells.
+- Memory consumption.
 
-#### Scenario 1: High-Velocity Fraud
+No duplicate rows were reported in the previous successful analysis execution.
 
-**Target:** 300 transactions.
+#### B. Missing-Value Analysis
 
-Simulates rapid successive transactions from the same sender within a short period.
+Missing values were investigated across all generated datasets.
 
-Configuration:
+The analysis identified conditional missingness in transaction relationships.
 
-- Scenario weight: 30%.
-- Transactions per burst: 4.
-- Time window: 5 minutes.
-- Selected users: 75.
+| Transaction Type | Receiver Account Missing | Beneficiary Missing | Merchant Missing |
+| ---------------- | -----------------------: | ------------------: | ---------------: |
+| P2M              |                    5,929 |               5,929 |                0 |
+| P2P              |                        0 |               2,176 |           14,071 |
 
-Implementation changes transaction timestamps to create concentrated transaction bursts.
+These patterns are consistent with the current transaction-generation design:
 
-Execution result:
+- P2M transactions use merchant relationships.
+- P2P transactions use receiver-account relationships.
+- Some P2P transactions do not have a stored beneficiary relationship.
+- Fraud scenario and fraud reason metadata are populated for fraudulent transactions, not legitimate transactions.
 
-| Metric | Result |
-|---|---:|
-| Target transactions | 300 |
-| Injected transactions | 300 |
-| Selected users | 75 |
-| Transactions per burst | 4 |
-| Time window | 5 minutes |
+This analysis distinguishes expected structural missingness from potential data-quality defects.
 
-<badge color="success">Injection successful</badge>
+#### C. Transaction Quality Assessment
 
-#### Scenario 2: Unusual-Amount Fraud
+The previous successful EDA execution reported the following checks:
 
-**Target:** 250 transactions.
+| Quality Check                           | Result |
+| --------------------------------------- | -----: |
+| Total transactions                      | 20,000 |
+| Duplicate transaction IDs               |      0 |
+| Missing transaction IDs                 |      0 |
+| Missing fraud labels                    |      0 |
+| Invalid fraud labels                    |      0 |
+| Missing amounts                         |      0 |
+| Non-numeric amounts                     |      0 |
+| Negative amounts                        |      0 |
+| Zero amounts                            |      0 |
+| Non-finite amounts                      |      0 |
+| Invalid timestamps                      |      0 |
+| Invalid transaction types               |      0 |
+| P2P missing receiver accounts           |      0 |
+| P2P transactions with merchant IDs      |      0 |
+| P2M missing merchant IDs                |      0 |
+| P2M transactions with receiver accounts |      0 |
+| P2M transactions with beneficiary IDs   |      0 |
+| Missing fraud scenarios for fraud       |      0 |
+| Fraud scenarios on legitimate records   |      0 |
 
-Simulates transactions whose amounts are unusually high relative to the sender's historical transaction behaviour.
+The reported values indicate that all implemented checks passed in that execution.
 
-The injection logic uses sender-specific transaction history, median-based baselines and a Median Absolute Deviation (MAD)-based threshold.
+#### D. Fraud Distribution Analysis
 
-Configuration:
+The analysis examined:
 
-- Scenario weight: 25%.
-- Minimum history transactions: 3.
-- Amount multiplier: 5.0.
-- MAD multiplier: 6.0.
-- Maximum transaction amount: ₹100,000.
+- Legitimate versus fraudulent transaction counts.
+- Fraud prevalence.
+- Fraud scenario distribution.
 
-The threshold is a controlled simulation heuristic, not a statistically calibrated real-world fraud threshold.
+The dataset contains a 95:5 legitimate-to-fraud class distribution.
 
-Execution result:
+This establishes class imbalance as an important consideration for future model development.
 
-| Metric | Result |
-|---|---:|
-| Target transactions | 250 |
-| Injected transactions | 250 |
-| Selected users | 250 |
-| Amount multiplier | 5.0 |
-| MAD multiplier | 6.0 |
+#### E. Transaction Amount Analysis
 
-<badge color="success">Injection successful</badge>
+Statistical analysis was performed on transaction amounts.
 
-#### Scenario 3: Unusual-Device Fraud
+Previously observed overall statistics:
 
-**Target:** 200 transactions.
+| Statistic          |     Value |
+| ------------------ | --------: |
+| Count              |    20,000 |
+| Mean               | ₹2,128.50 |
+| Standard Deviation | ₹3,756.38 |
+| Minimum            |     ₹3.09 |
+| 25th Percentile    |   ₹449.16 |
+| Median             | ₹1,014.81 |
+| 75th Percentile    | ₹2,334.96 |
+| Maximum            |  ₹100,000 |
+| Skewness           |    7.8248 |
+| Excess Kurtosis    |  117.0452 |
 
-Simulates a transaction originating from a device that the sender has not previously used.
+The analysis indicates a strongly right-skewed transaction amount distribution with heavy tails.
 
-The injection logic selects another device associated with the same user, subject to the device's registration date and transaction history.
+Amount statistics were also compared between legitimate and fraudulent transactions.
 
-This preserves device ownership consistency while introducing unfamiliar-device behaviour.
+| Statistic          | Legitimate |      Fraud |
+| ------------------ | ---------: | ---------: |
+| Count              |     19,000 |      1,000 |
+| Mean               |  ₹2,075.10 |  ₹3,143.12 |
+| Median             |    ₹992.46 |  ₹1,674.58 |
+| Standard Deviation |  ₹3,719.86 |  ₹4,270.03 |
+| Maximum            |   ₹100,000 | ₹33,002.42 |
 
-Execution result:
+The IQR method was used to identify statistical outliers.
 
-| Metric | Result |
-|---|---:|
-| Target transactions | 200 |
-| Injected transactions | 200 |
-| Selected users | 200 |
-| Device ownership validation | Passed |
+Previously calculated global upper outlier boundary:
 
-<badge color="success">Injection successful</badge>
+`₹5,163.66`
 
-#### Scenario 4: Unusual-Timing Fraud
+| Class      | Outlier Transactions | Percentage |
+| ---------- | -------------------: | ---------: |
+| Legitimate |                1,691 |       8.9% |
+| Fraud      |                  167 |      16.7% |
 
-**Target:** 150 transactions.
+Outliers are not automatically classified as fraudulent and are not automatically removed.
 
-Simulates transactions occurring during unusual hours relative to the configured preferred transaction period.
+#### F. Transaction Behaviour Analysis
 
-Configuration:
+Transaction behaviour was examined across:
 
-- Scenario weight: 15%.
-- Preferred hours: 07:00–22:59.
-- Unusual hours: 00:00–05:59.
-- Minimum history transactions: 2.
+- Transaction types.
+- Payment channels.
+- Transaction statuses.
+- Hourly transaction activity.
 
-The injection logic modifies transaction timestamps while preserving their original calendar dates.
+This analysis provides a descriptive understanding of the simulated transaction ecosystem.
 
-Execution result:
+#### G. Fraud Behaviour Analysis
 
-| Metric | Result |
-|---|---:|
-| Target transactions | 150 |
-| Injected transactions | 150 |
-| Selected users | 150 |
-| Transaction dates preserved | Yes |
+Fraud rates were calculated across transaction categories.
 
-<badge color="success">Injection successful</badge>
+Previously observed fraud rates:
 
-#### Scenario 5: Suspicious-Beneficiary Fraud
+| Category      | Fraud Rate |
+| ------------- | ---------: |
+| P2M           |      4.42% |
+| P2P           |      5.24% |
+| MOBILE_NUMBER |      4.90% |
+| QR_CODE       |      4.97% |
+| UPI_ID        |      5.14% |
+| Failed        |      6.23% |
+| Pending       |      5.16% |
+| Success       |      4.95% |
 
-**Target:** 100 transactions.
+The analysis also calculated confidence intervals for category-level fraud rates.
 
-Simulates transfers involving beneficiaries whose status is not `ACTIVE`.
+These results are descriptive findings from the synthetic dataset. They do not establish causal relationships or real-world UPI fraud behaviour.
 
-The injection logic selects a non-active beneficiary associated with the sender and updates both:
+Transaction status requires additional prediction-time availability review before it can be considered as an ML feature.
 
-- `beneficiary_id`
-- `receiver_account_id`
+#### H. Hourly Fraud Analysis
 
-The beneficiary ownership and receiver-account relationship are checked after injection.
+Fraud rates were calculated for each hour of the day.
 
-Execution result:
+Some previously observed results:
 
-| Metric | Result |
-|---|---:|
-| Target transactions | 100 |
-| Injected transactions | 100 |
-| Selected users | 100 |
-| INACTIVE beneficiaries | 78 |
-| BLOCKED beneficiaries | 22 |
-| Beneficiary ownership | Valid |
-| Receiver-account relationship | Valid |
+| Hour  | Fraud Rate |
+| ----- | ---------: |
+| 00:00 |      8.41% |
+| 03:00 |      7.94% |
+| 05:00 |      8.23% |
+| 09:00 |      3.49% |
+| 14:00 |      2.76% |
+| 19:00 |      3.34% |
 
-<badge color="success">Injection successful</badge>
+Higher early-morning fraud rates are consistent with the unusual-timing injection scenario.
 
-### 7.8 Final Fraud Distribution
+Further investigation is required to compare original and modified timestamps and isolate scenario-specific effects.
 
-The completed fraud injection pipeline produced the following distribution.
+#### I. User-Level Behaviour Analysis
 
-```mermaid
-pie showData
-    title Fraud Scenario Distribution (1,000 Fraud Transactions)
-    "High Velocity - 300" : 300
-    "Unusual Amount - 250" : 250
-    "Unusual Device - 200" : 200
-    "Unusual Timing - 150" : 150
-    "Suspicious Beneficiary - 100" : 100
-```
+Transactions were aggregated by sender user to investigate user-level activity.
 
-| Fraud Scenario | Transactions | Share of Fraud |
-|---|---:|---:|
-| High velocity | 300 | 30% |
-| Unusual amount | 250 | 25% |
-| Unusual device | 200 | 20% |
-| Unusual timing | 150 | 15% |
-| Suspicious beneficiary | 100 | 10% |
-| **Total** | **1,000** | **100%** |
+Previously observed results:
 
-Each scenario's contribution to the complete 20,000-transaction dataset is:
+| Metric                        |   Value |
+| ----------------------------- | ------: |
+| Users with transactions       |   4,562 |
+| Average transactions per user |   4.384 |
+| Median transactions per user  |       4 |
+| Maximum transactions per user |      14 |
+| Average user-level fraud rate | 5.1356% |
+| Maximum user-level fraud rate |    100% |
 
-| Fraud Scenario | Share of All Transactions |
-|---|---:|
-| High velocity | 1.50% |
-| Unusual amount | 1.25% |
-| Unusual device | 1.00% |
-| Unusual timing | 0.75% |
-| Suspicious beneficiary | 0.50% |
-| **Total fraud** | **5.00%** |
+The analysis also identified users with multiple fraudulent transactions.
 
-### 7.9 Final Class Distribution
+User-level fraud rates are descriptive and must be interpreted alongside each user's transaction count. They do not establish that an individual is a real-world fraudster.
 
-The final dataset contains 19,000 legitimate-labelled transactions and 1,000 fraud-labelled transactions.
+#### J. Correlation Analysis
 
-```mermaid
-pie showData
-    title Final Transaction Class Distribution
-    "Legitimate - 19,000 (95%)" : 19000
-    "Fraud - 1,000 (5%)" : 1000
-```
+The numerical correlation analysis was conducted after excluding identifiers and inappropriate fields.
 
-| Class | Label | Transactions | Percentage |
-|---|---:|---:|---:|
-| Legitimate | 0 | 19,000 | 95% |
-| Fraud | 1 | 1,000 | 5% |
-| **Total** | | **20,000** | **100%** |
+Only one numerical predictor, `amount`, was available in the selected correlation scope.
 
-This creates a controlled class-imbalanced classification dataset. Later model evaluation must account for the imbalance instead of relying on accuracy alone.
+Previously observed Pearson correlation:
 
-### 7.10 Ground-Truth Fraud Labels
+`amount` versus `is_fraud`: **0.061968**
 
-The final transaction dataset contains three additional columns:
+This indicates a weak positive linear association.
 
-| Column | Purpose |
-|---|---|
-| `is_fraud` | Binary fraud target: 0 or 1 |
-| `fraud_scenario` | Identifies the injected fraud scenario |
-| `fraud_reason` | Records the reason associated with the injected fraud |
+The result does not rule out nonlinear relationships or the potential usefulness of amount when combined with behavioural features.
 
-These columns provide ground-truth annotations for supervised machine learning.
+Fraud labels and fraud metadata are not valid prediction-time input features.
 
-**Important data-leakage rule:** These three columns must not be used as model input features.
+#### K. Interactive Visualizations
 
-- `is_fraud` is the prediction target.
-- `fraud_scenario` is a scenario annotation.
-- `fraud_reason` is an explanatory annotation.
+Ten interactive Plotly visualizations were successfully exported during the previous execution.
 
-The scenario and reason columns can be used for post-prediction analysis and evaluation, but not as predictors of the target.
+| Chart                                | Purpose                                                    |
+| ------------------------------------ | ---------------------------------------------------------- |
+| 01 — Fraud Class Distribution        | Visualizes legitimate and fraudulent transaction counts    |
+| 02 — Fraud Scenario Distribution     | Compares injected fraud scenarios                          |
+| 03 — Transaction Amount Distribution | Examines amount distribution and class differences         |
+| 04 — Hourly Transaction Activity     | Shows transaction activity throughout the day              |
+| 05 — Transaction Type by Fraud       | Compares transaction counts across fraud classes and types |
+| 06 — Fraud Rate by Channel           | Compares fraud prevalence across payment channels          |
+| 07 — Fraud Rate by Transaction Type  | Compares P2P and P2M fraud rates                           |
+| 08 — Hourly Fraud Rate               | Shows hourly fraud prevalence                              |
+| 09 — Amount Outlier Comparison       | Compares outlier percentages across fraud classes          |
+| 10 — Fraud Rate by Status            | Compares fraud prevalence across transaction statuses      |
 
-### 7.11 Post-Injection Validation Results
+The generated visualizations are intended for detailed analytical review and interpretation.
 
-After all five scenarios were injected, the transaction dataset was validated again.
+#### L. Phase 03 Pending Work
 
-The following results were confirmed through the execution and verification commands.
+Although the initial EDA execution completed successfully, the phase has not yet received final approval.
 
-| Validation Check | Observed Result |
-|---|---|
-| Total transaction records | 20,000 |
-| Fraud transactions | 1,000 |
-| Legitimate transactions | 19,000 |
-| Fraud ratio | 5% |
-| Duplicate transaction IDs | 0 |
-| Missing fraud labels | 0 |
-| Transaction validation | Passed |
-| Beneficiary ownership | Valid |
-| Receiver-account relationship | Valid |
-| Suspicious beneficiary statuses | Non-active |
+Remaining tasks include:
 
-The final scenario counts were independently checked from `transactions.csv` and matched the configured targets exactly.
+- Review the final exploratory analysis source code.
+- Verify robustness and correctness of all implemented calculations.
+- Review all ten generated visualizations.
+- Investigate timestamp modifications associated with unusual-timing fraud.
+- Review confidence interval methodology and statistical interpretations.
+- Examine user-level fraud rates alongside transaction denominators.
+- Establish prediction-time feature availability and leakage considerations.
+- Prepare a structured data dictionary.
+- Complete Phase 03 documentation and final acceptance checks.
 
-### 7.12 Data Export and Storage
-
-The master pipeline successfully exports the generated datasets to:
-
-`data/raw/generated/`
-
-Current exported files:
-
-```text
-data/
-└── raw/
-    └── generated/
-        ├── users.csv
-        ├── accounts.csv
-        ├── devices.csv
-        ├── merchants.csv
-        ├── beneficiaries.csv
-        ├── transactions_base.csv
-        ├── transactions.csv
-        └── generation_metadata.json
-```
-
-The two transaction datasets have different purposes.
-
-**`transactions_base.csv`**
-
-Contains the original 20,000 generated transactions before fraud injection.
-
-**`transactions.csv`**
-
-Contains the final 20,000 transactions after fraud injection, including the ground-truth fraud labels and scenario annotations.
-
-**`generation_metadata.json`**
-
-Records generation information, dataset summaries and fraud injection metadata, including scenario-level execution details.
-
-The current export format is CSV. PostgreSQL ingestion and persistent database storage have not yet been implemented.
-
-### 7.13 Data Generation Completion Summary
-
-The complete data-generation and fraud-injection workflow has been executed successfully.
-
-| Component | Status |
-|---|---|
-| Configuration loading | Completed |
-| User generation | Completed |
-| Account generation | Completed |
-| Device generation | Completed |
-| Merchant generation | Completed |
-| Beneficiary generation | Completed |
-| Transaction generation | Completed |
-| Entity validation | Passed |
-| Transaction validation | Passed |
-| High-velocity fraud injection | Passed |
-| Unusual-amount fraud injection | Passed |
-| Unusual-device fraud injection | Passed |
-| Unusual-timing fraud injection | Passed |
-| Suspicious-beneficiary fraud injection | Passed |
-| Post-injection validation | Passed |
-| CSV export | Completed |
-| Generation metadata export | Completed |
-
-**Phase 02 is completed at the generation, validation and export checkpoint.**
-
-This does not mean that exploratory data analysis, statistical realism assessment or feature engineering has been completed. Those activities remain part of subsequent development.
+**No machine-learning training has been initiated at this stage.**
 
 ---
 
 ## 8. Repository Structure
 
-The project follows a modular directory structure.
+The repository follows a modular directory structure.
 
-The structure below distinguishes the currently implemented data-generation modules from directories reserved for future development.
+The following represents the intended organization, incorporating the currently established generation and analytics modules. Placeholder directories remain subject to implementation.
 
 ```text
 UPI-Fraud-Intelligence-Platform/
@@ -817,7 +796,11 @@ UPI-Fraud-Intelligence-Platform/
 ├── configs/
 │   ├── app.yaml
 │   ├── database.yaml
-│   └── data_generation.yaml
+│   ├── data_generation.yaml
+│   ├── features.yaml
+│   ├── model.yaml
+│   ├── risk_rules.yaml
+│   └── logging.yaml
 │
 ├── data/
 │   ├── raw/
@@ -828,13 +811,14 @@ UPI-Fraud-Intelligence-Platform/
 │   │       ├── merchants.csv
 │   │       ├── beneficiaries.csv
 │   │       ├── transactions_base.csv
-│   │       ├── transactions.csv
-│   │       └── generation_metadata.json
+│   │       └── transactions.csv
 │   │
 │   ├── interim/
 │   ├── processed/
-│   ├── features/
-│   └── external/
+│   └── features/
+│
+├── reports/
+│   └── phase_03/
 │
 ├── docs/
 │   ├── architecture/
@@ -867,15 +851,21 @@ UPI-Fraud-Intelligence-Platform/
 │       │   │   ├── merchant_generator.py
 │       │   │   ├── beneficiary_generator.py
 │       │   │   ├── transaction_generator.py
-│       │   │   ├── fraud_scenario_injector.py
 │       │   │   └── generator.py
 │       │   │
-│       │   └── validators/
-│       │       └── entity_validator.py
+│       │   ├── validators/
+│       │   │   └── entity_validator.py
+│       │   │
+│       │   ├── distributions/
+│       │   ├── scenarios/
+│       │   ├── exporters/
+│       │   └── pipeline.py
+│       │
+│       ├── analytics/
+│       │   └── exploratory_analysis.py
 │       │
 │       ├── database/
 │       ├── ingestion/
-│       ├── analytics/
 │       ├── features/
 │       ├── models/
 │       ├── explainability/
@@ -893,7 +883,9 @@ UPI-Fraud-Intelligence-Platform/
 └── deployment/
 ```
 
-**Repository structure note:** The data-generation modules and exported datasets listed above reflect the completed implementation checkpoint. Other directories and notebooks represent the planned project organization and should not be interpreted as completed functionality merely because they appear in the intended structure.
+The tree is an architectural reference rather than a claim that every listed file or directory has already been created.
+
+Generated data and analytical reports may be excluded from version control according to the repository's `.gitignore` and data-management policy.
 
 ---
 
@@ -934,46 +926,25 @@ Activate the virtual environment in Windows PowerShell:
 .venv\Scripts\Activate.ps1
 ```
 
-The project dependencies are managed through `pyproject.toml` and locked using `uv.lock`.
-
-### Run the Data Generation Pipeline
-
-From the project root:
+Run the synthetic data generation pipeline:
 
 ```powershell
 uv run python -m src.upi_fraud.data_generation.generators.generator
 ```
 
-The pipeline generates, validates and exports the synthetic datasets.
-
-### Verify the Final Transaction Dataset
+Run the Phase 03 exploratory analysis:
 
 ```powershell
-uv run python -c "import pandas as pd; df=pd.read_csv('data/raw/generated/transactions.csv'); print(df.shape); print(df['is_fraud'].value_counts()); print(df['fraud_scenario'].value_counts()); print('Duplicate IDs:',df['transaction_id'].duplicated().sum())"
+uv run python src/upi_fraud/analytics/exploratory_analysis.py
 ```
 
-Expected high-level results:
-
-```text
-(20000, 15)
-
-is_fraud
-0    19000
-1     1000
-
-fraud_scenario
-high_velocity             300
-unusual_amount            250
-unusual_device            200
-unusual_timing            150
-suspicious_beneficiary    100
-```
+The project dependencies are managed through `pyproject.toml` and locked using `uv.lock`.
 
 ---
 
 ## 10. Engineering Principles
 
-The project follows these development principles:
+The project follows these development principles.
 
 **1. Modularity**
 
@@ -989,7 +960,7 @@ Entities must satisfy structural constraints and valid relationships.
 
 **4. Separation of Concerns**
 
-Data generation, validation, persistence, analytics and model development should remain separate responsibilities.
+Data generation, validation, persistence, analytics, feature engineering and model development should remain separate responsibilities.
 
 **5. Configuration-Driven Development**
 
@@ -999,17 +970,21 @@ Parameters should be configurable rather than unnecessarily hardcoded.
 
 Fraud predictions should eventually provide interpretable information rather than functioning as unexplained classifications.
 
-**7. Incremental Development**
+**7. Data Lineage and Auditability**
+
+Original transactions, predictions, risk decisions and investigation actions should remain traceable.
+
+**8. Leakage Prevention**
+
+Only information available at the prediction time should be used to construct model input features.
+
+**9. Reproducible Model Development**
+
+Model training, evaluation, experiments and model versions should be traceable.
+
+**10. Incremental Development**
 
 Every component should be implemented, tested and documented before being treated as complete.
-
-**8. Data Leakage Prevention**
-
-Ground-truth labels and post-event annotations must remain separate from model input features.
-
-**9. Reproducible Experimentation**
-
-Model experiments should use documented datasets, configurations, evaluation procedures and random seeds.
 
 ---
 
@@ -1021,7 +996,15 @@ The documentation system will contain three levels.
 
 ### A. Project-Level Documentation
 
-The root README explains the overall platform, architecture, development progress, current implementation and setup.
+The root README explains:
+
+- Overall platform objectives.
+- System architecture.
+- Technology stack.
+- Development progress.
+- Repository organization.
+- Environment setup.
+- Implementation status.
 
 ### B. Phase-Level Documentation
 
@@ -1034,6 +1017,7 @@ Each completed phase will receive a dedicated document explaining:
 - Technical decisions.
 - Inputs and outputs.
 - Validation and testing.
+- Analytical findings, where applicable.
 - Dependencies.
 - Completion status.
 
@@ -1045,23 +1029,25 @@ For example:
 
 ```text
 docs/
-└── data_generation/
-    ├── overview.md
-    ├── configuration.md
-    ├── pipeline.md
-    ├── fraud_scenario_injection.md
-    │
-    ├── generators/
-    │   ├── user_generator.md
-    │   ├── account_generator.md
-    │   ├── device_generator.md
-    │   ├── merchant_generator.md
-    │   ├── beneficiary_generator.md
-    │   ├── transaction_generator.md
-    │   └── fraud_scenario_injector.md
-    │
-    └── validators/
-        └── entity_validator.md
+│
+├── data_generation/
+│   ├── overview.md
+│   ├── configuration.md
+│   ├── pipeline.md
+│   ├── generators/
+│   │   ├── user_generator.md
+│   │   ├── account_generator.md
+│   │   ├── device_generator.md
+│   │   ├── merchant_generator.md
+│   │   ├── beneficiary_generator.md
+│   │   └── transaction_generator.md
+│   └── validators/
+│       └── entity_validator.md
+│
+└── phases/
+    ├── phase_01_synthetic_data_generation.md
+    ├── phase_02_fraud_injection.md
+    └── phase_03_eda_data_quality.md
 ```
 
 Each module document will explain its purpose, internal implementation, underlying concepts, dependencies, data relationships, execution and validation.
@@ -1070,36 +1056,106 @@ Documentation will be updated as development progresses.
 
 ---
 
-## 12. Future Development
+## 12. Future Development Roadmap
 
-The next development milestones are:
+After the current EDA and data-quality work is approved, the remaining development roadmap is:
 
-1. Perform comprehensive exploratory data analysis and data quality assessment.
-2. Analyze normal and fraudulent transaction behaviour.
-3. Review the realism and statistical properties of the injected fraud scenarios.
-4. Establish a clean analytical dataset and document feature/label boundaries.
-5. Develop the data ingestion pipeline.
-6. Establish PostgreSQL database models and relationships.
-7. Build SQL-based analytical workflows.
-8. Develop behavioural and transaction-level features.
-9. Train and evaluate fraud detection models.
-10. Integrate SHAP-based explainability.
-11. Develop risk scoring and intelligence mechanisms.
-12. Build FastAPI endpoints.
-13. Implement fraud investigation workflows.
-14. Develop an interactive Streamlit dashboard.
-15. Introduce automated testing and monitoring.
-16. Containerize and deploy the application.
-17. Complete system integration and technical documentation.
+### Phase 04 — PostgreSQL Database Design and Integration
 
-### Completed Milestone: Exploratory Data Analysis
+- Design normalized relational schemas.
+- Define primary keys, foreign keys and constraints.
+- Establish SQLAlchemy models.
+- Implement Alembic migrations.
+- Load and reconcile the generated datasets.
+- Establish PostgreSQL as the operational system of record.
 
-Phase 03 profiles the generated datasets, investigates conditional missingness, checks transaction quality, compares synthetic fraud behavior, and exports interactive visualizations. The detailed findings and acceptance criteria are recorded in [`docs/phase_03_eda.md`](docs/phase_03_eda.md), with field meanings and leakage boundaries in [`docs/data_dictionary.md`](docs/data_dictionary.md).
+### Phase 05 — SQL Analytics and Behavioural Analysis
 
-The current dataset contains 20,000 transactions: 19,000 legitimate and 1,000 injected fraud records. All findings are synthetic and should not be presented as real-world UPI behavior. The EDA script was validated end-to-end with output redirected to a temporary directory so existing report changes were preserved.
+- Develop analytical SQL queries.
+- Implement aggregations and window functions.
+- Investigate transaction velocity and behavioural patterns.
+- Compare SQL results with Python-based analysis.
 
-The next phase is PostgreSQL database engineering, followed by SQL analytics.
+### Phase 06 — Feature Engineering and ML Dataset Construction
 
+- Develop transaction-level features.
+- Engineer historical user, device and beneficiary features.
+- Construct time-aware behavioural features.
+- Perform feature availability and leakage audits.
+- Establish a reproducible model-ready dataset.
+
+### Phase 07 — Machine Learning Development and Evaluation
+
+- Establish baseline models.
+- Train suitable classification algorithms.
+- Investigate class imbalance.
+- Evaluate precision, recall, F1-score, ROC-AUC and PR-AUC.
+- Perform threshold analysis and model calibration.
+- Investigate model performance across fraud scenarios.
+
+### Phase 08 — Explainable AI
+
+- Integrate SHAP.
+- Investigate global and local feature contributions.
+- Develop interpretable prediction explanations.
+- Evaluate explanation consistency.
+
+### Phase 09 — Risk Intelligence and Scoring
+
+- Develop risk scoring mechanisms.
+- Implement configurable risk rules.
+- Establish risk categories and reason codes.
+- Design decision workflows such as allow, monitor, review and block.
+- Separate risk decisions from original transaction records.
+
+### Phase 10 — FastAPI Transaction Processing and Prediction Service
+
+- Develop transaction intake endpoints.
+- Implement request validation.
+- Integrate PostgreSQL.
+- Integrate the trained model.
+- Persist predictions separately.
+- Implement error handling, logging and API testing.
+
+### Phase 11 — Fraud Investigation System
+
+- Develop transaction investigation workflows.
+- Support suspicious transaction review.
+- Record investigation actions.
+- Maintain feedback and audit history.
+
+### Phase 12 — Streamlit Dashboard
+
+- Develop operational metrics and visualizations.
+- Implement transaction filtering and investigation views.
+- Display model predictions and risk explanations.
+- Integrate Plotly visualizations.
+- Connect the dashboard to the operational data layer.
+
+### Phase 13 — Monitoring, Feedback and Model Lifecycle
+
+- Monitor data quality.
+- Monitor model performance.
+- Investigate feature and prediction drift.
+- Establish feedback mechanisms.
+- Integrate MLflow for experiment tracking and model management.
+
+### Phase 14 — Automated Testing and Quality Assurance
+
+- Develop unit tests.
+- Develop integration tests.
+- Test API and database workflows.
+- Validate data contracts.
+- Test feature consistency and reproducibility.
+
+### Phase 15 — Docker, Deployment and Final Integration
+
+- Containerize application components.
+- Configure environment variables and secrets.
+- Implement service health checks.
+- Deploy the integrated application.
+- Finalize architecture documentation.
+- Prepare the project demonstration and portfolio presentation.
 
 ---
 
@@ -1120,19 +1176,21 @@ It combines:
 - Risk intelligence and investigation.
 - Interactive data visualization.
 - Software testing and deployment.
+- Monitoring and model lifecycle management.
 
-The final system should demonstrate an end-to-end understanding of how data moves from generation and storage to prediction, interpretation and operational intelligence.
+The final system should demonstrate an end-to-end understanding of how data moves from generation and storage to prediction, interpretation, investigation and operational intelligence.
 
 ---
 
 ## Repository
 
-GitHub: [UPI Fraud Intelligence Platform](https://github.com/Nikhil09052007/UPI-Fraud-Intelligence-Platform)
+GitHub: [UPI-Fraud-Intelligence-Platform](https://github.com/Nikhil09052007/UPI-Fraud-Intelligence-Platform)
 
 **Project Status:** Active Development
 
-**Current Checkpoint:** Phase 02 — Synthetic Data Generation and Fraud Injection Completed
+**Current Development Phase:** Phase 03 — Initial EDA and Data Quality Assessment
 
-**Last Documentation Update:** 24 December 2026
+**Last Documentation Update:** 28 December 2026
 
-**Note:** This README is a living document. Implementation status, architecture, technical documentation and development progress will be updated as new components are completed and validated.
+**Note:** This README is a living document. Implementation status, architecture, technical documentation and development progress will be updated as new components are implemented and validated.
+
