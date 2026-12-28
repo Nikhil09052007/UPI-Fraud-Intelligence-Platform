@@ -1,16 +1,18 @@
-"""Exploratory analysis."""
+
+"""UPI Fraud Intelligence Platform
+Phase 03: Initial EDA and Data Quality Assessment
+"""
 
 from pathlib import Path
-import json
 
 import numpy as np
 import pandas as pd
 import plotly.express as px
 
 
-# ---------------------------------------------------------
-# 1. PROJECT PATHS
-# ---------------------------------------------------------
+# =========================================================
+# 1. PROJECT CONFIGURATION
+# =========================================================
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
@@ -19,13 +21,50 @@ OUTPUT_DIR = PROJECT_ROOT / "reports" / "phase_03"
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
+FRAUD_LABELS = [0, 1]
 
-# ---------------------------------------------------------
-# 2. LOAD DATASETS
-# ---------------------------------------------------------
+
+# =========================================================
+# 2. UTILITY FUNCTIONS
+# =========================================================
+
+def save_report(dataframe, filename):
+    """Save an analytical report as CSV."""
+
+    dataframe.to_csv(
+        OUTPUT_DIR / filename,
+        index=False
+    )
+
+
+def validate_columns(df, required_columns, dataset_name):
+    """Ensure required columns exist."""
+
+    missing = set(required_columns) - set(df.columns)
+
+    if missing:
+        raise ValueError(
+            f"{dataset_name} is missing required columns: {missing}"
+        )
+
+
+def calculate_fraud_rate(group):
+    """Calculate fraud rate using valid binary fraud labels."""
+
+    valid = group["is_fraud"].isin(FRAUD_LABELS)
+
+    if valid.sum() == 0:
+        return np.nan
+
+    return group.loc[valid, "is_fraud"].mean() * 100
+
+
+# =========================================================
+# 3. LOAD DATASETS
+# =========================================================
 
 def load_datasets():
-    """Load the generated datasets required for Phase 03."""
+    """Load all generated datasets required for Phase 03."""
 
     required_files = {
         "users": "users.csv",
@@ -39,7 +78,8 @@ def load_datasets():
 
     datasets = {}
 
-    for dataset_name, filename in required_files.items():
+    for name, filename in required_files.items():
+
         file_path = DATA_DIR / filename
 
         if not file_path.exists():
@@ -47,49 +87,82 @@ def load_datasets():
                 f"Required dataset not found: {file_path}"
             )
 
-        datasets[dataset_name] = pd.read_csv(file_path)
+        datasets[name] = pd.read_csv(file_path)
 
-    datasets["transactions"]["timestamp"] = pd.to_datetime(
-        datasets["transactions"]["timestamp"],
-        errors="coerce"
+    for name in ["transactions", "transactions_base"]:
+
+        validate_columns(
+            datasets[name],
+            ["timestamp"],
+            name
+        )
+
+        datasets[name]["timestamp"] = pd.to_datetime(
+            datasets[name]["timestamp"],
+            errors="coerce"
+        )
+
+    validate_columns(
+        datasets["transactions"],
+        [
+            "transaction_id",
+            "sender_user_id",
+            "amount",
+            "timestamp",
+            "transaction_type",
+            "payment_channel",
+            "transaction_status",
+            "is_fraud",
+            "fraud_scenario",
+        ],
+        "transactions"
     )
 
-    datasets["transactions_base"]["timestamp"] = pd.to_datetime(
-        datasets["transactions_base"]["timestamp"],
-        errors="coerce"
-    )
-
-    print("All required datasets loaded successfully.")
+    print("\nAll required datasets loaded successfully.")
 
     return datasets
 
 
-# ---------------------------------------------------------
-# 3. DATASET PROFILE
-# ---------------------------------------------------------
+# =========================================================
+# 4. DATASET PROFILING
+# =========================================================
 
 def profile_datasets(datasets):
-    """Generate a structural profile for every dataset."""
+    """Generate structural profiles for all datasets."""
 
-    profile = []
+    reports = []
 
     for name, df in datasets.items():
-        profile.append({
+
+        reports.append({
+
             "dataset": name,
+
             "rows": len(df),
+
             "columns": len(df.columns),
-            "duplicate_rows": int(df.duplicated().sum()),
-            "missing_cells": int(df.isna().sum().sum()),
-            "memory_usage_mb": round(
-                df.memory_usage(deep=True).sum() / (1024 ** 2), 3
+
+            "duplicate_rows": int(
+                df.duplicated().sum()
             ),
+
+            "missing_cells": int(
+                df.isna().sum().sum()
+            ),
+
+            "memory_usage_mb": round(
+                df.memory_usage(deep=True).sum()
+                / (1024 ** 2),
+                3
+            ),
+
         })
 
-    profile_df = pd.DataFrame(profile)
+    profile_df = pd.DataFrame(reports)
 
-    profile_df.to_csv(
-        OUTPUT_DIR / "dataset_profile.csv",
-        index=False
+    save_report(
+        profile_df,
+        "dataset_profile.csv"
     )
 
     print("\nDATASET PROFILE")
@@ -98,52 +171,66 @@ def profile_datasets(datasets):
     return profile_df
 
 
-# ---------------------------------------------------------
-# 4. MISSING VALUE ANALYSIS
-# ---------------------------------------------------------
+# =========================================================
+# 5. MISSING VALUE ANALYSIS
+# =========================================================
 
 def analyze_missing_values(datasets):
-    """Calculate missing values by column for every dataset."""
+    """Analyze missing values across all datasets."""
 
     reports = []
 
     for name, df in datasets.items():
+
         for column in df.columns:
-            missing_count = int(df[column].isna().sum())
+
+            missing_count = int(
+                df[column].isna().sum()
+            )
 
             reports.append({
+
                 "dataset": name,
+
                 "column": column,
+
                 "missing_count": missing_count,
+
                 "missing_percentage": round(
-                    (missing_count / len(df)) * 100, 3
+                    missing_count / len(df) * 100,
+                    3
                 ) if len(df) else 0,
+
             })
 
     missing_df = pd.DataFrame(reports)
 
-    missing_df.to_csv(
-        OUTPUT_DIR / "missing_value_report.csv",
-        index=False
+    save_report(
+        missing_df,
+        "missing_value_report.csv"
     )
 
     print("\nMISSING VALUE REPORT")
-    print(
-        missing_df.loc[
-            missing_df["missing_count"] > 0
-        ].to_string(index=False)
-    )
+
+    nonzero = missing_df[
+        missing_df["missing_count"] > 0
+    ]
+
+    if nonzero.empty:
+        print("No missing values found.")
+
+    else:
+        print(nonzero.to_string(index=False))
 
     return missing_df
 
 
 def analyze_transaction_nulls_by_type(transactions):
     """
-    Inspect conditional nulls separately for P2P and P2M.
+    Investigate conditional missing values in P2P and P2M.
 
-    Missing merchant fields in P2P transactions and missing
-    beneficiary/receiver fields in P2M transactions may be
-    expected depending on the transaction schema.
+    Missing fields are not automatically considered errors.
+    Their validity depends on transaction type.
     """
 
     columns = [
@@ -152,77 +239,137 @@ def analyze_transaction_nulls_by_type(transactions):
         "merchant_id",
     ]
 
-    rows = []
-
-    for transaction_type, group in transactions.groupby(
-        "transaction_type", dropna=False
-    ):
-        for column in columns:
-            rows.append({
-                "transaction_type": transaction_type,
-                "column": column,
-                "missing_count": int(group[column].isna().sum()),
-                "total_records": len(group),
-                "missing_percentage": round(
-                    group[column].isna().mean() * 100, 2
-                ),
-            })
-
-    result = pd.DataFrame(rows)
-
-    result.to_csv(
-        OUTPUT_DIR / "conditional_transaction_nulls.csv",
-        index=False
+    validate_columns(
+        transactions,
+        ["transaction_type"] + columns,
+        "transactions"
     )
 
-    print("\nCONDITIONAL NULL ANALYSIS")
+    reports = []
+
+    for transaction_type, group in transactions.groupby(
+        "transaction_type",
+        dropna=False
+    ):
+
+        for column in columns:
+
+            missing_count = int(
+                group[column].isna().sum()
+            )
+
+            reports.append({
+
+                "transaction_type": transaction_type,
+
+                "column": column,
+
+                "missing_count": missing_count,
+
+                "total_records": len(group),
+
+                "missing_percentage": round(
+                    group[column].isna().mean() * 100,
+                    2
+                ) if len(group) else 0,
+
+            })
+
+    result = pd.DataFrame(reports)
+
+    save_report(
+        result,
+        "conditional_transaction_nulls.csv"
+    )
+
+    print("\nCONDITIONAL TRANSACTION NULL ANALYSIS")
     print(result.to_string(index=False))
 
     return result
 
 
-# ---------------------------------------------------------
-# 5. TRANSACTION DATA QUALITY CHECKS
-# ---------------------------------------------------------
+# =========================================================
+# 6. TRANSACTION DATA QUALITY
+# =========================================================
 
 def transaction_quality_checks(transactions):
-    """Run initial transaction-level quality checks."""
+    """Perform initial transaction-level quality checks."""
+
+    validate_columns(
+        transactions,
+        [
+            "transaction_id",
+            "is_fraud",
+            "amount",
+            "timestamp",
+            "fraud_scenario",
+        ],
+        "transactions"
+    )
+
+    fraud_valid = transactions["is_fraud"].isin(
+        FRAUD_LABELS
+    )
 
     checks = {
+
         "total_transactions": len(transactions),
+
         "duplicate_transaction_ids": int(
             transactions["transaction_id"].duplicated().sum()
         ),
+
         "missing_transaction_ids": int(
             transactions["transaction_id"].isna().sum()
         ),
+
         "missing_fraud_labels": int(
             transactions["is_fraud"].isna().sum()
         ),
+
         "invalid_fraud_labels": int(
-            (~transactions["is_fraud"].isin([0, 1])).sum()
+            (~fraud_valid).sum()
         ),
+
         "negative_amounts": int(
             (transactions["amount"] < 0).sum()
         ),
+
         "zero_amounts": int(
             (transactions["amount"] == 0).sum()
         ),
+
+        "non_numeric_amounts": int(
+            transactions["amount"].isna().sum()
+        ),
+
+        "non_finite_amounts": int(
+            (~np.isfinite(
+                pd.to_numeric(
+                    transactions["amount"],
+                    errors="coerce"
+                )
+            )).sum()
+        ),
+
         "invalid_timestamps": int(
             transactions["timestamp"].isna().sum()
         ),
+
         "missing_fraud_scenarios_for_fraud": int(
-            transactions.loc[
-                transactions["is_fraud"] == 1,
-                "fraud_scenario"
-            ].isna().sum()
+            (
+                (transactions["is_fraud"] == 1)
+                & transactions["fraud_scenario"].isna()
+            ).sum()
         ),
+
         "fraud_scenarios_on_legitimate_records": int(
             (
                 (transactions["is_fraud"] == 0)
                 & transactions["fraud_scenario"].notna()
             ).sum()
         ),
+
     }
 
     quality_df = pd.DataFrame(
@@ -230,28 +377,31 @@ def transaction_quality_checks(transactions):
         columns=["check", "value"]
     )
 
-    quality_df.to_csv(
-        OUTPUT_DIR / "transaction_quality_checks.csv",
-        index=False
+    save_report(
+        quality_df,
+        "transaction_quality_checks.csv"
     )
 
     print("\nTRANSACTION QUALITY CHECKS")
 
-    for check, value in checks.items():
-        print(f"{check}: {value}")
+    print(quality_df.to_string(index=False))
 
     return checks
 
 
-# ---------------------------------------------------------
-# 6. FRAUD DISTRIBUTION
-# ---------------------------------------------------------
+# =========================================================
+# 7. FRAUD CLASS DISTRIBUTION
+# =========================================================
 
 def analyze_fraud_distribution(transactions):
-    """Analyze the binary fraud target and scenario distribution."""
+    """Analyze fraud class and fraud scenario distributions."""
+
+    valid_transactions = transactions[
+        transactions["is_fraud"].isin(FRAUD_LABELS)
+    ]
 
     class_counts = (
-        transactions["is_fraud"]
+        valid_transactions["is_fraud"]
         .value_counts()
         .sort_index()
         .rename_axis("is_fraud")
@@ -260,26 +410,29 @@ def analyze_fraud_distribution(transactions):
 
     class_counts["percentage"] = (
         class_counts["transaction_count"]
-        / len(transactions)
+        / len(valid_transactions)
         * 100
     ).round(2)
 
-    class_counts.to_csv(
-        OUTPUT_DIR / "fraud_class_distribution.csv",
-        index=False
+    save_report(
+        class_counts,
+        "fraud_class_distribution.csv"
     )
 
+    fraud_records = valid_transactions[
+        valid_transactions["is_fraud"] == 1
+    ]
+
     scenario_counts = (
-        transactions.loc[transactions["is_fraud"] == 1]
-        ["fraud_scenario"]
-        .value_counts()
+        fraud_records["fraud_scenario"]
+        .value_counts(dropna=False)
         .rename_axis("fraud_scenario")
         .reset_index(name="transaction_count")
     )
 
-    scenario_counts.to_csv(
-        OUTPUT_DIR / "fraud_scenario_distribution.csv",
-        index=False
+    save_report(
+        scenario_counts,
+        "fraud_scenario_distribution.csv"
     )
 
     print("\nFRAUD CLASS DISTRIBUTION")
@@ -291,175 +444,415 @@ def analyze_fraud_distribution(transactions):
     return class_counts, scenario_counts
 
 
-# ---------------------------------------------------------
-# 7. DESCRIPTIVE STATISTICS
-# ---------------------------------------------------------
+# =========================================================
+# 8. TRANSACTION AMOUNT STATISTICS
+# =========================================================
 
 def analyze_transaction_amounts(transactions):
-    """Calculate overall and class-wise amount statistics."""
+    """Analyze amount distributions and potential outliers."""
 
-    overall = transactions["amount"].describe().to_frame(
+    valid = transactions[
+        np.isfinite(
+            pd.to_numeric(
+                transactions["amount"],
+                errors="coerce"
+            )
+        )
+    ].copy()
+
+    valid["amount"] = pd.to_numeric(
+        valid["amount"],
+        errors="coerce"
+    )
+
+    # Overall descriptive statistics
+
+    overall = valid["amount"].describe().to_frame(
         name="amount"
     )
 
-    by_class = transactions.groupby("is_fraud")["amount"].agg(
-        ["count", "mean", "median", "std", "min", "max"]
+    overall["skewness"] = valid["amount"].skew()
+
+    overall["kurtosis"] = valid["amount"].kurt()
+
+    save_report(
+        overall.reset_index(names="statistic"),
+        "amount_descriptive_statistics.csv"
     )
 
-    overall.to_csv(
-        OUTPUT_DIR / "amount_descriptive_statistics.csv"
+    # Class-wise descriptive statistics
+
+    by_class = valid.groupby("is_fraud")["amount"].agg(
+        [
+            "count",
+            "mean",
+            "median",
+            "std",
+            "min",
+            "max",
+            "skew",
+            "var",
+        ]
     )
 
-    by_class.to_csv(
-        OUTPUT_DIR / "amount_statistics_by_class.csv"
+    by_class["q25"] = valid.groupby(
+        "is_fraud"
+    )["amount"].quantile(0.25)
+
+    by_class["q75"] = valid.groupby(
+        "is_fraud"
+    )["amount"].quantile(0.75)
+
+    by_class["iqr"] = (
+        by_class["q75"] - by_class["q25"]
     )
 
-    print("\nAMOUNT STATISTICS")
+    save_report(
+        by_class.reset_index(),
+        "amount_statistics_by_class.csv"
+    )
+
+    # IQR outlier analysis
+
+    q1 = valid["amount"].quantile(0.25)
+
+    q3 = valid["amount"].quantile(0.75)
+
+    iqr = q3 - q1
+
+    lower_bound = q1 - 1.5 * iqr
+
+    upper_bound = q3 + 1.5 * iqr
+
+    valid["is_iqr_outlier"] = (
+        (valid["amount"] < lower_bound)
+        | (valid["amount"] > upper_bound)
+    )
+
+    outlier_summary = (
+        valid.groupby("is_fraud")
+        .agg(
+            total_transactions=("amount", "count"),
+            outlier_transactions=("is_iqr_outlier", "sum"),
+        )
+        .reset_index()
+    )
+
+    outlier_summary["outlier_percentage"] = (
+        outlier_summary["outlier_transactions"]
+        / outlier_summary["total_transactions"]
+        * 100
+    ).round(2)
+
+    save_report(
+        outlier_summary,
+        "amount_outlier_analysis.csv"
+    )
+
+    print("\nOVERALL AMOUNT STATISTICS")
     print(overall)
 
     print("\nAMOUNT STATISTICS BY FRAUD CLASS")
     print(by_class)
 
-    return overall, by_class
+    print("\nIQR OUTLIER SUMMARY")
+    print(outlier_summary.to_string(index=False))
+
+    return overall, by_class, outlier_summary
 
 
-# ---------------------------------------------------------
-# 8. TRANSACTION BEHAVIOUR
-# ---------------------------------------------------------
+# =========================================================
+# 9. TRANSACTION BEHAVIOUR ANALYSIS
+# =========================================================
 
 def analyze_transaction_behaviour(transactions):
     """Analyze transaction type, channel, status and time."""
 
-    type_distribution = (
-        transactions["transaction_type"]
-        .value_counts()
-        .rename_axis("transaction_type")
-        .reset_index(name="count")
-    )
+    distributions = {}
 
-    channel_distribution = (
-        transactions["payment_channel"]
-        .value_counts()
-        .rename_axis("payment_channel")
-        .reset_index(name="count")
-    )
+    columns = [
+        "transaction_type",
+        "payment_channel",
+        "transaction_status",
+    ]
 
-    status_distribution = (
-        transactions["transaction_status"]
-        .value_counts()
-        .rename_axis("transaction_status")
-        .reset_index(name="count")
+    for column in columns:
+
+        distribution = (
+            transactions[column]
+            .value_counts(dropna=False)
+            .rename_axis(column)
+            .reset_index(name="count")
+        )
+
+        distributions[column] = distribution
+
+        save_report(
+            distribution,
+            f"{column}_distribution.csv"
+        )
+
+    # Hourly transaction activity
+
+    hourly = transactions.assign(
+        transaction_hour=transactions["timestamp"].dt.hour
     )
 
     hourly_distribution = (
-        transactions.assign(
-            transaction_hour=transactions["timestamp"].dt.hour
-        )
-        .groupby("transaction_hour")
+        hourly.groupby("transaction_hour")
         .size()
         .reset_index(name="transaction_count")
     )
 
-    type_distribution.to_csv(
-        OUTPUT_DIR / "transaction_type_distribution.csv",
-        index=False
-    )
-
-    channel_distribution.to_csv(
-        OUTPUT_DIR / "payment_channel_distribution.csv",
-        index=False
-    )
-
-    status_distribution.to_csv(
-        OUTPUT_DIR / "transaction_status_distribution.csv",
-        index=False
-    )
-
-    hourly_distribution.to_csv(
-        OUTPUT_DIR / "hourly_transaction_distribution.csv",
-        index=False
-    )
-
-    return (
-        type_distribution,
-        channel_distribution,
-        status_distribution,
+    save_report(
         hourly_distribution,
+        "hourly_transaction_distribution.csv"
     )
 
+    return distributions, hourly_distribution
 
-# ---------------------------------------------------------
-# 9. FRAUD BEHAVIOUR ANALYSIS
-# ---------------------------------------------------------
+
+# =========================================================
+# 10. FRAUD BEHAVIOUR ANALYSIS
+# =========================================================
 
 def analyze_fraud_behaviour(transactions):
-    """Compare transaction characteristics across fraud classes."""
+    """Analyze fraud patterns across transaction characteristics."""
 
-    fraud_comparison = transactions.groupby("is_fraud").agg(
+    valid = transactions[
+        transactions["is_fraud"].isin(FRAUD_LABELS)
+    ].copy()
+
+    # Overall fraud comparison
+
+    fraud_comparison = valid.groupby("is_fraud").agg(
+
         transaction_count=("transaction_id", "count"),
+
         average_amount=("amount", "mean"),
+
         median_amount=("amount", "median"),
+
         unique_users=("sender_user_id", "nunique"),
+
     )
 
-    fraud_comparison.to_csv(
-        OUTPUT_DIR / "fraud_behaviour_comparison.csv"
+    save_report(
+        fraud_comparison.reset_index(),
+        "fraud_behaviour_comparison.csv"
+    )
+
+    # Fraud rates across categorical variables
+
+    categorical_columns = [
+        "transaction_type",
+        "payment_channel",
+        "transaction_status",
+    ]
+
+    fraud_rate_reports = {}
+
+    for column in categorical_columns:
+
+        result = (
+            valid.groupby(column, dropna=False)
+            .agg(
+                total_transactions=("transaction_id", "count"),
+                fraud_transactions=("is_fraud", "sum"),
+            )
+            .reset_index()
+        )
+
+        result["fraud_rate_percentage"] = (
+            result["fraud_transactions"]
+            / result["total_transactions"]
+            * 100
+        ).round(2)
+
+        fraud_rate_reports[column] = result
+
+        save_report(
+            result,
+            f"fraud_rate_by_{column}.csv"
+        )
+
+    # Hourly fraud rate and volume
+
+    valid["transaction_hour"] = (
+        valid["timestamp"].dt.hour
     )
 
     hourly_fraud = (
-        transactions.assign(
-            transaction_hour=transactions["timestamp"].dt.hour
+        valid.groupby("transaction_hour")
+        .agg(
+            total_transactions=("transaction_id", "count"),
+            fraud_transactions=("is_fraud", "sum"),
         )
-        .groupby(["transaction_hour", "is_fraud"])
-        .size()
-        .reset_index(name="transaction_count")
+        .reset_index()
     )
 
-    hourly_fraud.to_csv(
-        OUTPUT_DIR / "hourly_fraud_comparison.csv",
-        index=False
+    hourly_fraud["fraud_rate_percentage"] = (
+        hourly_fraud["fraud_transactions"]
+        / hourly_fraud["total_transactions"]
+        * 100
+    ).round(2)
+
+    save_report(
+        hourly_fraud,
+        "hourly_fraud_analysis.csv"
     )
+
+    # Fraud by transaction type and class
 
     type_fraud = (
-        transactions.groupby(
-            ["transaction_type", "is_fraud"]
+        valid.groupby(
+            ["transaction_type", "is_fraud"],
+            dropna=False
         )
         .size()
         .reset_index(name="transaction_count")
     )
 
-    type_fraud.to_csv(
-        OUTPUT_DIR / "fraud_by_transaction_type.csv",
-        index=False
+    save_report(
+        type_fraud,
+        "fraud_by_transaction_type.csv"
     )
+
+    # Fraud by payment channel and class
 
     channel_fraud = (
-        transactions.groupby(
-            ["payment_channel", "is_fraud"]
+        valid.groupby(
+            ["payment_channel", "is_fraud"],
+            dropna=False
         )
         .size()
         .reset_index(name="transaction_count")
     )
 
-    channel_fraud.to_csv(
-        OUTPUT_DIR / "fraud_by_payment_channel.csv",
-        index=False
+    save_report(
+        channel_fraud,
+        "fraud_by_payment_channel.csv"
     )
 
     print("\nFRAUD BEHAVIOUR COMPARISON")
     print(fraud_comparison)
 
-    return fraud_comparison
+    print("\nFRAUD RATES BY CATEGORY")
+
+    for column, result in fraud_rate_reports.items():
+
+        print(f"\n{column.upper()}")
+
+        print(result.to_string(index=False))
+
+    print("\nHOURLY FRAUD ANALYSIS")
+    print(hourly_fraud.to_string(index=False))
+
+    return (
+        fraud_comparison,
+        fraud_rate_reports,
+        hourly_fraud,
+    )
 
 
-# ---------------------------------------------------------
-# 10. VISUALIZATIONS
-# ---------------------------------------------------------
+# =========================================================
+# 11. USER-LEVEL BEHAVIOUR
+# =========================================================
 
-def create_visualizations(transactions, class_counts, scenario_counts):
-    """Create interactive Plotly charts and save them as HTML."""
+def analyze_user_behaviour(transactions):
+    """Analyze transaction frequency and fraud activity per user."""
 
-    # Chart 1: Fraud class distribution
+    valid = transactions[
+        transactions["is_fraud"].isin(FRAUD_LABELS)
+    ].copy()
+
+    user_activity = (
+        valid.groupby("sender_user_id")
+        .agg(
+            total_transactions=("transaction_id", "count"),
+            total_amount=("amount", "sum"),
+            average_amount=("amount", "mean"),
+            fraud_transactions=("is_fraud", "sum"),
+        )
+        .reset_index()
+    )
+
+    user_activity["fraud_rate_percentage"] = (
+        user_activity["fraud_transactions"]
+        / user_activity["total_transactions"]
+        * 100
+    ).round(2)
+
+    save_report(
+        user_activity,
+        "user_transaction_behaviour.csv"
+    )
+
+    print("\nUSER-LEVEL BEHAVIOUR SUMMARY")
+
+    print(
+        user_activity.describe(
+            include="all"
+        ).to_string()
+    )
+
+    return user_activity
+
+
+# =========================================================
+# 12. CORRELATION ANALYSIS
+# =========================================================
+
+def analyze_correlations(transactions):
+    """Calculate correlations between numerical variables."""
+
+    numeric = transactions.select_dtypes(
+        include=np.number
+    )
+
+    if numeric.empty:
+        print("\nNo numerical columns available for correlation.")
+
+        return pd.DataFrame()
+
+    correlation = numeric.corr(
+        method="pearson"
+    )
+
+    save_report(
+        correlation.reset_index(names="feature"),
+        "numerical_correlation_matrix.csv"
+    )
+
+    print("\nNUMERICAL CORRELATION MATRIX")
+
+    print(correlation.round(3))
+
+    return correlation
+
+
+# =========================================================
+# 13. VISUALIZATIONS
+# =========================================================
+
+def create_visualizations(
+    transactions,
+    class_counts,
+    scenario_counts,
+    outlier_summary,
+    fraud_rate_reports,
+    hourly_fraud,
+):
+    """Generate interactive Plotly visualizations."""
+
+    valid = transactions[
+        transactions["is_fraud"].isin(FRAUD_LABELS)
+    ].copy()
+
+    # -----------------------------------------------------
+    # Chart 01: Fraud class distribution
+    # -----------------------------------------------------
+
     fig = px.bar(
         class_counts,
         x="is_fraud",
@@ -469,52 +862,67 @@ def create_visualizations(transactions, class_counts, scenario_counts):
         title="Transaction Class Distribution",
         labels={
             "is_fraud": "Fraud Label",
-            "transaction_count": "Number of Transactions",
-            "percentage": "Percentage",
+            "transaction_count": "Transactions",
+            "percentage": "Percentage (%)",
         },
     )
 
-    fig.write_html(OUTPUT_DIR / "01_fraud_class_distribution.html")
-
-    # Chart 2: Fraud scenario distribution
-    fig = px.bar(
-        scenario_counts,
-        x="fraud_scenario",
-        y="transaction_count",
-        text="transaction_count",
-        title="Fraud Transactions by Scenario",
-        labels={
-            "fraud_scenario": "Fraud Scenario",
-            "transaction_count": "Number of Transactions",
-        },
+    fig.update_layout(
+        xaxis=dict(type="category")
     )
 
-    fig.write_html(OUTPUT_DIR / "02_fraud_scenario_distribution.html")
+    fig.write_html(
+        OUTPUT_DIR / "01_fraud_class_distribution.html"
+    )
 
-    # Chart 3: Transaction amount distribution
+    # -----------------------------------------------------
+    # Chart 02: Fraud scenario distribution
+    # -----------------------------------------------------
+
+    if not scenario_counts.empty:
+
+        fig = px.bar(
+            scenario_counts,
+            x="fraud_scenario",
+            y="transaction_count",
+            text="transaction_count",
+            title="Fraud Transactions by Scenario",
+        )
+
+        fig.write_html(
+            OUTPUT_DIR / "02_fraud_scenario_distribution.html"
+        )
+
+    # -----------------------------------------------------
+    # Chart 03: Transaction amount distribution
+    # -----------------------------------------------------
+
     fig = px.histogram(
-        transactions,
+        valid,
         x="amount",
         color="is_fraud",
         nbins=60,
         marginal="box",
+        barmode="overlay",
+        opacity=0.65,
         title="Transaction Amount Distribution: Fraud vs Legitimate",
-        labels={
-            "amount": "Transaction Amount",
-            "is_fraud": "Fraud Label",
-        },
-        opacity=0.7,
     )
 
-    fig.write_html(OUTPUT_DIR / "03_transaction_amount_distribution.html")
-
-    # Chart 4: Transaction activity by hour
-    hourly = transactions.assign(
-        transaction_hour=transactions["timestamp"].dt.hour
+    fig.write_html(
+        OUTPUT_DIR / "03_transaction_amount_distribution.html"
     )
+
+    # -----------------------------------------------------
+    # Chart 04: Hourly transaction activity
+    # -----------------------------------------------------
 
     hourly = (
-        hourly.groupby(["transaction_hour", "is_fraud"])
+        valid.assign(
+            transaction_hour=valid["timestamp"].dt.hour
+        )
+        .groupby(
+            ["transaction_hour", "is_fraud"]
+        )
         .size()
         .reset_index(name="transaction_count")
     )
@@ -525,19 +933,19 @@ def create_visualizations(transactions, class_counts, scenario_counts):
         y="transaction_count",
         color="is_fraud",
         markers=True,
-        title="Transaction Activity by Hour",
-        labels={
-            "transaction_hour": "Hour of Day",
-            "transaction_count": "Number of Transactions",
-            "is_fraud": "Fraud Label",
-        },
+        title="Hourly Transaction Activity by Fraud Class",
     )
 
-    fig.write_html(OUTPUT_DIR / "04_hourly_transaction_activity.html")
+    fig.write_html(
+        OUTPUT_DIR / "04_hourly_transaction_activity.html"
+    )
 
-    # Chart 5: Transaction types by fraud class
+    # -----------------------------------------------------
+    # Chart 05: Transaction type by fraud class
+    # -----------------------------------------------------
+
     type_data = (
-        transactions.groupby(
+        valid.groupby(
             ["transaction_type", "is_fraud"]
         )
         .size()
@@ -553,23 +961,17 @@ def create_visualizations(transactions, class_counts, scenario_counts):
         title="Transaction Types by Fraud Class",
     )
 
-    fig.write_html(OUTPUT_DIR / "05_transaction_type_by_fraud.html")
-
-    # Chart 6: Fraud rate by payment channel
-    channel_data = (
-        transactions.groupby("payment_channel")
-        .agg(
-            total_transactions=("transaction_id", "count"),
-            fraud_transactions=("is_fraud", "sum"),
-        )
-        .reset_index()
+    fig.write_html(
+        OUTPUT_DIR / "05_transaction_type_by_fraud.html"
     )
 
-    channel_data["fraud_rate_percentage"] = (
-        channel_data["fraud_transactions"]
-        / channel_data["total_transactions"]
-        * 100
-    )
+    # -----------------------------------------------------
+    # Chart 06: Fraud rate by payment channel
+    # -----------------------------------------------------
+
+    channel_data = fraud_rate_reports[
+        "payment_channel"
+    ]
 
     fig = px.bar(
         channel_data,
@@ -578,59 +980,200 @@ def create_visualizations(transactions, class_counts, scenario_counts):
         text="fraud_rate_percentage",
         title="Fraud Rate by Payment Channel",
         labels={
-            "payment_channel": "Payment Channel",
+            "fraud_rate_percentage": "Fraud Rate (%)"
+        },
+    )
+
+    fig.write_html(
+        OUTPUT_DIR / "06_fraud_rate_by_channel.html"
+    )
+
+    # -----------------------------------------------------
+    # Chart 07: Fraud rate by transaction type
+    # -----------------------------------------------------
+
+    type_rate = fraud_rate_reports[
+        "transaction_type"
+    ]
+
+    fig = px.bar(
+        type_rate,
+        x="transaction_type",
+        y="fraud_rate_percentage",
+        text="fraud_rate_percentage",
+        title="Fraud Rate by Transaction Type",
+    )
+
+    fig.write_html(
+        OUTPUT_DIR / "07_fraud_rate_by_transaction_type.html"
+    )
+
+    # -----------------------------------------------------
+    # Chart 08: Fraud rate by transaction hour
+    # -----------------------------------------------------
+
+    fig = px.line(
+        hourly_fraud,
+        x="transaction_hour",
+        y="fraud_rate_percentage",
+        markers=True,
+        title="Hourly Fraud Rate",
+        labels={
+            "transaction_hour": "Hour of Day",
             "fraud_rate_percentage": "Fraud Rate (%)",
         },
     )
 
-    fig.write_html(OUTPUT_DIR / "06_fraud_rate_by_channel.html")
+    fig.write_html(
+        OUTPUT_DIR / "08_hourly_fraud_rate.html"
+    )
 
-    print("\nInteractive visualizations exported successfully.")
+    # -----------------------------------------------------
+    # Chart 09: Amount outlier comparison
+    # -----------------------------------------------------
+
+    fig = px.bar(
+        outlier_summary,
+        x="is_fraud",
+        y="outlier_percentage",
+        color="is_fraud",
+        text="outlier_percentage",
+        title="Amount Outlier Percentage by Fraud Class",
+    )
+
+    fig.update_layout(
+        xaxis=dict(type="category")
+    )
+
+    fig.write_html(
+        OUTPUT_DIR / "09_amount_outlier_comparison.html"
+    )
+
+    # -----------------------------------------------------
+    # Chart 10: Fraud rate by transaction status
+    # -----------------------------------------------------
+
+    status_rate = fraud_rate_reports[
+        "transaction_status"
+    ]
+
+    fig = px.bar(
+        status_rate,
+        x="transaction_status",
+        y="fraud_rate_percentage",
+        text="fraud_rate_percentage",
+        title="Fraud Rate by Transaction Status",
+    )
+
+    fig.write_html(
+        OUTPUT_DIR / "10_fraud_rate_by_status.html"
+    )
+
+    print("\nAll interactive visualizations exported successfully.")
 
 
-# ---------------------------------------------------------
-# 11. MAIN EXECUTION
-# ---------------------------------------------------------
+# =========================================================
+# 14. MAIN EXECUTION
+# =========================================================
 
 def main():
-    print("=" * 60)
+
+    print("=" * 65)
+
     print("UPI FRAUD INTELLIGENCE PLATFORM")
+
     print("PHASE 03: INITIAL EDA AND DATA QUALITY ASSESSMENT")
-    print("=" * 60)
+
+    print("=" * 65)
+
+    # Load datasets
 
     datasets = load_datasets()
 
     transactions = datasets["transactions"]
 
+    # Dataset profiling
+
     profile_datasets(datasets)
+
+    # Missing-value analysis
 
     analyze_missing_values(datasets)
 
-    analyze_transaction_nulls_by_type(transactions)
-
-    transaction_quality_checks(transactions)
-
-    class_counts, scenario_counts = analyze_fraud_distribution(
+    analyze_transaction_nulls_by_type(
         transactions
     )
 
-    analyze_transaction_amounts(transactions)
+    # Transaction quality
 
-    analyze_transaction_behaviour(transactions)
+    transaction_quality_checks(
+        transactions
+    )
 
-    analyze_fraud_behaviour(transactions)
+    # Fraud distribution
+
+    class_counts, scenario_counts = (
+        analyze_fraud_distribution(
+            transactions
+        )
+    )
+
+    # Amount statistics
+
+    overall, by_class, outlier_summary = (
+        analyze_transaction_amounts(
+            transactions
+        )
+    )
+
+    # Transaction behaviour
+
+    analyze_transaction_behaviour(
+        transactions
+    )
+
+    # Fraud behaviour
+
+    (
+        fraud_comparison,
+        fraud_rate_reports,
+        hourly_fraud,
+    ) = analyze_fraud_behaviour(
+        transactions
+    )
+
+    # User behaviour
+
+    analyze_user_behaviour(
+        transactions
+    )
+
+    # Correlation analysis
+
+    analyze_correlations(
+        transactions
+    )
+
+    # Visualizations
 
     create_visualizations(
         transactions,
         class_counts,
         scenario_counts,
+        outlier_summary,
+        fraud_rate_reports,
+        hourly_fraud,
     )
 
-    print("\n" + "=" * 60)
-    print("INITIAL PHASE 03 ANALYSIS COMPLETED")
+    print("\n" + "=" * 65)
+
+    print("PHASE 03 ANALYSIS COMPLETED SUCCESSFULLY")
+
     print(f"Reports saved to: {OUTPUT_DIR}")
-    print("=" * 60)
+
+    print("=" * 65)
 
 
 if __name__ == "__main__":
+
     main()
