@@ -1,3 +1,4 @@
+
 """Transaction generator."""
 
 import numpy as np
@@ -37,7 +38,6 @@ def generate_transactions(
         accounts["account_status"] == "ACTIVE"
     ].copy()
 
-    # Fall back to all accounts if no active accounts exist.
     if active_accounts.empty:
         active_accounts = accounts.copy()
 
@@ -45,7 +45,6 @@ def generate_transactions(
         devices["device_status"] != "BLOCKED"
     ].copy()
 
-    # Fall back to all devices if no eligible devices exist.
     if available_devices.empty:
         available_devices = devices.copy()
 
@@ -66,7 +65,9 @@ def generate_transactions(
     ]
 
     if not eligible_users:
-        raise ValueError("No users have both an eligible account and device.")
+        raise ValueError(
+            "No users have both an eligible account and device."
+        )
 
     # --------------------------------------------------
     # 2. Prepare active beneficiary relationships
@@ -100,13 +101,22 @@ def generate_transactions(
     )
 
     if not np.isclose(type_probabilities.sum(), 1.0):
-        raise ValueError("Transaction type probabilities must sum to 1.")
+        raise ValueError(
+            "Transaction type probabilities must sum to 1."
+        )
 
     if not np.isclose(status_probabilities.sum(), 1.0):
-        raise ValueError("Transaction status probabilities must sum to 1.")
+        raise ValueError(
+            "Transaction status probabilities must sum to 1."
+        )
 
-    if (type_probabilities < 0).any() or (status_probabilities < 0).any():
-        raise ValueError("Transaction probabilities cannot be negative.")
+    if (
+        (type_probabilities < 0).any()
+        or (status_probabilities < 0).any()
+    ):
+        raise ValueError(
+            "Transaction probabilities cannot be negative."
+        )
 
     # --------------------------------------------------
     # 4. Generate transaction-level attributes
@@ -141,7 +151,6 @@ def generate_transactions(
     if minimum_amount <= 0 or maximum_amount < minimum_amount:
         raise ValueError("Invalid transaction amount range.")
 
-    # Generate right-skewed transaction amounts.
     amounts = rng.lognormal(
         mean=np.log(1000),
         sigma=1.2,
@@ -156,7 +165,10 @@ def generate_transactions(
 
     # Generate timestamps within the configured date range.
     start_date = pd.Timestamp(date_settings["start"])
-    end_date = pd.Timestamp(date_settings["end"]) + pd.Timedelta(days=1)
+    end_date = (
+        pd.Timestamp(date_settings["end"])
+        + pd.Timedelta(days=1)
+    )
 
     if start_date >= end_date:
         raise ValueError("Invalid transaction date range.")
@@ -174,7 +186,7 @@ def generate_transactions(
     )
 
     # --------------------------------------------------
-    # 5. Generate sender, device and receiver references
+    # 5. Generate transaction records and relationships
     # --------------------------------------------------
 
     transaction_records = []
@@ -191,7 +203,10 @@ def generate_transactions(
             devices_by_user[sender_user_id]
         )
 
-        transaction_type = selected_types[index]
+        # Normalize transaction type to uppercase.
+        transaction_type = (
+            str(selected_types[index]).strip().upper()
+        )
 
         receiver_account_id = None
         beneficiary_id = None
@@ -204,9 +219,12 @@ def generate_transactions(
             )
 
             if saved_beneficiaries:
+
                 beneficiary_id, receiver_account_id = (
                     saved_beneficiaries[
-                        rng.integers(0, len(saved_beneficiaries))
+                        rng.integers(
+                            0, len(saved_beneficiaries)
+                        )
                     ]
                 )
 
@@ -218,7 +236,8 @@ def generate_transactions(
 
                 if other_accounts.empty:
                     raise ValueError(
-                        "No receiver accounts available for P2P transactions."
+                        "No receiver accounts available "
+                        "for P2P transactions."
                     )
 
                 receiver_account_id = rng.choice(
@@ -231,6 +250,12 @@ def generate_transactions(
                 merchants["merchant_id"].to_numpy()
             )
 
+        else:
+            raise ValueError(
+                f"Unsupported transaction type: {transaction_type}"
+            )
+
+        # Append one completed transaction record.
         transaction_records.append({
             "transaction_id": f"TXN{index + 1:08d}",
             "sender_user_id": sender_user_id,

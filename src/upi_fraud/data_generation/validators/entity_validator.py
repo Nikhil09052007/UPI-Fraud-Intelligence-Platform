@@ -331,7 +331,7 @@ def validate_transactions(
     allowed_types = set(settings["types"].keys())
 
     assert transactions["transaction_type"].isin(
-        allowed_types
+    ["P2P", "P2M"]
     ).all(), "Invalid transaction type."
 
     # 5. P2P-specific validation
