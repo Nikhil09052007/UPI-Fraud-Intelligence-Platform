@@ -2,7 +2,7 @@
 
 ## Status
 
-Complete for the current synthetic dataset and EDA implementation. The script was executed with its report directory redirected to a temporary folder so existing report changes were not overwritten during validation. Refresh the committed report artifacts from the current script before publishing this phase.
+Complete for the current synthetic dataset and EDA implementation. The script passed an isolated end-to-end run, then the generated report artifacts were refreshed from the validated implementation.
 
 ## Scope and verified outputs
 
@@ -38,17 +38,24 @@ Complete for the current synthetic dataset and EDA implementation. The script wa
 
 Count charts should not be interpreted as rates. Hourly patterns and category differences are descriptive; no real-world or causal claims are supported by this synthetic dataset.
 
-## Acceptance criteria
+## Completion checklist
 
-- [x] EDA loads the expected generated datasets and fails clearly when required inputs are absent.
-- [x] Transaction quality checks cover identifiers, labels, numeric amounts, timestamps, fraud metadata, transaction types, and P2P/P2M relationship rules.
-- [x] Missing relationship fields are analyzed conditionally and not automatically imputed.
-- [x] Fraud class and scenario distributions reconcile to 20,000 total transactions and 1,000 fraud rows.
-- [x] Amount statistics are exported as one value per statistic; skewness and kurtosis are not repeated on unrelated rows.
-- [x] Category and hourly fraud rates include Wilson 95% intervals.
-- [x] The script runs end-to-end without replacing existing report artifacts during validation.
-- [x] The data dictionary records column meanings, structural nulls, labels, and leakage boundaries.
-- [x] The README tracker identifies Phase 03 as complete and Phase 04 as the next planned phase.
+| Stage | Task | Status | Evidence |
+|---|---|---|---|
+| 03.1 | Dataset profiling | Complete | Six entity/transaction datasets profiled; row counts match generated inventory. |
+| 03.2 | Missing-value and conditional-null analysis | Complete | Nulls classified by transaction type and fraud-label applicability. |
+| 03.3 | Transaction quality validation | Passed | All 18 checks are zero; transaction count is 20,000. |
+| 03.4 | Fraud distribution and scenario analysis | Complete | 19,000 legitimate; 1,000 fraud; five scenario counts reconcile. |
+| 03.5 | Statistical and amount analysis | Complete | Descriptive statistics, class comparison, IQR analysis, and Wilson intervals exported. |
+| 03.6 | Transaction and user behavior analysis | Complete | Category/hour rates and user summaries exported. |
+| 03.7 | Correlation analysis | Complete | Numeric scope limitation is explicit; categorical rates are separate. |
+| 03.8 | Visualization review | Complete | Reviewed all 12 current charts; the earlier checklist count of 10 was outdated. |
+| 03.9 | Final code audit and corrections | Complete | Isolated end-to-end run passed; `git diff --check` reported no whitespace errors. |
+| 03.10 | Data dictionary | Complete | Fields, structural nulls, labels, and leakage boundaries documented. |
+| 03.11 | Final report and documentation | Complete | This phase report and the canonical README were updated. |
+| 03.12 | Phase acceptance and sign-off | Complete | Phase 03 accepted for the current synthetic dataset. |
+
+The current script produces 37 outputs (25 CSV and 12 HTML). One legacy `hourly_fraud_comparison.csv` remains in the report folder from an earlier implementation; it is not generated or consumed by the current script.
 
 ## Known limitations
 
